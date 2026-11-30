@@ -1,0 +1,416 @@
+\documentclass[12pt,a4paper,oneside]{ctexart}
+\usepackage[a4paper,left=2.8cm,right=2.8cm,top=2.8cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.4}                 % 行距 1.4
+\setlength{\parindent}{2em}      % 首行缩进 2 字符
+\setlength{\parskip}{4pt}        % 段间距
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\usepackage{enumitem}
+
+% -------------------- 颜色、超链接 --------------------
+\usepackage[dvipsnames,svgnames]{xcolor}
+\usepackage[colorlinks=true,
+            linkcolor=black,
+            citecolor=NavyBlue,
+            urlcolor=NavyBlue,
+            bookmarksnumbered=true]{hyperref}
+
+% -------------------- 代码高亮 --------------------
+\usepackage{listings}
+\definecolor{codegreen}{rgb}{0.0,0.5,0.0}
+\definecolor{codegray}{rgb}{0.4,0.4,0.4}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.93}
+\definecolor{keywordblue}{rgb}{0.0,0.0,0.7}
+
+\lstset{
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{codegreen}\itshape,
+    extendedchars=true,
+    frame=single,
+    keepspaces=true,
+    keywordstyle=\color{keywordblue}\bfseries,
+    numbers=left,
+    numbersep=6pt,
+    numberstyle=\tiny\color{codegray},
+    rulecolor=\color{black!30},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    stringstyle=\color{codepurple},
+    tabsize=4,
+    language=C,
+    morekeywords={uchar,uint,sbit,sfr,bit,interrupt,_nop_,xdata,code,reentrant}
+}
+
+% -------------------- 章节标题样式 --------------------
+\usepackage{titlesec}
+\titleformat{\section}{\centering\Large\bfseries}{第\,\thesection\,章}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% -------------------- 页眉页脚 --------------------
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 南开大学电子电路仿真课程设计报告}
+\fancyhead[R]{\small 温度监控报警系统 PCB 实物制作}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% -------------------- 自定义命令 --------------------
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+
+% ============================================================
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+
+    {\Huge\bfseries 南开大学}\\[0.6cm]
+    {\LARGE\bfseries 电子电路仿真实验课程设计报告}\\[2.0cm]
+
+    \begin{figure}[H]
+        \centering
+        % 如有南开大学校徽，可放置于此
+        % \includegraphics[width=0.25\textwidth]{logo.png}
+    \end{figure}
+
+    \vspace{1.0cm}
+    {\huge\bfseries 基于 AT89C51 的温度监控报警系统}\\[0.4cm]
+    {\huge\bfseries —— PCB 实物设计与制作报告}\\[3.0cm]
+
+    \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{rl}
+        \makebox[5em][s]{学\hfill 院}: & \underline{\makebox[12em][c]{电子信息与光学工程学院}}\\
+        \makebox[5em][s]{专\hfill 业}: & \underline{\makebox[12em][c]{电子信息科学与技术}}\\
+        \makebox[5em][s]{学生姓名}:     & \underline{\makebox[12em][c]{王婧}}\\
+        \makebox[5em][s]{学\hfill 号}: & \underline{\makebox[12em][c]{2413615}}\\
+        \makebox[5em][s]{完成日期}:    & \underline{\makebox[12em][c]{\the\year\ 年\ \the\month\ 月}}\\
+    \end{tabular}
+    \end{center}
+
+    \vfill
+\end{titlepage}
+
+% ==================== 摘要 ====================
+\clearpage
+\pagenumbering{Roman}
+\setcounter{page}{1}
+
+\section*{摘\quad 要}
+\addcontentsline{toc}{section}{摘要}
+
+本报告是“基于 AT89C51 与 Proteus 仿真的温度监控报警系统”的实物制作配套文档。在前期已完成 Proteus 功能仿真、验证系统逻辑正确性的基础上，本设计采用专业电子设计自动化（EDA）软件 Altium Designer，完成了温度监控报警系统由仿真方案向印制电路板（PCB）实物的工程转化。
+
+报告以工程实现的次序为主线，依次阐述原理图符号库与 PCB 封装库的自建方法、原理图绘制与电气规则检查、原理图到 PCB 的网络同步、板框规划与层叠设置、设计规则定义、元件布局、电源（VCC）与地（GND）网络及信号网络的布线、覆铜处理与设计规则检查（DRC），并借助三维视图核对了电路板顶层与底层的实际装配效果。最后对 PCB 打样、元件焊接与通电调试的实物制作流程进行了说明。整套设计文件结构清晰、布局合理、布线规范，可直接用于 PCB 加工与系统装配，为本温度监控报警系统由“电路原理”走向“硬件实物”提供了完整的工程依据。
+
+\vspace{0.6cm}
+\noindent\textbf{关键词：}\ Altium Designer；原理图设计；PCB 封装；双面板布线；覆铜；温度监控系统
+
+% ==================== 目录 ====================
+\clearpage
+\tableofcontents
+
+% ==================== 正文 ====================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================================================
+\section{引\quad 言}
+% ------------------------------------------------------------
+\subsection{设计背景与目的}
+
+在前期工作中，本温度监控报警系统已在 Proteus 8 Professional 环境下完成了原理图绘制与功能仿真，验证了温度采集、阈值设定、双机串口通信以及报警与执行机构在高温、低温与正常三种工况下的逻辑正确性。然而，软件仿真只能验证电路的逻辑功能与时序关系，无法反映实际电路板在电气性能、信号完整性、布线工艺与装配结构等方面的真实情况。要将经过验证的仿真方案转化为可实际加工、焊接与调试的硬件产品，必须在专业的 EDA 软件中完成印制电路板的工程设计。
+
+本实物制作报告即在已验证的仿真方案基础上，使用 Altium Designer 软件完成温度监控报警系统的 PCB 工程设计，并记录从原理图绘制、元件符号库与封装库建立、网络表导入、元件布局、布线、覆铜到设计规则检查与三维预览的完整流程。本环节的主要目的在于：掌握 Altium Designer 的基本操作与工程组织方式；理解原理图符号、PCB 封装与实际元件三者之间的对应关系；熟悉双面板的布局布线原则与制造工艺约束；建立从“电路原理”到“实物制作”的完整工程思维，最终获得一套可直接交付打样的设计文件。
+
+\subsection{设计软件简介}
+
+Altium Designer 是 Altium 公司推出的一体化电子产品开发平台，集原理图捕获、PCB 版图设计、元件库管理、信号完整性分析与制造文件输出于一体，是目前应用最为广泛的专业 EDA 工具之一。相较于以电路仿真见长的 Proteus，Altium Designer 更侧重于实际工程产品的设计落地：它能够精确管理元件的封装、焊盘、孔径与外形尺寸，支持多层板的层叠管理与复杂的布线规则，并可一键输出 Gerber、钻孔文件与 BOM 等制造数据，因此被广泛用于将电路原理转化为可量产的实物。
+
+Altium Designer 的工程以“项目（\texttt{.PrjPcb}）”为单位进行组织，一个完整的 PCB 工程通常包含原理图文件（\texttt{.SchDoc}）、PCB 文件（\texttt{.PcbDoc}）、原理图库（\texttt{.SchLib}）与 PCB 封装库（\texttt{.PcbLib}）等。各文件之间通过统一的元件标识与网络名称相互关联，从而保证原理图、网络表与 PCB 版图三者的一致性。
+
+\subsection{总体设计流程}
+
+本设计的总体流程可概括为以下若干阶段：首先新建 PCB 工程并规划文件结构；接着在原理图库中绘制或调用各元件的原理图符号，在 PCB 封装库中建立各元件的封装并与符号关联；随后在原理图中放置元件、连接网络并进行电气规则检查（ERC）；之后通过“Update PCB Document”由原理图生成网络表与元件，导入 PCB 编辑环境；再规划板框、设置层叠与设计规则，完成元件布局；然后依次完成电源、地及信号网络的布线，进行覆铜与丝印整理；最后运行设计规则检查（DRC），并通过三维视图核对装配效果，输出制造文件用于打样。上述各阶段环环相扣，前一阶段的质量直接决定后续工作能否顺利进行，其中原理图与封装的准确性是整个工程的基础。
+
+% ============================================================
+\section{原理图设计}
+% ------------------------------------------------------------
+\subsection{系统组成与元件清单}
+
+本系统沿用仿真阶段的总体架构，采用双单片机协同工作的方案：主控芯片（U1）负责温度采集、人机交互与判断决策，外接 DS18B20 温度传感器、LCD1602 液晶显示屏与三个轻触按键；从控芯片（U3）负责报警指示与执行机构驱动，外接两只 LED 报警灯，并通过三极管—继电器电路驱动直流电机；两片单片机的串口交叉相连，构成全双工 UART 通信链路。在实物设计中，电机驱动采用 NPN 三极管（SS8050）配合 5\,V 继电器（SRD 系列）的方案，并以续流二极管（1N4001）对继电器线圈进行续流保护。
+
+根据原理图所涉及的全部元件，整理得到系统主要元件清单（BOM）如表~\ref{tab:bom} 所示，它是后续封装设计、采购备料与焊接装配的依据。
+
+{\small
+\begin{longtable}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{3.8cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{0.9cm}}
+\caption{温度监控报警系统主要元件清单（BOM）}\label{tab:bom}\\
+\toprule
+序号 & 元件名称 & 位号 & 型号 / 规格 & 封装 & 数量 \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\small（续表 \ref{tab:bom}）}\\
+\toprule
+序号 & 元件名称 & 位号 & 型号 / 规格 & 封装 & 数量 \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\small 续下页}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1  & 单片机     & U1, U3       & AT89C51            & DIP-40        & 2 \\
+2  & 温度传感器 & U2           & DS18B20            & TO-92         & 1 \\
+3  & 字符液晶   & LCD1         & LCD1602 (LM016L)   & 16P 排针      & 1 \\
+4  & 石英晶振   & X1, X2       & 12 MHz             & HC-49S        & 2 \\
+5  & 瓷片电容   & C1$\sim$C4   & 30 pF              & 直插          & 4 \\
+6  & 电解电容   & C5, C6       & 10 $\mu$F（复位）  & 直插          & 2 \\
+7  & 排阻       & RP1          & 10 k$\Omega\times$8 & 排阻 9P       & 1 \\
+8  & 上拉电阻   & R4           & 4.7 k$\Omega$      & 直插          & 1 \\
+9  & 复位电阻   & R1, R2       & 10 k$\Omega$       & 直插          & 2 \\
+10 & 限流电阻   & R7, R8       & 220 $\Omega$（LED）& 直插          & 2 \\
+11 & 基极电阻   & R5, R6       & 1 k$\Omega$        & 直插          & 2 \\
+12 & 轻触按键   & K1, K2, K3   & 6$\times$6（功能/减/增）& 直插     & 3 \\
+13 & 复位按键   & RST1, RST2   & 6$\times$6         & 直插          & 2 \\
+14 & 发光二极管 & D1, D2       & LED（高温/低温）   & 直插          & 2 \\
+15 & NPN 三极管 & Q1, Q2       & SS8050             & TO-92         & 2 \\
+16 & 继电器     & RL1, RL2     & SRD-05VDC-SL-C     & SRD-C         & 2 \\
+17 & 续流二极管 & D3, D4       & 1N4001             & DO-41         & 2 \\
+18 & 直流电机   & M1           & 5 V 直流电机       & 接线端子      & 1 \\
+19 & IC 插座    & --           & DIP-40 圆孔插座    & --            & 2 \\
+20 & 电源接口   & J1           & USB / 排针         & --            & 1 \\
+\end{longtable}
+}
+
+\subsection{原理图符号库的建立}
+
+在原理图绘制之前，需要先为每个元件准备对应的原理图符号。对于电阻、电容、二极管、三极管等通用器件，可直接调用 Altium Designer 自带的标准库；而对于库中缺失或引脚定义需要个性化调整的器件（如 DS18B20 温度传感器、特定型号的继电器以及电源/地符号等），则需要在原理图库（\texttt{.SchLib}）中自行绘制。
+
+在原理图库编辑器（SCH Library）中新建器件后，使用放置直线（Line）、矩形（Rectangle）等绘图工具勾勒器件的逻辑外形，并放置引脚（Pin）。对每一个引脚，都需要在其属性面板中正确设置“显示名字（Display Name）”“标识（Designator）”与“电气类型（Electrical Type）”等参数——例如将电源与地引脚的电气类型设为 Passive、将输入/输出引脚设为相应类型，以便后续电气规则检查能够正确识别网络性质。绘制完成后，还需通过“Add Footprint”将该符号与 PCB 封装库中对应的封装（如 DS18B20 的 TO-92 封装）进行关联，使原理图符号既具备正确的电气逻辑，又拥有可供布板使用的物理映射。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{原理图库编辑.png}
+    \caption{原理图符号库编辑（以 DS18B20 与引脚属性设置为例）}
+    \label{fig:schlib}
+\end{figure}
+
+\subsection{原理图绘制与电气规则检查}
+
+完成符号准备后，在原理图编辑器中放置全部元件，并按照系统功能进行连线。绘制时遵循“信号流向清晰、功能模块分区”的原则：将主控单片机最小系统（晶振、复位、电源去耦）、温度采集（DS18B20 及其 4.7 k$\Omega$ 上拉电阻）、显示（LCD1602 与 10 k$\Omega$ 上拉排阻 RP1）、按键、从控单片机以及报警与电机驱动（LED、三极管、继电器、续流二极管）分别集中布置，并通过网络标号（Net Label）标注电源 VCC、地 GND 及串口 TXD/RXD 等关键网络，使图纸层次分明、易于检查。
+
+绘制完成后的系统总原理图如图~\ref{fig:sch} 所示。两片 AT89C51 的串口交叉相连（主控 TXD/P3.1 接从控 RXD/P3.0，主控 RXD/P3.0 接从控 TXD/P3.1）并共地，构成全双工通信链路；从控单片机经基极电阻驱动 SS8050 三极管，由三极管控制 5\,V 继电器的通断，进而切换直流电机的运转方向，继电器线圈两端并联 1N4001 续流二极管以吸收开关瞬间的反向电动势，保护三极管。原理图绘制完毕后，运行电气规则检查（ERC），逐一排除引脚悬空、网络短路、电源未连接等错误，确保电气连接关系完全正确，为后续生成网络表并导入 PCB 奠定基础。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{原理图.png}
+    \caption{温度监控报警系统总原理图}
+    \label{fig:sch}
+\end{figure}
+
+% ============================================================
+\section{元件封装设计}
+% ------------------------------------------------------------
+\subsection{封装的概念与作用}
+
+封装是元件原理图符号在 PCB 上的物理映射，它定义了元件引脚的焊盘形状、尺寸、间距以及元件的外形轮廓，是连接“电气连接关系”与“物理装配”的桥梁。封装是否准确直接决定了 PCB 加工后元件能否正确焊接与装配：焊盘孔径过小将无法插入引脚，间距错误会导致元件无法贴合，引脚编号与符号不一致则会造成电气连接错乱。因此，封装的引脚编号、焊盘孔径与间距必须与实际元件的数据手册严格一致。
+
+\subsection{焊盘参数设置与封装绘制}
+
+对于标准库中缺失或需要自定义的元件，需在 PCB 封装库（\texttt{.PcbLib}）中自行绘制其封装。封装绘制的核心是焊盘（Pad）的参数设置，主要包括焊盘所在层、形状（圆形 / 矩形 / 八边形）、X/Y 方向尺寸、通孔孔径以及阻焊与助焊扩展等。
+
+如图~\ref{fig:fp1} 所示，对于直插（THT）元件的焊盘，将焊盘所在层设为 Multi-Layer（多层，即贯穿顶、底层），形状选择圆形（Round），X、Y 尺寸均设为 63 mil，通孔孔径设为 39.4 mil，并采用模板 \texttt{c160h100} 统一管理同类焊盘的参数。为便于焊接与装配时定位方向，元件的第 1 号引脚通常设为矩形或方形焊盘以示区别，其余引脚为圆形焊盘。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{封装编辑1.png}
+    \caption{PCB 封装编辑（直插圆形焊盘参数设置）}
+    \label{fig:fp1}
+\end{figure}
+
+如图~\ref{fig:fp2} 所示，对于另一类引脚间距较小的元件，焊盘采用矩形（Rectangular）形状，X 尺寸 35.4 mil、Y 尺寸 63 mil，通孔孔径 27.6 mil，模板为 \texttt{r90\_160h70}。在引脚密集的情况下，矩形焊盘可在有限的空间内获得更大的焊接面积与机械强度；同时通过设置阻焊扩展（Solder Mask Expansion），保证焊盘开窗适当外扩、相邻焊盘之间留有足够的安全间距，避免焊接时连锡。绘制好焊盘后，还需在顶层丝印层（Top Overlay）绘制元件的外形轮廓，并在元件中心放置参考点（Reference Point），最后为封装命名并保存，以便在原理图符号中进行关联调用。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{封装编辑2.png}
+    \caption{PCB 封装编辑（矩形焊盘参数设置）}
+    \label{fig:fp2}
+\end{figure}
+
+\subsection{主要元件封装说明}
+
+本系统中，两片 AT89C51 单片机采用标准 DIP-40 直插封装，引脚间距 2.54 mm（100 mil），布板时配合 DIP-40 圆孔插座使用，便于程序烧录后插拔更换；DS18B20 温度传感器采用 TO-92 三引脚封装；LCD1602 液晶模块采用 16P、2.54 mm 间距的单排排针封装；石英晶振采用 HC-49S 封装；SS8050 三极管采用 TO-92 封装；继电器采用其专用的 SRD-C 封装，焊盘需与继电器实际管脚排布及载流要求相匹配；1N4001 二极管采用 DO-41 封装；电阻、电容则视具体器件选用直插或贴片封装。所有封装均依据相应元件的数据手册确定焊盘尺寸与间距，确保与实物严格对应。
+
+% ============================================================
+\section{PCB 设计}
+% ------------------------------------------------------------
+\subsection{板框规划与层叠设置}
+
+完成原理图绘制与电气规则检查后，通过“Design~$\rightarrow$~Update PCB Document”将原理图中的元件与网络连接关系同步至 PCB 编辑环境。此时所有元件均以飞线（Ratsnest）的形式呈现其电气连接关系。随后在禁止布线层（Keep-Out Layer）或机械层（Mechanical Layer）绘制板框，确定电路板的物理边界与外形尺寸。本设计采用矩形板框，板厚 1.6 mm，并在板四角预留 $\phi$3 mm 的安装孔，以便后续用螺柱固定。
+
+本设计采用双面板（2 层板），即顶层（Top Layer）与底层（Bottom Layer）均可布线。在层叠管理器（Layer Stack Manager）中确认层叠结构后，即可着手布局与布线。双面板在满足本系统布线密度要求的同时，兼顾了加工成本与制板难度，是中小型单片机系统最常用的选择。
+
+\subsection{设计规则定义}
+
+合理的设计规则是保证 DRC 顺利通过与 PCB 可制造性的前提。在规则编辑器（Rules）中，对本设计设置的关键规则如表~\ref{tab:rule} 所示：电气安全间距统一设为 10 mil；普通信号线宽设为 12 mil；电源（VCC）与地（GND）等大电流网络的线宽加宽至 30 mil，以降低线路阻抗与压降、提高供电稳定性；过孔内径设为 12 mil（约 0.3 mm）、外径设为 24 mil（约 0.6 mm）。这些规则在布线过程中会被实时检查，任何违例都会被即时标记，从而保证版图的规范性。
+
+\begin{table}[H]
+    \centering
+    \caption{PCB 主要设计规则}
+    \label{tab:rule}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{ll}
+        \toprule
+        规则项 & 取值 \\
+        \midrule
+        板层结构（Layer Stack）   & 双面板（Top / Bottom） \\
+        板厚                       & 1.6 mm \\
+        电气安全间距（Clearance） & 10 mil \\
+        普通信号线宽               & 12 mil \\
+        电源 / 地线宽（VCC/GND）   & 30 mil \\
+        过孔内径 / 外径            & 12 mil / 24 mil \\
+        安装孔                     & $\phi$3 mm，板四角 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{元件布局}
+
+元件布局是 PCB 设计中承上启下的关键环节，布局的优劣直接决定了后续布线的难易程度与电路板的电气性能。本设计的布局遵循“先大后小、先主后次、就近原则、信号流向一致”的思路：首先确定 LCD1602、两片 DIP-40 单片机以及两只继电器等体积较大、位置关键的器件，再围绕主芯片就近放置其外围元件。
+
+最终布局如图~\ref{fig:pcb} 所示：LCD1602 的排针置于电路板顶部，便于显示朝外安装；两片 AT89C51 居中并排放置，分别构成主控与从控两个功能区；每片单片机的晶振与去耦电容紧贴芯片的时钟与电源引脚布置，以缩短关键信号路径、抑制干扰；按键集中放置于一侧便于操作；继电器、三极管与续流二极管构成的电机驱动电路置于从控一侧，并与电机接线端子就近相连；电源接口靠近板边放置。整体布局功能分区清晰、连线短捷，为后续布线创造了良好条件。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{PCB整体图.png}
+    \caption{PCB 元件布局与整体布线图}
+    \label{fig:pcb}
+\end{figure}
+
+\subsection{布线设计}
+
+布线按照“先电源后信号、先关键后一般”的次序进行，并充分利用双面板的两个布线层：一般使顶层与底层的走线尽量呈正交走向，以减小层间耦合；当同层走线发生冲突时，通过过孔切换到另一层继续布线。
+
+\subsubsection{电源（VCC）网络布线}
+
+电源网络承载全板的供电电流，是布线的重点之一。如图~\ref{fig:vcc} 所示（图中高亮显示 VCC 网络），VCC 走线采用 30 mil 的加宽线宽，从电源接口出发，以尽量短而粗的路径连接到两片单片机的 VCC 引脚、LCD1602 的电源端、DS18B20 的供电端以及继电器线圈和上拉电阻等用电节点。加宽的电源走线能够有效降低线路电阻与电压降，保证各模块在继电器吸合等大电流瞬态下仍能获得稳定的供电电压。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{PCB中的VCC.png}
+    \caption{PCB 中 VCC 电源网络走线（高亮显示）}
+    \label{fig:vcc}
+\end{figure}
+
+\subsubsection{地（GND）网络布线}
+
+地网络是整个系统的电位基准，其布线质量直接关系到电路的抗干扰能力与工作稳定性。如图~\ref{fig:gnd} 所示（图中高亮显示 GND 网络），地线同样采用加宽走线，将各模块的地引脚汇接到统一的地网络；对于本设计中既有数字逻辑又有继电器、电机等带开关噪声的负载，良好的地连接尤为重要。在布线完成后，进一步对顶、底层的空白区域进行覆铜并连接到 GND，以增大接地面积、降低地阻抗，从而抑制噪声、改善信号回流路径，同时也有利于散热与电磁兼容。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{PCB中的GND.png}
+    \caption{PCB 中 GND 地网络走线（高亮显示）}
+    \label{fig:gnd}
+\end{figure}
+
+\subsubsection{信号网络布线}
+
+在完成电源与地网络后，再对其余信号网络进行布线，主要包括：LCD1602 的 8 位数据总线（D0$\sim$D7）与 RS、R/W、E 三根控制线；DS18B20 的单总线数据线；按键输入线；两片单片机之间的串口 TXD/RXD 连线；以及从控单片机到 LED、三极管的控制线等。布线时遵循以下要点：晶振相关走线尽量短且远离其他信号，以减小时钟干扰；数据总线尽量等长、平行走线，避免不必要的绕行；串口的两根交叉连线保持短捷，确保通信可靠；所有走线避免直角拐弯（采用 45$^{\circ}$ 或圆弧过渡），以改善高频特性与加工良率。
+
+\subsection{覆铜与设计规则检查（DRC）}
+
+全部网络布线完成后，对电路板顶层与底层进行覆铜处理：将大面积空白区域铺设铜皮并连接至 GND 网络，形成完整的接地平面。覆铜不仅能增强抗干扰能力、提供良好的信号回流路径，还能在一定程度上均衡板面铜分布、减小加工时的翘曲。完成覆铜后，运行设计规则检查（DRC），系统会自动比对版图与既定规则，检查是否存在间距违例、线宽不足、短路、未布线网络（飞线残留）等问题。本设计在反复修正后使 DRC 通过、无违例项，表明 PCB 版图已满足电气与工艺要求，可以进入制造文件输出与打样环节。
+
+% ============================================================
+\section{三维预览与成品检视}
+% ------------------------------------------------------------
+本设计借助 Altium Designer 的三维（3D）视图功能，在制板前对电路板的实际装配效果进行可视化检视，以便提前发现元件干涉、丝印缺失、封装高度异常等问题，降低实物制作的返工风险。
+
+\subsection{顶层（TOP）三维视图}
+
+电路板顶层的三维视图如图~\ref{fig:top} 所示。可以清晰地看到 LCD1602 的排针、两片 DIP-40 单片机（含 IC 插座）、两只 SRD-C 继电器、电源接口以及晶振、电容、按键、LED 等元件的实际安装位置与外形。三维视图直观地反映了各元件之间的空间关系，便于核对元件朝向、第一引脚标记与丝印位号是否正确、相邻元件之间是否存在机械干涉，从而验证布局的合理性。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{TOP层.png}
+    \caption{PCB 顶层（TOP）三维视图}
+    \label{fig:top}
+\end{figure}
+
+\subsection{底层（BOT）三维视图}
+
+电路板底层的三维视图如图~\ref{fig:bot} 所示。底层主要呈现直插元件引脚的焊盘、过孔以及底层走线与覆铜，同时可见四角的安装孔。通过底层视图可以检查焊盘是否完整、过孔分布是否合理、底层覆铜是否连续，确认焊接面满足手工焊接或波峰焊的工艺要求。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{BOT层.png}
+    \caption{PCB 底层（BOT）三维视图}
+    \label{fig:bot}
+\end{figure}
+
+\subsection{设计要点小结}
+
+综合上述 PCB 设计过程，本电路板在工程实现上具有以下几个要点：其一，自建并校核了关键器件的原理图符号与 PCB 封装，确保电气逻辑与物理装配严格对应；其二，采用双面板布线，对电源与地网络加宽走线并辅以大面积覆铜，兼顾了供电稳定性与抗干扰能力；其三，布局按功能分区、连线短捷，关键的晶振与去耦电路就近布置；其四，通过 DRC 与三维预览实现了对版图的双重校验，为顺利打样与装配提供了保障。
+
+% ============================================================
+\section{实物制作与调试}
+% ------------------------------------------------------------
+\subsection{PCB 打样与制板}
+
+完成 PCB 设计并通过 DRC 后，由 Altium Designer 输出 Gerber 文件、钻孔（NC Drill）文件与 BOM 清单，提交至 PCB 制造商进行打样。打样时需确认板层数（双面板）、板厚（1.6 mm）、铜厚、阻焊与丝印颜色、表面处理工艺（如喷锡或沉金）等参数，以保证制成的电路板与设计一致。
+
+\subsection{元件焊接与装配}
+
+依据 BOM 清单与丝印位号进行元件焊接。先焊接电阻、电容、二极管等矮小器件，再焊接晶振、按键、三极管，随后焊接 IC 插座、继电器、排针等较高器件，最后插装单片机并连接 LCD 与电机。焊接过程中需特别注意有极性元件（电解电容、二极管、LED、继电器及单片机第一引脚）的方向，避免装反；焊后逐一检查焊点是否饱满、有无虚焊与连锡。
+
+\subsection{通电调试与功能验证}
+
+首先在不插入单片机的情况下检测电源与地之间是否短路、各供电点电压是否正常；确认无误后插入已烧录主控、从控程序的单片机，逐项验证系统功能：观察 LCD1602 是否正确显示当前温度与上下限阈值；改变 DS18B20 所处环境温度，验证高温时高温报警灯点亮、电机正转，低温时低温报警灯点亮、电机反转，正常区间内两灯熄灭、电机停转；操作按键，验证菜单切换与阈值设定是否正确，并检查阈值合法性约束（要求上限大于下限）是否生效。各项功能与仿真结果一致，即表明 PCB 实物制作成功。
+
+% ============================================================
+\section{总结与体会}
+% ------------------------------------------------------------
+本报告在已完成 Proteus 仿真验证的基础上，使用 Altium Designer 完成了温度监控报警系统由仿真方案到 PCB 实物的工程转化。整个过程涵盖原理图符号库与封装库的自建、原理图绘制与电气规则检查、网络同步、板框与层叠设置、设计规则定义、元件布局、电源/地及信号网络布线、覆铜与设计规则检查，并通过三维预览核对了顶层与底层的装配效果，最终形成一套结构清晰、布局合理、布线规范、可直接交付打样的完整设计文件。
+
+通过本次实物制作环节，我较为系统地掌握了 Altium Designer 的工程组织方式与基本操作，深入理解了原理图符号、PCB 封装与实际元件三者之间的对应关系，熟悉了焊盘参数设置、双面板布局布线原则、覆铜与设计规则检查等关键工艺要点，体会到了仿真验证与实物制作之间的区别与衔接：仿真侧重逻辑功能的快速验证，而实物制作则必须兼顾电气性能、布线工艺与物理装配等现实约束。这一从“原理”到“实物”的完整实践，有效锻炼了综合运用所学知识解决实际工程问题的能力。
+
+后续可在本设计基础上进一步优化：例如优化电源与地的覆铜分割以提升电磁兼容性，为单片机增加在线下载（ISP）接口以方便程序更新，或将部分直插元件改为贴片封装以缩小板面尺寸、提升集成度，从而使该温度监控报警系统更接近实际产品形态。
+
+% ============================================================
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{9}
+    \setlength{\itemsep}{2pt}
+    \bibitem{ad} 闫胜利. Altium Designer 实用宝典——原理图与 PCB 设计[M]. 北京: 电子工业出版社, 2017.
+    \bibitem{pcb} 李瑞, 耿立明. 印制电路板（PCB）设计技术与实践[M]. 北京: 电子工业出版社, 2016.
+    \bibitem{at89} ATMEL Corporation. AT89C51 8-bit Microcontroller Data Sheet[Z]. 2000.
+    \bibitem{ds18} Maxim Integrated. DS18B20 Programmable Resolution 1-Wire Digital Thermometer Data Sheet[Z]. 2019.
+    \bibitem{lcd} HITACHI Corporation. HD44780U (LCD-II) Dot Matrix Liquid Crystal Display Controller/Driver Datasheet[Z]. 1998.
+\end{thebibliography}
+
+\end{document}

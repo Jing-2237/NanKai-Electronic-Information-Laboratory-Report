@@ -1,0 +1,247 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{ctex}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{enumitem}
+
+\graphicspath{{./}}
+
+\begin{document}
+
+\title{\textbf{数字电子技术实验报告 \\ 实验三 编码译码电路}}
+\author{姓名：王婧 \\ 学号：2413615 \\ 专业：电子信息科学与技术}
+\date{}
+\maketitle
+
+\section{实验目的}
+\begin{enumerate}
+    \item 熟悉编码器、译码器的工作原理、逻辑功能与使用方法。
+    \item 掌握中规模集成优先编码器、二进制译码器、显示译码器的典型应用。
+    \item 掌握七段数码管与显示译码器的配合使用，理解数字显示系统的构成。
+    \item 学会利用译码器与门电路实现组合逻辑函数，掌握组合逻辑电路设计方法。
+\end{enumerate}
+
+\section{实验原理}
+编码与译码是数字系统中最基础的信息转换操作，编码器与译码器均属于**组合逻辑电路**，无记忆功能，输出仅由当前输入决定。本实验通过优先编码器、二进制译码器、显示译码器的级联与应用，构建完整的数字信号处理与显示系统，同时验证译码器实现组合逻辑函数的通用性。
+
+\subsection{一、编码器工作原理}
+编码是将一组离散的输入信号（如按键、开关状态）转换为约定的二进制或BCD代码的过程，实现该功能的电路称为编码器。根据输入输出关系，编码器可分为普通编码器和优先编码器两类。
+
+\subsubsection{1. 普通编码器与优先编码器}
+\begin{itemize}
+    \item \textbf{普通编码器}：任意时刻只允许一个输入有效，若多个输入同时有效，输出会出现逻辑混乱，无法区分优先级。
+    \item \textbf{优先编码器}：允许同时输入多个信号，电路内部预设了固定优先级，仅对优先级最高的有效输入进行编码，输出稳定可靠，适用于键盘、中断请求等多输入场景。
+\end{itemize}
+
+\subsubsection{2. 74LS147 十线–四线优先编码器}
+本实验采用74LS147，这是一款常用的10–4线BCD优先编码器，核心特性如下：
+\begin{itemize}
+    \item 输入：$I_1 \sim I_9$，共9路低电平有效输入，对应十进制数1~9。
+    \item 输出：$D,C,B,A$，4路低电平有效输出，输出为对应十进制数的8421 BCD码反码。
+    \item 优先级：输入优先级按$I_9 > I_8 > \dots > I_1$递减，高优先级输入会屏蔽低优先级输入。
+    \item 无输入有效时，输出$DCBA=1111$，对应十进制数0的BCD码反码，可表示输入0的状态。
+\end{itemize}
+由于输出为低电平有效，后续级联CD4511等高电平有效的显示译码器时，需要通过反相器将输出信号取反，得到标准的8421 BCD码，才能驱动后续电路正常工作。
+
+\subsection{二、译码器工作原理}
+译码是编码的逆过程，将输入的二进制/BCD代码还原为对应的单一输出有效信号，实现该功能的电路称为译码器。译码器是数字系统中地址译码、数据分配、显示驱动、逻辑函数实现的核心器件。
+
+\subsubsection{1. 二进制译码器 74LS138}
+74LS138是一款3线–8线译码器，可将3位二进制输入译为8路独立的低电平有效输出，核心特性如下：
+\begin{itemize}
+    \item 输入端：$C,B,A$，其中$C$为最高位，$A$为最低位，3位输入可产生8种不同的组合。
+    \item 输出端：$Y_0 \sim Y_7$，共8路低电平有效输出，每路输出对应输入的一个最小项。
+    \item 使能端：芯片需同时满足$G_1=1$、$\overline{G_{2A}}=0$、$\overline{G_{2B}}=0$的使能条件，才能正常译码，否则所有输出均为高电平。
+    \item 典型应用：地址译码、数据分配器、脉冲分配器，以及利用最小项实现任意三变量组合逻辑函数。
+\end{itemize}
+
+\subsubsection{2. BCD 七段显示译码器 CD4511}
+CD4511是一款BCD锁存/译码/驱动一体芯片，专门用于驱动共阴极七段数码管，将输入的8421 BCD码转换为七段数码管的段驱动信号。
+\begin{itemize}
+    \item $LT$：灯测试端，$LT=0$ 全亮
+    \item $BI$：消隐端，$BI=0$ 灭灯
+    \item $LE$：锁存端，$LE=0$ 允许输出
+\end{itemize}
+
+\subsubsection{3. 74LS20 双四输入与非门}
+74LS20内部包含两个独立的四输入与非门，逻辑表达式：
+\[
+Y = \overline{ABCD}
+\]
+
+\subsection{三、编码–译码–显示系统构成}
+按键输入 $\rightarrow$ 74LS147 编码 $\rightarrow$ BCD 码 $\rightarrow$ CD4511 译码 $\rightarrow$ 七段数码管显示。
+
+\subsection{四、译码器实现组合逻辑函数原理}
+n线–2ⁿ线译码器可产生n变量全部最小项，利用与非门组合最小项即可实现任意组合逻辑函数。
+
+\section{实验器材}
+74LS147、CD4511、74LS138、74LS20、七段数码管、实验箱、导线、仿真软件。
+
+\section{实验内容与仿真结果}
+
+\subsection{1. 74LS147 优先编码器功能验证（实验一）}
+验证74LS147编码功能，记录输入与输出状态，填写真值表。
+
+\subsubsection{74LS147 真值表（低电平有效）}
+\begin{table}[H]
+\centering
+\caption{74LS147 功能真值表（低电平有效）}
+\begin{tabular}{|*{13}{c|}}
+\hline
+$I_9$ & $I_8$ & $I_7$ & $I_6$ & $I_5$ & $I_4$ & $I_3$ & $I_2$ & $I_1$ & $D$ & $C$ & $B$ & $A$ \\
+\hline
+1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+\hline
+1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 0 \\
+\hline
+1 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & $\times$ & 1 & 1 & 0 & 1 \\
+\hline
+1 & 1 & 1 & 1 & 1 & 1 & 0 & $\times$ & $\times$ & 1 & 1 & 0 & 0 \\
+\hline
+1 & 1 & 1 & 1 & 1 & 0 & $\times$ & $\times$ & $\times$ & 1 & 0 & 1 & 1 \\
+\hline
+1 & 1 & 1 & 1 & 0 & $\times$ & $\times$ & $\times$ & $\times$ & 1 & 0 & 1 & 0 \\
+\hline
+1 & 1 & 1 & 0 & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & 1 & 0 & 0 & 1 \\
+\hline
+1 & 1 & 0 & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & 1 & 0 & 0 & 0 \\
+\hline
+1 & 0 & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & 0 & 1 & 1 & 1 \\
+\hline
+0 & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & 0 & 1 & 1 & 0 \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{实验结果：}
+74LS147 优先级为 $I_9>I_8>…>I_1$，输入低电平有效，输出为对应数字的反码，功能正确。
+
+
+\subsection{2. CD4511 显示译码功能验证（实验内容2）}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.2.1.jpg}
+    \caption{CD4511 电路连接仿真图}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.2.2.jpg}
+    \caption{CD4511 功能测试结果图1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.2.3.jpg}
+    \caption{CD4511 功能测试结果图2}
+\end{figure}
+
+\textbf{结果：}输入0000~1001数码管正常显示0–9；$LT=0$全亮；$BI=0$消隐，功能正常。
+
+\subsection{3. 编码–译码–显示完整电路（实验内容3）}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.3.1.jpg}
+    \caption{编码译码显示电路连接图}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.3.2.jpg}
+    \caption{按键输入仿真结果1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.3.3.jpg}
+    \caption{按键输入仿真结果2}
+\end{figure}
+
+\textbf{结果：}输入不同按键，数码管显示对应数字，编码与译码匹配正确。
+
+---
+
+\subsection{4. 74LS138 + 74LS20 实现多函数输出（实验内容4）}
+设输入为 $A,B,C$，实现：
+\begin{align*}
+Z_1 &= \overline{A}\overline{B}C + \overline{A}B\overline{C} + A\overline{B}\overline{C} + ABC \\
+Z_2 &= \overline{A}BC + A\overline{B}\overline{C}
+\end{align*}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.4.1.jpg}
+    \caption{多函数输出电路连接图}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.4.2.jpg}
+    \caption{输入不同状态下的输出结果1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.4.3.jpg}
+    \caption{输入不同状态下的输出结果2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.4.4.jpg}
+    \caption{输入不同状态下的输出结果3}
+\end{figure}
+
+\textbf{结果：}输入不同组合，$Z_1,Z_2$输出符合逻辑要求。
+
+\subsection{5. 74LS138 判决电路设计（实验内容5）}
+规则：主裁判同意且至少一名副裁判同意，成绩有效。
+\[
+Y = A(B + C)
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.5.1.jpg}
+    \caption{判决电路连接图}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.5.2.jpg}
+    \caption{判决电路仿真结果1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.5.3.jpg}
+    \caption{判决电路仿真结果2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{3.5.4.jpg}
+    \caption{判决电路仿真结果3}
+\end{figure}
+
+\textbf{结果：}满足判决条件时输出有效，电路功能正确。
+
+\section{思考题解答}
+用CD4511实现数字闪烁：利用 CD4511 的低电平有效消隐端（BI），在仿真中采用低频方波信号源控制实现数码管闪烁显示：将 CD4511 的 LT 和 LE 端接高电平，使芯片处于正常译码状态，同时给 BCD 输入端接入固定数字，再将 1~2Hz 的低频方波信号接入 BI 端，当方波为高电平时 BI=1，数码管正常显示，方波为低电平时 BI=0，数码管熄灭，通过方波的周期性高低电平切换，实现数码管亮灭交替的闪烁效果。
+
+\section{实验总结}
+\begin{enumerate}
+    \item 深入理解编码器、译码器工作原理，掌握74LS147、74LS138、CD4511逻辑功能与使用方法。
+    \item 完成编码–译码–显示级联系统，掌握数字显示电路设计与调试。
+    \item 掌握译码器+门电路实现组合逻辑函数方法，完成逻辑表达式推导与电路搭建。
+    \item 仿真验证全部电路功能正常，提升组合逻辑电路分析与设计能力。
+\end{enumerate}
+
+\end{document}

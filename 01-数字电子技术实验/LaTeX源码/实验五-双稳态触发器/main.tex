@@ -1,0 +1,136 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{ctex}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{enumitem}
+\graphicspath{{./}}
+\begin{document}
+\title{\textbf{双稳态触发器}}
+\author{姓名：王婧 \\ 学号：2413615 \\ 专业：电子信息科学与技术}
+\date{}
+\maketitle
+
+\section{实验原理}
+\subsection{时序逻辑电路特点}
+- 由组合逻辑电路 + 存储电路（触发器）构成。
+- 输出不仅与当前输入有关，还与电路的历史状态有关。
+
+\subsection{双稳态触发器特性}
+1.  具有 0、1 两个稳定状态。
+2.  可由输入信号置0或置1。
+3.  输入信号消失后状态保持不变，具有记忆功能。
+
+\subsection{三种触发器逻辑功能}
+\subsubsection{基本RS触发器（74LS00 与非门构成）}
+低电平有效，约束条件：$S \cdot R = 1$。
+\begin{table}[H]
+\centering
+\caption{基本RS触发器真值表}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{S} & \textbf{R} & \textbf{$Q^n$} & \textbf{$Q^{n+1}$} & \textbf{功能} \\
+\hline
+1 & 1 & 0 & 0 & 保持 \\
+1 & 1 & 1 & 1 & 保持 \\
+0 & 1 & × & 1 & 置位 \\
+1 & 0 & × & 0 & 复位 \\
+0 & 0 & × & 不定 & 禁止 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{D触发器（7474）}
+- 上升沿触发
+- 特性方程：$Q^{n+1} = D$
+- 功能：置0、置1
+
+\subsubsection{JK触发器（7476）}
+- 下降沿触发
+- 特性方程：$Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$
+- 功能：置0、置1、保持、翻转
+
+
+\section{实验内容与步骤}
+1.  用74LS00搭建基本RS触发器，测试并记录状态表。
+2.  连接7474 D触发器，CP输入TTL方波，观测不同D值下的输出波形。
+3.  连接7476 JK触发器，测试J、K四种输入组合下的输出状态。
+4.  用D触发器实现两位二进制加法计数器。
+5.  完成D触发器与JK触发器的相互转换。
+6.  搭建单脉冲产生电路，观察消抖效果。
+
+\section{实验结果与分析}
+
+\subsection{D触发器特性测试}
+通过示波器观测了D触发器在时钟上升沿的跟随特性，结果如下图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{D触发器的特点1.png}
+    \caption{D触发器特性测试波形（一）}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{D触发器的特点2.png}
+    \caption{D触发器特性测试波形（二）}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{D触发器的特点3.png}
+    \caption{D触发器特性测试波形（三）}
+\end{figure}
+实验结果表明，D触发器在时钟上升沿将D端状态送入Q端，其余时刻状态保持不变，与理论特性方程 $Q^{n+1}=D$ 完全一致。
+
+\subsection{JK触发器四种工作模式测试}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{J和K都是低电平.png}
+    \caption{JK触发器：J=0, K=0（保持模式）}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{J低电平K高电平.png}
+    \caption{JK触发器：J=0, K=1（置0模式）}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{J高电平K低电平.png}
+    \caption{JK触发器：J=1, K=0（置1模式）}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{J和K都为高电平.png}
+    \caption{JK触发器：J=1, K=1（翻转模式）}
+\end{figure}
+测试结果验证了JK触发器的四种工作模式：保持、置0、置1和翻转，与特性方程 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$ 完全吻合。
+
+\subsection{触发器相互转换电路}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{D触发器和JK触发器相互转换.png}
+    \caption{D触发器与JK触发器的相互转换电路}
+\end{figure}
+电路实现了D触发器到JK触发器的转换，通过逻辑门实现了转换关系 $D = J\overline{Q^n} + \overline{K}Q^n$，验证了不同触发器之间的逻辑等效性。
+
+\subsection{两位二进制加法计数器}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{两位二进制加法计数器.png}
+    \caption{两位二进制加法计数器电路}
+\end{figure}
+该电路由两片D触发器级联构成，实现了从00→01→10→11的循环计数，同时实现了对时钟信号的四分频，验证了触发器在时序电路中的典型应用。
+
+\subsection{单脉冲产生电路}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{单脉冲产生电路.png}
+    \caption{单脉冲产生电路}
+\end{figure}
+该电路利用触发器消除机械开关的抖动，输出稳定的单脉冲信号，可作为数字系统的手动清零或置位信号。
+
+
+\end{document}

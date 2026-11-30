@@ -1,0 +1,145 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,multirow,float,caption,fancyhdr,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\linespread{1.12}
+\ctexset{section={format=\large\bfseries,beforeskip=13pt,afterskip=7pt},subsection={format=\normalsize\bfseries,beforeskip=9pt,afterskip=5pt}}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{nosep,leftmargin=2em,topsep=3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 信号与系统实验}\fancyhead[R]{\small 王婧\quad 2413615}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\pic}[4][0.78]{\begin{figure}[H]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\identity}[2]{\begin{center}{\LARGE\bfseries #1\quad #2}\par\vspace{12pt}姓名：王婧\qquad 学号：2413615\par 课程：信号与系统实验\end{center}\vspace{6pt}}
+\begin{document}
+
+\identity{实验一}{常用信号分类与观察}
+\section{实验目的}
+本实验通过数字信号处理模块产生典型连续时间信号，使用示波器观察其时域波形，理解解析式中各参数与实际波形之间的对应关系。重点比较指数增长与指数衰减、指数包络调制下的正弦振荡，以及抽样信号和钟形信号的形状、对称性与局部特征。
+
+实验内容包括六种信号的选择与观察，示波器时间、幅度参数的读取，实测与仿真波形的比较，以及在坐标网格上绘制典型波形。结合波形的幅度、重复间隔和包络变化，分析各类信号的时域特征。
+
+\section{实验仪器}
+实验仪器为 LTE-XH-03 实验系统的数字信号处理模块一块、双踪示波器一台及连接线。原始截图显示使用 Keysight DSO-X 2012A 示波器；观测点为模块 TP1，示波器与模块共地。
+
+信号峰峰值定义为 $V_{\mathrm{pp}}=V_{\max}-V_{\min}$，峰值为相对基线的最大偏移量。只有关于零电平对称的信号，才可直接使用 $V_{\mathrm{pp}}=2V_{\mathrm p}$。横向时差按时间格数与时基的乘积读取，周期信号才使用 $f=1/T$。单个指数函数及单个高斯脉冲本身没有周期；模块重复播放的间隔称为重复周期。
+
+\section{实验原理}
+\subsection{指数信号与指数正弦信号}
+考虑带时间起点和基线的指数模型
+\begin{equation}
+x(t)=b+A\mathrm e^{a(t-t_0)},\qquad t\geq t_0.
+\end{equation}
+其中 $b$ 为基线，$A$ 为起点相对基线的幅度，$a$ 决定变化快慢。$a>0$ 时指数增长，$a<0$ 时指数衰减，$a=0$ 时退化为常数。衰减信号可写为 $A\mathrm e^{-(t-t_0)/\tau}$，其时间常数 $\tau=-1/a$；经过一个时间常数，幅度降至初值的 $\mathrm e^{-1}\approx36.8\%$。
+指数正弦信号可表示为
+\begin{equation}
+x(t)=b+A\mathrm e^{a(t-t_0)}\sin[\omega_0(t-t_0)+\varphi].
+\end{equation}
+其上下包络为 $b\pm A\mathrm e^{a(t-t_0)}$。改变 $a$ 的符号改变包络增减趋势，$\omega_0$ 决定局部振荡周期 $T_0=2\pi/\omega_0$，$\varphi$ 决定初始相位。指数包络随时间变化，使整个信号呈现非周期特征；正弦分量保持固定的局部振荡周期。
+
+\clearpage
+\subsection{抽样信号、钟形信号及其他典型信号}
+抽样信号采用指导书的非归一化定义
+\begin{equation}
+\operatorname{Sa}(x)=\begin{cases}\sin x/x,&x\ne0,\\1,&x=0.\end{cases}
+\end{equation}
+它是偶函数，主瓣位于原点两侧，零点为 $x=\pm n\pi$（$n=1,2,\ldots$），旁瓣正负交替且随 $|x|$ 增大逐渐减小。若实际信号为 $b+A\operatorname{Sa}[\Omega(t-t_0)]$，其对称中心移至 $t_0$，零点间距为 $\pi/\Omega$，中央主瓣两侧零点之间的宽度为 $2\pi/\Omega$。“抽样信号”在这里指 Sa 函数波形，不等同于离散采样后的点列。
+钟形信号可写为
+\begin{equation}
+x(t)=b+A\exp\!\left[-\frac{(t-t_0)^2}{2\sigma^2}\right].
+\end{equation}
+波形关于 $t=t_0$ 对称，在中心处达到峰值 $b+A$，两侧平滑趋近基线，不出现交替旁瓣。参数 $\sigma$ 控制宽度，半高全宽为 $W_{1/2}=2\sqrt{2\ln2}\,\sigma\approx2.355\sigma$。抽样信号和高斯信号均可具有突出的主峰，但是否存在交替旁瓣是区分二者的重要依据。
+补充而言，矩形脉冲可由两个阶跃之差表示为 $A[\varepsilon(t)-\varepsilon(t-\tau_p)]$；占空比为 $50\%$ 的双极性方波在每周期前后半段分别取正、负电平。这些信号有助于理解后续系统响应实验，但本实验 TP1 的重点观测对象为以下六种信号。
+
+\section{实验步骤与开关设置}
+\begin{enumerate}
+\item 将 SW1 置为 \texttt{00000001}，打开实验箱及模块电源，按下复位键 S2 加载常规信号观测功能；先将 S3 置为 \texttt{00000000}。
+\item 连接 TP1 与示波器输入，确认共地，使用直流耦合；调节垂直档位使信号不超出屏幕，调整时基以观察完整波形，再用细时基观察局部细节。
+\item 按表\ref{tab:switch}逐项选择信号。每次只使对应位为 1，其余位为 0；S3 第 7、8 位保持为 0。
+\item 对指数波形比较上升与下降趋势，对指数正弦比较包络，对抽样和钟形信号比较对称性、旁瓣与宽度。保持波形稳定后保存截图。
+\end{enumerate}
+\begin{table}[H]\centering\caption{常规信号选择设置（按指导书位序）}\label{tab:switch}
+\begin{tabular}{ccc}\toprule
+S3 设置 & TP1 输出 & 主要观察量\\\midrule
+\texttt{10000000}&指数增长&幅度范围、增长趋势\\
+\texttt{01000000}&指数衰减&幅度范围、时间常数\\
+\texttt{00100000}&指数正弦增长&包络、局部振荡周期\\
+\texttt{00010000}&指数正弦衰减&包络、局部振荡周期\\
+\texttt{00001000}&抽样信号&主瓣、零点、交替旁瓣\\
+\texttt{00000100}&钟形信号&峰值、对称性、半高宽\\\bottomrule
+\end{tabular}\end{table}
+
+\clearpage
+\section{实测波形与结果分析}
+\subsection{指数增长与指数衰减}
+\pic[0.70]{实验一指数信号实验a大于0.png}{指数增长实测波形；纵轴 $1\unit{V/div}$，时基 $500\unit{\mu s/div}$}{fig:grow}
+图\ref{fig:grow}中，每个播放区间内的电压由低值逐渐上升，后半段斜率明显增大，表现出 $a>0$ 时指数增长的特征。段末电压回落至起点，随后开始下一段指数增长。相邻复位点的时间间隔为 $1.560\unit{ms}$，对应重复频率 $f_r=1/T_r\approx641.03\unit{Hz}$。电压由约 $25.0\unit{mV}$ 增长至 $4.84725\unit V$，变化量为 $4.82225\unit V$，说明该信号在一个播放区间内具有明显的幅度增长。
+\pic[0.70]{实验一指数信号实验a小于0.png}{指数衰减实测波形；纵轴 $1\unit{V/div}$，时基 $500\unit{\mu s/div}$}{fig:decay}
+图\ref{fig:decay}中，电压在每段起始时迅速下降，随后下降速度逐渐减小并趋近基线，表现出 $a<0$ 时指数衰减的特征。相邻复位边沿约相隔 $3.1$ 格，时基为 $500\unit{\mu s/div}$，得到重复间隔约 $1.55\unit{ms}$，重复频率约为 $645\unit{Hz}$。增长与衰减波形的重复间隔接近，主要差别体现在区间内的幅度变化方向。
+
+两幅图分别对应正、负指数系数：增长信号的斜率随时间增大，衰减信号的斜率绝对值随时间减小。这一差异体现了指数系数符号对信号变化趋势的决定作用。
+
+\clearpage
+\subsection{指数包络正弦信号}
+\pic[0.70]{实验一指数正弦信号增长.png}{指数正弦增长实测波形；纵轴 $1\unit{V/div}$，时基 $500\unit{\mu s/div}$}{fig:sgrow}
+图\ref{fig:sgrow}在每段记录中均可见快速振荡，振荡幅度由小到大，且正、负峰值相对中心线共同外扩，表明变化的是振荡包络。段末复位后重新从较小幅度开始。局部相邻振荡间隔远小于包络重复间隔，两者对应不同时间尺度。
+\pic[0.70]{实验一指数正弦信号衰减.png}{指数正弦衰减实测波形；纵轴 $1\unit{V/div}$，时基 $500\unit{\mu s/div}$}{fig:sdecay}
+图\ref{fig:sdecay}的每段起始振荡幅度较大，随后上下包络逐渐向中心线收拢，符合 $a<0$ 的指数衰减正弦模型。增长和衰减两种波形均保留快速正弦振荡，包络变化方向相反，说明指数项控制振幅变化，而正弦项控制局部振荡。
+
+
+
+\clearpage
+\subsection{抽样信号与钟形信号}
+\pic[0.70]{实验一抽象信号.png}{抽样信号实测波形；纵轴 $2\unit{V/div}$，时基 $200\unit{\mu s/div}$}{fig:sa}
+图\ref{fig:sa}中央主峰明显高于两侧旁瓣，波形关于主峰位置近似左右对称。旁瓣围绕基线正负交替，远离中心后振幅总体减小，符合 Sa 函数的时域特征。主峰相对远端基线约高 $3.2$ 格，按 $2\unit{V/div}$ 换算，峰高约为 $6.4\unit V$。中央主瓣较宽、两侧旁瓣逐渐减小，体现了信号幅度集中在中心附近的特点。
+\pic[0.70]{实验一钟形信号.png}{钟形信号实测波形；纵轴 $2\unit{V/div}$，时基 $500\unit{\mu s/div}$}{fig:gauss}
+图\ref{fig:gauss}显示连续重复的钟形脉冲，每个脉冲具有平滑单峰，峰值两侧近似对称，并逐渐回到基线。相邻峰间约 $3.1$ 格，按 $500\unit{\mu s/div}$ 换算，重复间隔约为 $1.55\unit{ms}$。峰顶相对邻近基线约高 $2.4$ 格，对应峰高约 $4.8\unit V$。
+抽样信号与钟形信号均具有突出的中心主峰。抽样信号两侧存在交替旁瓣和零点，钟形信号则从峰值向两侧平滑衰减；这两项特征构成了区分两种信号的直接依据。模块通过重复播放，使单个波形的形状与重复间隔同时显示在屏幕上。
+
+\clearpage
+\section{仿真波形与实测比较}
+\pic[0.63]{实验一1.png}{指数增长与衰减的仿真结果；横轴单位为 s，纵轴单位为 V}{fig:sim1}
+图\ref{fig:sim1}的绿色曲线随时间加速增大，蓝色曲线随时间减小并逐渐趋近零。绿色曲线越到后段越陡，蓝色曲线越到后段越平缓，与实测指数增长和指数衰减波形的变化趋势一致。仿真连续展示指数函数的单调性，实测进一步呈现了模块分段重复输出的过程。
+\pic[0.63]{实验一2.png}{抽样信号与钟形信号的仿真结果}{fig:sim2}
+图\ref{fig:sim2}中，蓝色钟形曲线具有平滑单峰，两侧逐渐趋近基线；绿色抽样曲线具有突出的主瓣和正负交替的旁瓣。绿色曲线带有直流偏置，其旁瓣相对自身基线上下振荡。两条曲线中心位置接近，主峰形状和旁瓣结构的差异与实测结果一致。
+\pic[0.63]{实验一3.png}{指数包络正弦信号的仿真结果}{fig:sim3}
+图\ref{fig:sim3}在约 $0.85\unit s$ 后出现振荡，蓝色曲线的振幅逐渐减小，上下包络向中心线收拢，呈现指数衰减正弦信号的特征。实测衰减波形也表现出相同的包络变化，反映了指数项对正弦振幅的调制作用。
+
+\clearpage
+\section{典型信号的坐标绘图与特征分析}
+\pic[0.98]{figures/standard_signals.png}{六种典型信号的理论波形；采用归一化坐标，虚线为指数正弦包络}{fig:grid}
+图\ref{fig:grid}根据六种典型信号的解析式绘制。指数增长与衰减波形分别表现为斜率增大与斜率绝对值减小；指数正弦信号在相应指数包络内振荡；抽样信号具有中心主瓣和交替旁瓣；钟形信号则具有平滑、对称的单峰结构。这些特征与实测及仿真波形相互对应。
+对指数模型 $x(t)=b+A\mathrm e^{a(t-t_0)}$，有
+\begin{equation}
+\frac{\mathrm d x}{\mathrm dt}=a[x(t)-b].
+\end{equation}
+因此，信号相对基线的幅度越大，其斜率绝对值也越大。增长信号在后段变陡，衰减信号在起始处变化最快，均可由这一关系解释。指数正弦信号的包络服从同样的规律。
+抽样信号的零点位置决定主瓣宽度，高斯信号的参数 $\sigma$ 决定脉冲宽度。两者的归一化波形均关于中心对称，但前者具有正负交替的旁瓣，后者在峰值两侧平滑衰减。
+
+\clearpage
+\section{测量结果整理与误差讨论}
+\begin{table}[H]\centering\caption{主要实验结果}\label{tab:measure}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{p{2.1cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}X}\toprule
+信号 & 幅度与时间参数 & 波形特征\\\midrule
+指数增长 & 重复间隔 $1.560\unit{ms}$；电压变化量 $4.82225\unit V$ & 电压随时间加速上升，重复频率约 $641.03\unit{Hz}$\\
+指数衰减 & 重复间隔约 $1.55\unit{ms}$ & 起始下降较快，随后逐渐趋近基线\\
+指数正弦 & 快速振荡叠加指数包络 & 增长包络逐渐外扩，衰减包络逐渐收拢\\
+抽样信号 & 主峰高约 $6.4\unit V$ & 中心主瓣突出，旁瓣正负交替并逐渐减小\\
+钟形信号 & 峰高约 $4.8\unit V$；重复间隔约 $1.55\unit{ms}$ & 单峰平滑，两侧近似对称\\\bottomrule
+\end{tabularx}\end{table}
+\subsection{误差分析}
+示波器的曲线线宽、网格间距和光标定位会影响幅度与时间的读取。按格数换算得到的峰高和重复间隔保留近似值，能反映各类信号的主要幅度与时间尺度。通道直流偏置改变波形在屏幕中的位置，采用相对基线的幅度可以保持各信号之间的比较一致。
+模块将有限长度的信号片段循环播放，片段衔接处形成复位边沿。指数段的连续变化与复位处的电压跳变共同构成了实测显示；前者体现信号的解析规律，后者体现模块的输出方式。
+
+\section{实验结论与体会}
+本实验完成了指数增长、指数衰减、指数正弦增长、指数正弦衰减、抽样信号和钟形信号的观察与对比。实测中指数段的单调趋势及指数正弦的包络变化均与解析式一致；抽样信号的主瓣与交替旁瓣、钟形信号的平滑单峰与近似对称性也得到清楚展示。仿真进一步验证了各类波形的基本形状。
+通过实验，将解析式中的指数系数、正弦振荡和脉冲宽度与实际波形建立了联系。指数系数决定幅度增减方向，正弦分量决定局部振荡，Sa 函数与高斯函数则呈现不同的主峰和旁瓣结构。示波器的幅度和时间读数进一步给出了信号的峰高、变化范围及重复间隔，使波形观察与定量分析相结合。
+
+\end{document}

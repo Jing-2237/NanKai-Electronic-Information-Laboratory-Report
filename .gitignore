@@ -1,0 +1,25 @@
+# LaTeX build files
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.nav
+*.snm
+*.vrb
+# Local editor and build state
+__pycache__/
+.DS_Store
+Thumbs.db
+*.workspace
+*.uvgui.*
+*.obj
+*.o
+*.crf
+*.lnp
+Objects/
+Listings/
+History/

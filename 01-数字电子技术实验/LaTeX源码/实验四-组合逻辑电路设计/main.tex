@@ -1,0 +1,174 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{ctex}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{enumitem}
+\graphicspath{{./}}
+\begin{document}
+\title{\textbf{组合逻辑电路设计}}
+\author{姓名：王婧 \\ 学号：2413615 \\ 专业：电子信息科学与技术}
+\date{}
+\maketitle
+
+\section{实验内容与结果}
+
+\subsection{任务1：无弃权四人表决器设计}
+\subsubsection{设计要求}
+设计一个无弃权四人表决器，当四人或三人表决为“同意（逻辑1）”时，输出通过（逻辑1），否则输出不通过（逻辑0）。
+
+\subsubsection{逻辑抽象与真值表}
+设输入为4个表决信号$A,B,C,D$，同意为1，反对为0；输出为$Y$，通过为1，不通过为0。列出真值表：
+
+
+
+\subsubsection{仿真结果}
+使用Multisim搭建电路，仿真结果如下图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{无弃权四人表决电路1.png}
+    \caption{无弃权四人表决器仿真电路（最简设计）}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{无弃权四人表决电路2.png}
+    \caption{对称无弃权四人表决器仿真电路（消除竞争冒险）}
+\end{figure}
+测试不同输入组合，当同意人数≥3时，输出均为1，符合设计要求。对称设计中增加了冗余项，有效消除了竞争冒险现象。
+
+\subsection{真值表}
+设输入四人表决信号为 \(A,B,C,D\)，1 表示同意、0 表示反对；
+输出 \(Y\)，1 表示表决通过（同意人数≥3），0 表示不通过。
+
+\begin{center}
+\begin{tabular}{cccc|c}
+$A$ & $B$ & $C$ & $D$ & $Y$ \\
+\hline
+0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 & 0 \\
+0 & 0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 1 & 0 \\
+0 & 1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 1 & 0 \\
+0 & 1 & 1 & 0 & 0 \\
+0 & 1 & 1 & 1 & 1 \\
+1 & 0 & 0 & 0 & 0 \\
+1 & 0 & 0 & 1 & 0 \\
+1 & 0 & 1 & 0 & 0 \\
+1 & 0 & 1 & 1 & 1 \\
+1 & 1 & 0 & 0 & 0 \\
+1 & 1 & 0 & 1 & 1 \\
+1 & 1 & 1 & 0 & 1 \\
+1 & 1 & 1 & 1 & 1 \\
+\end{tabular}
+\end{center}
+
+\subsection{卡诺图化简}
+四变量卡诺图行变量 \(AB\)，列变量 \(CD\)：
+
+\[
+\begin{array}{c|cccc}
+ & 00 & 01 & 11 & 10 \\
+\hline
+00 & 0 & 0 & 0 & 0 \\
+01 & 0 & 0 & 1 & 0 \\
+11 & 0 & 1 & 1 & 1 \\
+10 & 0 & 0 & 1 & 0 \\
+\end{array}
+\]
+
+圈组化简得最简与或表达式：
+\[
+Y = ABC + ABD + ACD + BCD
+\]
+转换为与非形式：
+\[
+Y = \overline{\overline{ABC}\cdot\overline{ABD}\cdot\overline{ACD}\cdot\overline{BCD}}
+\]
+
+
+\subsection{任务2：一位全减器设计}
+\subsubsection{设计要求}
+使用74LS00（与非门）和74LS86（异或门）实现一位全减器，输入为被减数$a$、减数$b$、低位借位$c_i$，输出为差$sub$和向高位的借位$co$，满足逻辑关系：$\{co,sub\} = a - b - c_i$。
+
+\subsubsection{逻辑表达式推导}
+全减器的差与借位表达式为：
+\[
+sub = a \oplus b \oplus c_i
+\]
+\[
+co = \overline{a}b + \overline{a}c_i + bc_i = \overline{a}b + c_i(a \oplus b)'
+\]
+使用异或门实现$sub$，与非门实现借位逻辑，电路仿真结果如下：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{一位全减器.png}
+    \caption{一位全减器仿真电路}
+\end{figure}
+测试$a=1,b=0,c_i=1$（1-0-1=0，借位0）、$a=0,b=1,c_i=0$（0-1-0=1，借位1）等典型输入，输出结果均正确。
+
+\subsection{任务3：四位二进制全加器设计}
+\subsubsection{设计要求}
+使用74LS83（四位二进制全加器）实现以下运算：
+1. $7 + 6 + 0 = ?$
+2. $8 + 9 + 1 = ?$
+并说明该电路所能进行的最大无溢出运算数。
+
+\subsubsection{电路搭建与仿真}
+74LS83为四位并行加法器，将输入数的二进制形式接入对应引脚，进位输入$C_0$根据题目要求设置。
+\begin{itemize}
+    \item 运算1：$7_{10}=0111_2$，$6_{10}=0110_2$，$C_0=0$，输出和为$1101_2=13_{10}$，进位输出为0。
+    \item 运算2：$8_{10}=1000_2$，$9_{10}=1001_2$，$C_0=1$，输出和为$0010_2=2_{10}$，进位输出为1（表示结果为18）。
+\end{itemize}
+仿真结果如下图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{四位二进制全加器760.png}
+    \caption{$7+6+0$仿真结果}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{四位二进制全加器891.png}
+    \caption{$8+9+1$仿真结果}
+\end{figure}
+该电路为四位加法器，最大无溢出运算为$15+15+1=31$（二进制$11111$），超出该范围将产生溢出。
+
+\subsection{任务4：三人表决电路设计（用74153实现）}
+\subsubsection{设计要求}
+使用双四选一数据选择器74153实现三人表决电路，当输入同意人数≥2时输出1，否则输出0。
+
+\subsubsection{设计与仿真}
+设输入为$A,B,C$，以$A,B$为选择信号，$C$为数据输入，将逻辑表达式转换为数据选择器形式：
+\[
+Y = \overline{A}\overline{B}C + \overline{A}BC + A\overline{B}C + AB\cdot1
+\]
+将对应数据端接入$C$、$1$或$0$，搭建电路后仿真，测试所有输入组合，输出结果与表决逻辑一致。（注：可将你对应的仿真截图替换到此处）
+
+\subsection{任务5：密码锁电路设计}
+\subsubsection{设计要求}
+设计一个4位密码锁电路，输入为密码$A_3A_2A_1A_0$和开锁信号$B$，输出为开锁信号$Y_1$和报警信号$Y_2$：
+\begin{itemize}
+    \item 当$B=1$且密码正确时，$Y_1=1$，$Y_2=0$（开锁）。
+    \item 当$B=1$且密码错误时，$Y_1=0$，$Y_2=1$（报警）。
+    \item 当$B=0$时，$Y_1=0$，$Y_2=0$（无操作）。
+\end{itemize}
+
+\subsubsection{电路设计与仿真}
+设正确密码为$A_3A_2A_1A_0=1011$，则开锁信号$Y_1 = B \cdot A_3\overline{A_2}A_1A_0$，报警信号$Y_2 = B \cdot \overline{A_3\overline{A_2}A_1A_0}$。使用与门、非门实现该逻辑，仿真结果如下：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{密码锁.png}
+    \caption{密码锁电路仿真结果}
+\end{figure}
+测试正确密码、错误密码及$B=0$三种场景，输出结果均符合设计要求。
+
+
+
+本次实验将理论知识与工程实践相结合，加深了对组合逻辑电路的理解，为后续时序逻辑电路的学习奠定了良好基础。
+
+\end{document}

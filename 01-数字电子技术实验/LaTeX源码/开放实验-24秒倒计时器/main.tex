@@ -1,0 +1,232 @@
+\documentclass[12pt]{ctexart}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+
+\usepackage{ctex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+
+
+\section{功能描述}
+
+本实验要求设计并仿真一个 24 秒倒计时器，具体设计要求如下：
+
+\begin{enumerate}
+    \item 倒计数器从 24 秒开始，递减至 00 秒停止，计时误差不超过 $\pm 1\%$。
+    \item 具有启动、暂停、复位的功能键。启动：从当前值开始倒计时；暂停：保持当前值；复位：复位到 24 秒重新开始倒计时。
+    \item 倒计时至 0 时，停止计时并点亮相应的 LED 给出提示，按复位键后重新开始倒计时。
+    \item 可自主设计增加其他功能。
+\end{enumerate}
+
+
+
+\section{电路原理分析}
+
+\subsection{电路原理图}
+
+整体电路在 Multisim 中搭建，如图~\ref{fig:circuit} 所示。电路由时钟产生电路、控制电路、计数电路、译码显示电路以及到时指示电路五个部分组成。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{电路原理图.png}
+    \caption{24 秒倒计时器整体电路原理图}
+    \label{fig:circuit}
+\end{figure}
+
+\subsection{总体设计方案}
+
+系统的信号流程为：555 定时器（A1）产生 1\,Hz 的标准秒脉冲，经由逻辑门构成的控制电路进行门控后，送入两片 74192N（U1、U5）级联组成的两位十进制减计数器；计数器的 BCD 输出经两片 CD4511（U2、U6）译码后，驱动两位共阴极七段数码管（U3、U7）显示当前秒数；当计数减到 00 时，由检测逻辑关闭时钟通路使计数停止，并通过 7402N（U4A）点亮 LED（X2）给出到时提示。begin、continue、reset 三个按键分别实现启动、继续与复位功能。
+
+\begin{tikzpicture}[
+    line width=0.8pt,
+    >={Stealth[length=3mm,width=2.4mm]},
+    box/.style={
+        draw=black, fill=white, rectangle,
+        minimum width=2.8cm, minimum height=1.5cm,
+        align=center, inner sep=4pt, font=\large
+    }
+]
+    % ---------- 五个功能模块 ----------
+    \node[box] (pulse)   at (0,4)    {秒脉冲\\发生器};
+    \node[box] (counter) at (5,4)    {计数器};
+    \node[box] (decode)  at (10.5,4) {译码\\显示};
+    \node[box] (control) at (0,0)    {控制电路};
+    \node[box] (alarm)   at (10.5,0) {报警电路};
+ 
+    % ---------- 顶部信号流 ----------
+    \draw[->] (1.4,4) -- (3.6,4);             % 秒脉冲发生器 -> 计数器
+    \draw[->] (6.4,4.28) -- (9.1,4.28);       % 计数器 -> 译码显示（十位）
+    \draw[->] (6.4,3.72) -- (9.1,3.72);       % 计数器 -> 译码显示（个位）
+ 
+    % ---------- 计数器 -> 报警电路 ----------
+    \draw[->] (7.6,4.28) -- (7.6,0) -- (9.1,0);
+    \fill (7.6,4.28) circle (2.2pt);
+ 
+    % ---------- 控制电路 -> 秒脉冲发生器 / 计数器 ----------
+    \draw[->] (0,0.75) -- (0,3.25);           % 控制电路 -> 秒脉冲发生器
+    \draw[->] (0,1.6) -- (5,1.6) -- (5,3.25); % 控制电路 -> 计数器
+    \fill (0,1.6) circle (2.2pt);
+ 
+    % ---------- 控制输入（启动 / 暂停 / 复位）----------
+    \draw[->] (2.8, 0.4) -- (1.4, 0.4);
+    \draw[->] (2.8, 0.0) -- (1.4, 0.0);
+    \draw[->] (2.8,-0.4) -- (1.4,-0.4);
+\end{tikzpicture}
+
+\subsection{时钟产生电路（555 定时器）}
+
+555 定时器接成多谐振荡器，产生连续的方波脉冲作为计数时钟。其中 $R_2$ 接于 $V_{CC}$ 与放电端之间，$R_3$ 接于放电端与阈值/触发端之间，$C_1$ 接在阈值端与地之间，$C_2$（$10\,\mathrm{nF}$）为控制端旁路电容，用于稳定比较电压。振荡频率为
+
+\begin{equation}
+    f=\frac{1.44}{(R_2+2R_3)\,C_1}.
+\end{equation}
+
+代入电路参数 $R_2=10\,\mathrm{k}\Omega$、$R_3=2.2\,\mathrm{k}\Omega$、$C_1=100\,\mu\mathrm{F}$：
+
+\begin{equation}
+    f=\frac{1.44}{(10\times10^{3}+2\times2.2\times10^{3})\times100\times10^{-6}}
+     =\frac{1.44}{1.44}\approx 1\,\mathrm{Hz}.
+\end{equation}
+
+即振荡周期 $T\approx 1\,\mathrm{s}$，每个时钟脉冲恰好对应 1 秒，满足秒计时的要求。考虑充放电的实际系数 $\ln 2\approx0.693$，精确周期 $T\approx0.998\,\mathrm{s}$，相对偏差约 $0.2\%$，远小于题目要求的 $\pm 1\%$；在 Multisim 中元件为理想模型，计时误差可视为由该理论偏差决定，完全满足精度指标。
+
+\subsection{计数电路（74192 减计数器）}
+
+74192 是同步十进制可逆（加/减）计数器，具有两个独立时钟输入端 UP（加计数）和 DOWN（减计数），并带有异步置数端 $\overline{\text{LOAD}}$（低电平有效）、异步清零端 CLR（高电平有效）、借位输出端 $\overline{\text{BO}}$ 和进位输出端 $\overline{\text{CO}}$。
+
+本设计中两片 74192 分别作为倒计时的十位与个位计数器。秒脉冲只接到低位（个位，U1）的 DOWN 减计数端，UP 端接高电平；个位计数器的借位输出 $\overline{\text{BO}}$ 接至高位（十位，U5）的 DOWN 端，从而实现两位十进制的级联减计数。每来一个时钟，个位减 1；当个位由 0 减至 9 时产生一次借位脉冲，使十位减 1。
+
+为实现"复位到 24"，复位时通过 $\overline{\text{LOAD}}$ 端将预置数据异步置入两片计数器。十位预置 2，个位预置 4，对应的 BCD 数据如表~\ref{tab:preset} 所示（D 为最高位，A 为最低位）。这样按下复位键后，显示立即回到 24。
+
+\begin{table}[H]
+    \centering
+    \caption{两位计数器的预置（复位）数据}
+    \label{tab:preset}
+    \begin{tabular}{ccccccc}
+        \toprule
+        数位 & 预置值 & D & C & B & A & 接法 \\
+        \midrule
+        十位（U5） & 2 & 0 & 0 & 1 & 0 & B 端接 $V_{CC}$，其余接地 \\
+        个位（U1） & 4 & 0 & 1 & 0 & 0 & C 端接 $V_{CC}$，其余接地 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{译码与显示电路（CD4511 与数码管）}
+
+CD4511 是 BCD 锁存／七段译码／驱动器，可直接驱动共阴极数码管。其输入 A$\sim$D 接收来自 74192 的 BCD 计数输出，输出 a$\sim$g 接七段数码管对应段。使用时将试灯端 $\overline{\text{LT}}$、灭灯端 $\overline{\text{BI}}$ 接高电平（不工作），锁存允许端 LE 接低电平（直通显示），使数码管实时跟随计数值显示。两片 4511 与两位数码管分别对应十位和个位，从而把计数器的二进制状态转换为人可读的十进制数字。
+
+\subsection{控制电路（启动、暂停、复位与到时指示）}
+
+控制电路由 7410N（三输入与非门 U9A）、7404N（反相器 U10A）和 7402N（或非门 U4A）以及 begin、continue、reset 三个按键（均设为空格键 Key = Space）配合 $R_1$（$1\,\mathrm{k}\Omega$）等组成，完成以下功能：
+
+\begin{itemize}
+    \item \textbf{时钟门控（启动/暂停）}：555 的 1\,Hz 脉冲并不直接送入计数器，而是先经 7410 与非门门控、再经 7404 反相整形后才送到计数器的 DOWN 端。与非门的另外几个输入作为"运行允许"和"未到零"控制：运行允许有效且尚未减到 00 时，时钟脉冲被放行，计数器正常倒计时（启动）；当控制信号无效时，时钟通路被关闭，计数器因无时钟而保持当前状态（暂停），实现"暂停：保持当前值"。begin 用于启动计时，continue 用于暂停后继续计数。
+    \item \textbf{复位}：reset 按键作用于两片 74192 的 $\overline{\text{LOAD}}$ 端，异步置入预置数 24，使倒计时重新从 24 开始，即"复位到 24 秒重新开始倒计时"。
+    \item \textbf{到时停止与 LED 指示}：当倒计时减到 00 时，由计数器输出/借位构成的检测逻辑产生有效信号，一方面经与非门关闭送往计数器的时钟通路，使计数停止并保持 00 显示；另一方面经 7402 或非门（U4A）输出有效电平点亮 LED（X2），给出"计时到"的提示。按下复位键后计数器重新置入 24，LED 熄灭，可重新开始倒计时。
+\end{itemize}
+
+\subsection{整体工作过程}
+
+\begin{enumerate}
+    \item 上电后按 reset，两片计数器被置入 24，数码管显示 \textbf{24}，LED 熄灭。
+    \item 按 begin 启动，时钟通路打开，显示按 1 秒间隔依次递减：$24\to23\to\cdots\to01\to00$。
+    \item 计时过程中按暂停（释放运行状态），时钟被关闭，显示停在当前值；按 continue 后从当前值继续倒计时。
+    \item 减到 \textbf{00} 时，检测逻辑关闭时钟、计数停止，显示保持 00，同时 LED 点亮指示到时。
+    \item 再次按 reset，重新置入 24、LED 熄灭，进入下一轮倒计时。
+\end{enumerate}
+
+\section{仿真分析结果}
+
+\subsection{仿真方法}
+
+本设计在 Multisim 仿真软件中搭建电路并进行交互式仿真验证。元器件均选用 Multisim 元件库中的标准/虚拟器件：时钟源采用 555\_VIRTUAL（A1），计数器采用 74192N（U1、U5），译码驱动采用 4511BP（U2、U6），显示采用共阴极七段数码管（U3、U7），逻辑门采用 7410N、7404N、7402N，到时指示采用 LED（X2），电源电压设为 $10\,\mathrm{V}$。
+
+仿真时启动交互式仿真，用键盘空格键（Key = Space）分别操作 begin（启动）、continue（继续）、reset（复位）三个开关，实时观察两位数码管的显示变化以及 LED 的亮灭情况，并结合 555 输出周期判断计时是否准确。
+
+\subsection{仿真分析结果}
+
+复位后系统从 24 开始倒计时，如图~\ref{fig:24} 所示，数码管正确显示初始值 \textbf{24}，验证了预置（复位到 24）功能。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{倒计时开始24.png}
+    \caption{倒计时开始，显示 24}
+    \label{fig:24}
+\end{figure}
+
+启动后计数器按 1 秒间隔递减。图~\ref{fig:20} 为倒计时进行中显示 \textbf{20} 的状态，说明十位、个位计数及级联借位工作正常。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{倒计时显示20.png}
+    \caption{倒计时进行中，显示 20}
+    \label{fig:20}
+\end{figure}
+
+继续递减后进入十位为 0 的区间，图~\ref{fig:08} 为显示 \textbf{08} 的状态，表明个位由 9 逐次减小、十位已减为 0，借位级联与译码显示均正确。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{倒计时显示08.png}
+    \caption{倒计时进行中，显示 08}
+    \label{fig:08}
+\end{figure}
+
+当倒计时减到 00 时，计数自动停止并保持 \textbf{00} 显示，同时 LED 被点亮，如图~\ref{fig:00} 所示，验证了到时停止与 LED 提示功能。此后按复位键即可重新回到 24 并开始新一轮倒计时。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{倒计时结束显示00.png}
+    \caption{倒计时结束，显示 00 并点亮 LED}
+    \label{fig:00}
+\end{figure}
+
+经多次仿真观察，从 24 减到 00 所用时间与 24 秒基本一致，秒间隔均匀，计时误差在 $\pm 1\%$ 以内，各功能键动作正确，达到了设计要求。
+
+\section{总结}
+
+\subsection{与设计要求的对比}
+
+将本设计的实现情况与题目要求逐条对照，如表~\ref{tab:compare} 所示，四项要求均已实现。
+
+\begin{table}[H]
+    \centering
+    \caption{设计实现情况与题目要求对比}
+    \label{tab:compare}
+    \begin{tabular}{p{0.5\textwidth}cp{0.28\textwidth}}
+        \toprule
+        题目要求 & 是否满足 & 实现方式 \\
+        \midrule
+        从 24 减至 00 停止，误差 $\le\pm1\%$ & 满足 & 555 产生 1\,Hz 时钟，理论偏差约 0.2\% \\
+        启动 / 暂停 / 复位功能键 & 满足 & 门控时钟 + $\overline{\text{LOAD}}$ 置数 \\
+        到 0 停止并点亮 LED，复位后重启 & 满足 & 到零检测关闭时钟，7402 驱动 LED \\
+        自主增加功能 & 满足 & 增设 continue（暂停后继续）按键 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{优势}
+
+\begin{itemize}
+    \item 方案结构清晰、分工明确，时钟、计数、译码显示、控制四部分相互独立，便于分析与调试。
+    \item 采用 555 多谐振荡器产生秒脉冲，参数 $(R_2+2R_3)C_1=1.44\,\mathrm{s}$ 使频率恰好为 1\,Hz，计时精度高，理论误差远小于 $\pm 1\%$。
+    \item 利用 74192 的异步置数功能实现"复位到 24"，并以借位输出 $\overline{\text{BO}}$ 完成两位级联，逻辑简洁可靠。
+    \item 通过逻辑门对时钟进行门控，同时实现启动、暂停、到零停止三种状态，并以 LED 直观指示到时，人机交互友好。
+\end{itemize}
+
+\subsection{不足与改进方向}
+
+\begin{itemize}
+    \item 555 多谐振荡器输出占空比不为 50\%（高电平时间偏长），且本设计使用了 $100\,\mu\mathrm{F}$ 电解电容，实际硬件中电容容差与温漂会带来频率偏差，可改用石英晶振分频获得更高精度的秒脉冲。
+    \item 到时仅以 LED 提示，缺少声音报警，可增加蜂鸣器构成声光同时报警。
+    \item 当前仅完成 24$\to$00 的单次倒计时，可进一步扩展自动重装、可调初值（如 14 秒/24 秒切换）等功能，使其更接近实际比赛计时器。
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,564 @@
+
+\documentclass[a4paper,11pt,UTF8]{ctexart}
+
+% ==================== 宏包载入 ====================
+\usepackage[margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{tabularx}
+
+\usepackage{ctex}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{enumitem}
+
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+% ==================== 页眉页脚 ====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 智慧消防物联网虚拟仿真实验}
+\fancyhead[R]{\small 实验报告}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ==================== 标题格式 ====================
+\titleformat{\section}{\Large\bfseries\color{black!85}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{black!80}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% ==================== 代码样式 ====================
+\definecolor{codegray}{rgb}{0.95,0.95,0.95}
+\definecolor{codekey}{rgb}{0.0,0.0,0.6}
+\definecolor{codecomment}{rgb}{0.25,0.5,0.35}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codegray},
+  keywordstyle=\color{codekey}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  frame=single,
+  rulecolor=\color{black!30},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+}
+
+% ==================== 信息表 ====================
+\newcommand{\infoitem}[2]{%
+  \textbf{#1}~\underline{\makebox[6cm][c]{#2}}\quad}
+
+% ==================== 文档开始 ====================
+\begin{document}
+
+% -------------------- 封面页 --------------------
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\Huge\bfseries 智慧消防物联网\\[6pt]虚拟仿真实验\\[10pt]实\quad 验\quad 报\quad 告\par}
+\vspace{2cm}
+
+\begin{tikzpicture}
+\draw[thick] (0,0) -- (12,0);
+\end{tikzpicture}
+
+\vspace{2cm}
+{\large
+\begin{tabular}{rl}
+\textbf{实\ 验\ 名\ 称：} & 智慧消防物联网虚拟仿真实验 \\[10pt]
+\textbf{实\ 验\ 平\ 台：} & 国家虚拟仿真实验教学课程共享平台 \\[10pt]
+\textbf{依\ 托\ 单\ 位：} & 南开大学 \\[10pt]
+\textbf{所\ 在\ 学\ 院：} & 电子信息与光学工程学院\\[10pt]
+\textbf{专业\ /\ 班级：} & 电子信息科学与技术\\[10pt]
+\textbf{学\hspace{2.5em}号：} & 2413615 \\[10pt]
+\textbf{姓\hspace{2.5em}名：} & 王婧\\[10pt]
+
+\end{tabular}}
+
+\vfill
+{\large \textbf{南\quad 开\quad 大\quad 学}\par}
+\end{titlepage}
+
+% -------------------- 目录 --------------------
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{实验目的}
+\label{sec:purpose}
+
+通过本次"智慧消防物联网虚拟仿真实验"，结合国家虚拟仿真实验教学课程共享平台中由南开大学开发的实验项目，达成以下学习目标：
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+  \item 理解物联网三层体系架构（感知层、传输层、应用层）的基本概念、关键技术及其在智慧消防领域的具体落地形式；
+  \item 掌握 LoRa、NB-IoT、ZigBee 等主流低功耗广域 / 短距离无线通信技术的工作机理、协议特征及典型应用场景；
+  \item 掌握无线传感节点的硬件构成（传感器、处理器、通信模组、报警执行器、电池电源）及关键设计参数（输入/输出电压、总电量、休眠占空比等）的匹配与计算方法；
+  \item 掌握传输层 TCP/UDP、应用层 MQTT/CoAP/HTTP 等通信协议的特点，能够根据组网需求合理选型；
+  \item 掌握智慧消防系统在实验室场景以及"三小场所"（小档口、小作坊、小娱乐场所）下的传感节点布点策略；
+  \item 通过电气火灾应急处理与引导逃生的沉浸式仿真，理解智慧消防"监测—传输—联动—处置"闭环的工作流程；
+  \item 结合"中国芯"工程与国产集成电路产业发展现状，思考青年学子在科技报国中的使命担当。
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{实验总体完成情况.jpg}
+\caption{实验总体完成情况}
+\label{fig:6-4b}
+\end{figure}
+
+% ============================================================
+\section{实验环境与设备}
+\label{sec:env}
+
+\begin{table}[ht]
+\centering
+\caption{实验环境配置一览}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{4cm}p{9.5cm}}
+\toprule
+\textbf{项目} & \textbf{说明} \\
+\midrule
+实验平台 & 国家虚拟仿真实验教学课程共享平台 \\
+平台网址 & \url{http://www.ilab-x.com/details/2020?id=6494&isView=true} \\
+依托机构 & 南开大学虚拟仿真实验教学项目共享平台 \\
+浏览器要求 & Google Chrome 或 Mozilla Firefox（最新稳定版） \\
+硬件要求 & 主流 PC（建议 8\,GB 内存以上），支持 WebGL 的显卡 \\
+网络要求 & 宽带互联网，建议下行速率 \(\geq 10\,\text{Mbps}\) \\
+操作终端 & 键盘 + 鼠标（WASD 移动、鼠标视角、ESC 显示鼠标） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{实验原理}
+\label{sec:theory}
+
+\subsection{物联网三层体系架构}
+
+物联网（Internet of Things, IoT）经过十余年的发展，已经形成被广泛接受的三层架构模型：
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{感知层（Perception Layer）：}负责"末端取数"，由各类传感器、执行器及对应的微控制单元（MCU）构成，完成对物理世界温度、湿度、烟雾浓度、可燃 / 有毒气体浓度、电气电流等参数的采集与初步处理；
+  \item \textbf{传输层（Network Layer）：}负责"通道送数"，将感知层数据通过有线或无线方式经接入网汇聚至核心网，再经互联网/移动网传送至云端，涉及 LoRa、NB-IoT、ZigBee、4G/5G 等接入技术与 TCP/UDP、MQTT/CoAP/HTTP 等通信协议；
+  \item \textbf{应用层（Application Layer）：}负责"决策用数"，依托云平台与人工智能算法进行数据存储、可视化、告警联动、远程控制及业务集成，最终面向用户提供智慧消防、智慧城市、智慧农业等应用服务。
+\end{itemize}
+
+智慧消防（Smart Fire Protection）即典型的物联网纵向行业应用，其核心目标是把"被动响应"转化为"主动预警"，把"经验决策"转化为"数据驱动决策"。
+
+\subsection{主流无线通信技术对比}
+
+\begin{table}[ht]
+\centering
+\caption{LoRa / NB-IoT / ZigBee 关键指标对比}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{p{2.6cm}p{3.2cm}p{3.2cm}p{3.2cm}}
+\toprule
+\textbf{指标} & \textbf{LoRa} & \textbf{NB-IoT} & \textbf{ZigBee} \\
+\midrule
+工作频段 & ISM 免授权（433/470/868/915\,MHz） & 蜂窝授权（Sub-GHz Band） & ISM 免授权（2.4\,GHz） \\
+覆盖距离 & 城区 1--3\,km，郊区 5--15\,km & 城区 1--10\,km（增益约 20\,dB） & \(\sim 10\)--100\,m \\
+传输速率 & 0.3--50\,kbps & 上行约 250\,kbps & 250\,kbps \\
+功耗特征 & 极低（休眠 \(\mu\)A 级） & 低（PSM/eDRX 机制） & 较低 \\
+组网方式 & 星型为主，可 Mesh 扩展 & 蜂窝星型 & Mesh / 树状 / 星型 \\
+节点容量 & 单网关数千节点 & 单基站数万节点 & 理论最多 65536 节点 \\
+典型应用 & 烟感、表计、农业 & 智能门锁、跟踪器 & 室内自动化、楼宇 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{无线传感节点硬件构成}
+
+一个完整的无线传感节点（Wireless Sensor Node）由五大功能模块组成：
+
+\[
+\text{节点} = \underbrace{\text{传感器}}_{\text{感知}} + \underbrace{\text{MCU 处理器}}_{\text{计算}} + \underbrace{\text{通信模组}}_{\text{传输}} + \underbrace{\text{报警器}}_{\text{执行}} + \underbrace{\text{电池电源}}_{\text{能量}}
+\]
+
+\noindent 节点的续航时间可由下式估算：
+\[
+T_{\text{life}} = \frac{Q_{\text{bat}}}{I_{\text{avg}}}, \qquad
+I_{\text{avg}} = D \cdot I_{\text{active}} + (1-D) \cdot I_{\text{sleep}}
+\]
+其中 \(Q_{\text{bat}}\) 为电池总电量（mAh），\(D\) 为休眠占空比（即工作时间占总时间的比例），\(I_{\text{active}}\)、\(I_{\text{sleep}}\) 分别为节点活跃 / 休眠态电流。可见，\textbf{降低占空比 \(D\) 是延长电池寿命的核心手段}。
+
+\subsection{物联网传输层与应用层协议}
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{TCP（Transmission Control Protocol）：}面向连接、提供可靠字节流服务，适合对数据可靠性要求高、带宽资源充裕的场景；
+  \item \textbf{UDP（User Datagram Protocol）：}无连接、轻量、低开销，适合 NB-IoT 等资源受限或实时性优先的场景；
+  \item \textbf{MQTT（Message Queuing Telemetry Transport）：}基于 TCP 的发布/订阅协议，头部最小仅 2 字节，对低带宽、高时延网络友好，是智慧消防云端汇聚的事实标准；
+  \item \textbf{CoAP（Constrained Application Protocol）：}基于 UDP 的"类 HTTP"协议，专为受限设备设计，常与 NB-IoT 组合；
+  \item \textbf{HTTP（HyperText Transfer Protocol）：}通用 Web 协议，调试方便但报文较重，适合后台管理界面对设备的偶发调用。
+\end{itemize}
+
+% ============================================================
+\section{实验内容与步骤}
+\label{sec:steps}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{仿真实验任务.jpg}
+\caption{仿真实验任务}
+\label{fig:6-4b}
+\end{figure}
+
+\subsection{步骤 1：基于 LoRa 的烟感无线传感节点的虚拟设计实验}
+
+\textbf{所在单元：}虚仿实验 $\to$ 感知层无线传感节点虚拟设计实验。\\
+\textbf{任务目标：}基于 LoRa 通信模组，完成烟感探测节点的自由组装及搭建。\\
+
+
+\subsubsection{设计思路}
+
+由于烟感节点部署密度大、维护困难，应优先满足"低功耗 + 中距离 + 低成本"的诉求，因此通信侧选用 LoRa 模组（典型如 SX1278）。完整设计思路：
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{传感器选型：}选择光电式烟雾传感器（"光电+迷宫"结构），原理是当烟雾颗粒进入暗室后散射红外光，使光电二极管输出电流变化；相比电离式烟感，对阴燃烟更敏感、无放射源、绿色环保；
+  \item \textbf{处理器选型：}选择超低功耗 MCU（如 STM8L152），具备多种低功耗模式（Active-Halt、Halt），运行电流可降至 \(\mu\)A 级；
+  \item \textbf{通信模块选型：}选用 LoRa 模组 SX1278，采用 LoRa Chirp 扩频调制，470\,MHz 频段，接收灵敏度可达 \(-148\,\text{dBm}\)；
+  \item \textbf{报警器选型：}选择有源蜂鸣器，单片机 GPIO 直接驱动，触发后可现场声光告警；
+  \item \textbf{电池选型：}选择 18650 锂电池，标称容量约 2500--3000\,mAh，输出 3.7\,V，可经 LDO 稳压至 3.3\,V 供电。
+\end{enumerate}
+
+\subsubsection{参数匹配验证}
+
+对照"参数设定"对话框输入：
+\[
+V_{\text{in}} = 3.7\,\text{V}, \quad V_{\text{out}} = 3.3\,\text{V}, \quad
+Q_{\text{bat}} \approx 2600\,\text{mAh}
+\]
+按典型烟感节点"每 10\,s 唤醒一次、每次工作 50\,ms"估算占空比：
+\[
+D = \frac{50\,\text{ms}}{10\,\text{s}} = 0.5\,\%
+\]
+假设 \(I_{\text{active}} = 50\,\text{mA}\)、\(I_{\text{sleep}} = 5\,\mu\text{A}\)，则：
+\[
+I_{\text{avg}} \approx 0.005 \times 50 + 0.995 \times 0.005 = 0.255\,\text{mA}
+\]
+\[
+T_{\text{life}} = \frac{2600}{0.255} \approx 10196\,\text{h} \approx 425\,\text{天}
+\]
+\textbf{结论：}所选参数可保证节点续航 \(\geq 1\) 年，满足实际部署需求。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{基于 LoRa 的烟感无线传感节点的虚拟设计实验.jpg}
+\caption{烟感无线节点设计}
+\label{fig:6-4b}
+\end{figure}
+
+
+
+% ------------------------------------------------------------
+\subsection{步骤 2：基于 NB-IoT 的温湿度无线传感节点的虚拟设计实验}
+
+\textbf{任务目标：}基于 NB-IoT 通信模组，完成温湿度探测节点的设计与搭建。
+
+\subsubsection{选型与设计}
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{传感器：}选择 SHT30 数字温湿度传感器。SHT30 集成在全新设计优化的 CMOSens$^\circledR$ 芯片上，电压 \(2.4\)--\(5.5\)\,V，电流约 2\,\(\mu\)A，对外提供 I$^2$C 数字接口（典型频率 1\,MHz），可同时输出温度和相对湿度，且校准曲线烧录在 OTP 中；
+  \item \textbf{处理器：}选择 STM8L152，与 SHT30 通过 I$^2$C 通信；
+  \item \textbf{通信模块：}选择 BC35-G（移远 NB-IoT 模组），支持 B5/B8/B20 频段，深度覆盖 +20\,dB；
+  \item \textbf{报警器：}有源蜂鸣器；
+  \item \textbf{电池：}18650 锂电池。
+\end{itemize}
+
+\subsubsection{参数设定}
+
+\begin{table}[ht]
+\centering
+\caption{NB-IoT 温湿度节点参数设定}
+\begin{tabular}{lc}
+\toprule
+\textbf{参数项} & \textbf{设定值} \\
+\midrule
+输入电压 \(V_{\text{in}}\) & \(3.7\,\text{V}\) \\
+输出电压 1（MCU/Sensor） & \(3.3\,\text{V}\) \\
+输出电压 2（NB-IoT 模组） & \(3.3\,\text{V}\) \\
+总电量 \(Q_{\text{bat}}\) & \(2600\,\text{mAh}\) \\
+休眠占空比 \(D\) & \(1\%\)（每 \(100\,\text{s}\) 上报 1 次温湿度） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent NB-IoT 模组在 PSM（Power Saving Mode）下休眠电流可低至 \(3\,\mu\)A 量级，但发送数据时瞬时电流可达 \(220\,\text{mA}\)；因此电池端必须配备足够的去耦电容以应对发射瞬间的大电流冲击。
+
+
+\subsection{步骤 3：基于 ZigBee 的有害气体无线传感节点的虚拟设计实验}
+
+\textbf{任务目标：}基于 ZigBee 通信模组，完成有害气体（CO/可燃气体等）探测节点的设计。
+
+\subsubsection{选型}
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{传感器：}选择 MiCS-4541 多功能气体传感器，可对 CO 和 NO$_x$ 等气体响应；
+  \item \textbf{处理器：}STM32L 系列低功耗 MCU；
+  \item \textbf{通信模块：}CC2530 ZigBee 模组，工作于 2.4\,GHz ISM 频段，支持 IEEE 802.15.4 协议；
+  \item \textbf{报警器：}有源蜂鸣器；
+  \item \textbf{电池：}18650 锂电池。
+\end{itemize}
+
+ZigBee 模组的网络容量大（理论 65535 节点），适合楼宇内大规模密集部署，缺点是单跳距离较短，需要通过 Mesh 多跳延伸覆盖。
+
+\subsubsection{课程思政与思考题}
+
+
+
+\textbf{课程思政（核心要义）：}电子产品正朝着微型化、集成化方向发展，传感器、MCU、通信模组的集成度直接决定整机性能。在国际形势日益复杂的背景下，自主研发并生产制造出高性能国产芯片至关重要——"中国芯"工程关乎国家信息产业战略安全。作为新时代青年学子，应自觉学习我国集成电路产业现状与发展态势相关知识，在本专业学习中夯实模拟集成电路、射频电路、嵌入式系统等核心技能，将"科技报国、青年使命担当"内化于心、外化于行。
+
+\textbf{思考题：}在智慧消防场景中，设计者除选择温度、烟雾、有害气体类传感器外，还可参照智慧城市/智慧农业场景部署的其它常见节点类型，例如：
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{电气类：}剩余电流互感器节点、温度互感器节点、电弧故障探测节点（用于电气火灾监测）；
+  \item \textbf{环境类：}PM2.5/VOC 节点、噪声节点、紫外火焰探测节点；
+  \item \textbf{结构类：}水浸 / 漏水节点、门磁节点、振动节点；
+  \item \textbf{视觉类：}红外热成像节点、可见光视频 AI 识别节点。
+\end{itemize}
+配置方案可采用"边缘网关 + 多类传感节点"的混合组网，在节点侧使用 ZigBee/LoRa 实现就地汇聚，再经网关通过 NB-IoT/4G 汇报云端，实现"覆盖广、密度大、能耗低"的综合监测体系。
+
+% ------------------------------------------------------------
+\subsection{步骤 4：基于不同通信模组的其他无线传感节点的虚拟自主设计实验}
+
+为满足后续不同组网形式的需求，本步骤要求自由组装多种类型的无线传感节点。本人完成了如下三种附加节点设计：
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{LoRa + 温度节点：}传感器选 DS18B20（数字温度，单总线接口），其余模组沿用 LoRa 烟感节点配置；
+  \item \textbf{NB-IoT + 火焰节点：}传感器选 NTC 热敏电阻 + 紫外火焰探测器，配合 BC35-G NB-IoT 模组直连云端，适合分散式室外消防栓监测；
+  \item \textbf{ZigBee + 烟感节点：}用于密集型实验楼内部组网，与 ZigBee 协调器形成 Mesh 网络。
+\end{enumerate}
+
+通过自主组装，深刻理解了"传感器类型 $\to$ 数据特性 $\to$ 通信模组带宽 $\to$ 电源策略"四级关联关系。
+
+% ------------------------------------------------------------
+\subsection{步骤 5：实验室场景物联网组网及通信协议的虚拟设计实验}
+
+\textbf{所在单元：}虚仿实验 $\to$ 传输层智慧消防物联网虚拟组网及传输实验。\\
+\textbf{任务目标：}利用合理的协议模块，自主完成实验室场景下的智慧消防物联网虚拟组网设计。\\
+\textbf{关键设计单元：}网络框架、组网方式、传输层通信协议、应用层通讯协议（共 4 项，满分 8 分）。
+
+\subsubsection{设计与选型}
+
+\begin{table}[ht]
+\centering
+\caption{实验室场景组网方案}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{3.5cm}p{4cm}p{6cm}}
+\toprule
+\textbf{设计项} & \textbf{选择} & \textbf{选择理由} \\
+\midrule
+网络框架 & LoRa & 实验室面积适中、节点中等密度、要求低功耗长续航 \\
+组网方式 & LoRa + 4G（边缘网关接入） & LoRa 完成节点—网关汇聚，4G 完成网关—云上行 \\
+传输层协议 & UDP & 节点上报报文短、容忍少量丢包，节省功耗 \\
+应用层协议 & MQTT & 发布/订阅模型契合"多节点 $\to$ 单云端"汇聚，支持 QoS 等级 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{协议栈分析}
+
+实验室场景下消防节点单包数据通常为 20--50 字节（节点 ID + 时间戳 + 温度 + 烟雾浓度 + CRC），上报频率约 1 次/分钟，对带宽要求极低。选择 UDP 而非 TCP，可避免三次握手与重传机制带来的额外功耗与时延；上层叠加 MQTT 在网关侧完成 QoS 1（至少一次送达）的可靠性补偿，从而在功耗与可靠性之间取得平衡。
+
+\subsubsection{实验结果}
+
+完成 4 项设计单元配置并提交，得分 8/8。
+
+% ------------------------------------------------------------
+\subsection{步骤 8：实验室场景无线传感节点部署虚拟设计实验}
+
+
+
+\subsubsection{布点原则}
+
+依据 GB 50116-2013《火灾自动报警系统设计规范》及实际工程经验：
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{烟感探测器：}吸顶安装，单只保护面积 \(\leq 80\,\text{m}^2\)，与墙面距离 \(\geq 0.5\,\text{m}\)，距空调送风口 \(\geq 1.5\,\text{m}\)；
+  \item \textbf{温感探测器：}部署于实验仪器 / 配电柜上方，重点监视高发热源；
+  \item \textbf{有害气体节点：}比空气重的可燃气体（如 LPG）应贴地部署；比空气轻的（如 CH$_4$）应贴顶部署；CO 与空气密度相近时部署于人员呼吸高度（\(\sim 1.5\,\text{m}\)）。
+\end{itemize}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{实验室场景感知层和传输层的综合性虚拟仿真实验.jpg}
+\caption{实验室场景感知层和传输层的综合性虚拟仿真实验}
+\label{fig:6-4b}
+\end{figure}
+% ------------------------------------------------------------
+\subsection{步骤 6：实验室场景感知层和传输层的综合性虚拟仿真实验}
+
+
+
+仿真触发：系统在实验楼 2 层走廊位置同时升高温度和烟雾浓度，观察感知层 $\to$ 传输层 $\to$ 云端的完整数据链路。结果显示：
+\begin{itemize}[leftmargin=2em]
+  \item 烟感节点烟雾浓度从 0.04\,dB/m 上升至 0.45\,dB/m，超过阈值（\(0.2\,\text{dB/m}\)）；
+  \item 温感节点温度从 26\,$^\circ$C 上升至 78\,$^\circ$C，超过阈值（\(\geq 57\,^\circ\text{C}\)）；
+  \item 云端管理系统在 8\,s 内推送告警："实验楼 2 层走廊的烟雾传感节点和温度传感节点数值同时异常，疑似发生电气火灾"。
+\end{itemize}
+
+\subsection{步骤 7：三小场景物联网组网及通信协议的虚拟设计实验}
+
+针对"三小场所"（小档口、小作坊、小娱乐场所）的特点：分布零散、面积小、节点稀疏、运维力量薄弱，采用如下组网方案：
+
+\begin{table}[ht]
+\centering
+\caption{三小场景组网方案}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{3.5cm}p{3cm}p{7cm}}
+\toprule
+\textbf{设计项} & \textbf{选择} & \textbf{选择理由} \\
+\midrule
+网络框架 & NB-IoT & 单店面节点稀疏、无需自建网关，运营商基站直连云 \\
+组网方式 & NB-IoT 蜂窝直连 & 免布线、免网关，部署门槛低 \\
+传输层协议 & UDP & 节省功耗，与 NB-IoT 资源受限特性契合 \\
+应用层协议 & CoAP & "受限设备 + UDP"组合，资源占用极低 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------
+\subsection{步骤 8：三小场景无线传感节点部署虚拟设计实验}
+
+在小档口、小作坊、小娱乐场所三类场景下完成传感节点的虚拟部署：
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{小档口：}部署烟感 + 燃气探测节点（厨房）+ 剩余电流监测节点（配电箱）；
+  \item \textbf{小作坊：}部署烟感 + 高温感应节点（机加工/焊接区）+ VOC 节点（喷涂/胶水区）；
+  \item \textbf{小娱乐场所：}部署烟感（吸顶密度加大）+ CO 节点（包间空调区）+ 视频火焰识别节点（走道）。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{三小场景无线传感节点部署虚拟设计实验.jpg}
+\caption{无线传感节点部署}
+\label{fig:6-4b}
+\end{figure}
+
+% ------------------------------------------------------------
+\subsection{步骤 9：三小场景感知层和传输层的综合性虚拟仿真实验}
+
+仿真触发：在小作坊内电气线路过载发热引发火情。系统监测到温度、烟雾节点同时异常，NB-IoT 模组直接将异常报文通过运营商网络上行至云端，云端联动管理人员手机短信，整个链路时延 \(< 15\,\text{s}\)。考核通过。
+
+% ------------------------------------------------------------
+\subsection{步骤 10：智慧消防物联网虚拟电气火灾应急处理实验}
+
+\textbf{所在单元：}虚仿实验 $\to$ 应用层互动式虚拟应急处理与引导逃生实验。\\
+\textbf{任务目标：}通过模拟多种火情（火源位置、蔓延速度等），虚拟验证智慧消防物联网系统应急处理电气火灾的能力。\\
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{智慧消防物联网虚拟引导逃生实验.jpg}
+\caption{智慧消防火灾应急处理}
+\label{fig:6-4b}
+\end{figure}
+
+\subsubsection{操作流程}
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{火情智能监测：}进入虚拟实验楼后，使用 WASD 键控制人物在走廊移动，鼠标控制视角。烟雾从配电柜方向蔓延，物联网节点（图标变红）首先在 2 层走廊触发；
+  \item \textbf{数据传输与处理：}传感节点经 LoRa $\to$ 网关 $\to$ 4G $\to$ 云端的链路上报异常；
+  \item \textbf{云服务器联动：}云平台综合多节点告警后，自动判定"电气火灾"，并触发以下联动动作：
+    \begin{itemize}
+      \item 远程切断起火回路供电；
+      \item 联动喷淋系统就位（电气火灾确认断电前不喷水）；
+      \item 启动应急照明与疏散指示；
+    \end{itemize}
+  \item \textbf{语音播报：}场景内广播提示"实验楼 2 层走廊发生电气火灾，请相关人员立即处置"；
+  \item \textbf{手机短信推送：}系统弹出"您有一条新的消息——智慧消防物联网管理系统中，实验楼 2 层走廊的烟雾传感节点和温度传感节点数值同时异常，疑似发生电气火灾"。
+\end{enumerate}
+
+
+\subsection{步骤 11：智慧消防物联网虚拟引导逃生实验}
+
+在确认电气火灾发生且无法就地扑灭后，进入引导逃生环节：
+
+\begin{enumerate}[leftmargin=2em]
+  \item 智慧消防系统根据火源位置和蔓延速度，实时计算最优逃生路径，地面以\textcolor{green!60!black}{\textbf{绿色箭头}}动态指示方向；
+  \item 操作者使用 WASD 键沿绿色箭头方向前进，避开浓烟和明火区域；
+
+\end{enumerate}
+
+\textbf{关键体会：}智慧消防系统不仅"会报警"，更"会引导"。基于物联网节点的实时数据流，系统能够动态评估每条通道的烟雾浓度与温度，在火灾蔓延过程中持续刷新逃生路径，最大限度地降低人员伤亡概率，这相比传统静态疏散指示牌是质的飞跃。
+
+
+\section{结果分析与讨论}
+\label{sec:discuss}
+
+\subsection{通信技术的"适配性"远比"先进性"重要}
+
+实验过程中三种通信技术分别用于不同场景：LoRa 用于实验室中等密度节点、NB-IoT 用于零散三小场所、ZigBee 用于楼宇 Mesh，没有哪一种是"全能选手"。决定选型的关键因素是：
+\[
+\text{选型} = f(\underbrace{\text{节点密度}}_{},\underbrace{\text{覆盖范围}}_{},\underbrace{\text{功耗预算}}_{},\underbrace{\text{运维成本}}_{},\underbrace{\text{政策与频谱可用性}}_{})
+\]
+
+\subsection{低功耗设计是无线节点的命门}
+
+通过 \(I_{\text{avg}} = D \cdot I_{\text{active}} + (1-D) \cdot I_{\text{sleep}}\) 不难看出，\textbf{占空比 \(D\) 每降低一个数量级，节点寿命大致延长一个数量级}。这解释了为什么 NB-IoT 引入 PSM/eDRX 机制，LoRa 引入 Class A 单向唤醒模式。
+
+\subsection{应用层协议影响系统的可扩展性}
+
+MQTT 的发布/订阅范式天然适合"多对一"的智慧消防云端汇聚，新增节点 / 新增订阅方均无需修改既有逻辑，可水平扩展。如果选用 HTTP 轮询，将很快遭遇连接数瓶颈。
+
+\subsection{智慧消防的核心价值在于"主动 + 联动"}
+
+传统消防系统是"被动响应"：起火 $\to$ 人发现 $\to$ 报警 $\to$ 处置。智慧消防系统是"主动 + 联动"：传感器先于人发现异常 $\to$ 云端 AI 综合判定 $\to$ 自动断电/喷淋/广播/短信 $\to$ 路径引导逃生。本实验充分体现了这一闭环。
+
+% ============================================================
+\section{课程思政体会}
+\label{sec:ideology}
+
+智慧消防物联网系统涉及大量芯片：传感器内置的 ADC 与校准 OTP、MCU、射频收发器、电源管理 IC 等。绝大多数关键芯片仍来自欧美日厂商。任何一个环节被"卡脖子"，都将影响整个智慧消防体系的国产化进程。
+
+近年来，国产 MCU（兆易创新 GD32、中颖、华大、芯海等）、国产 LoRa 芯片（思澈、芯翼）、国产 NB-IoT 模组（移远 BC95/BC35-G、合宙 Air302）已经在消费物联网与工业物联网领域取得长足进步，但在车规、医疗、宇航等高端领域仍有差距。"中国芯"工程不仅是产业问题，更是国家战略安全问题。
+
+作为新时代的电子信息类青年学子，应当：（1）夯实数学、物理、电路三大基础；（2）锤炼模拟设计、射频、嵌入式、芯片验证等核心技能；（3）以国家需求为志业，在自己专业方向上做出真贡献。"国家所需，吾辈所向"，这便是青年使命担当的具体写照。
+
+% ============================================================
+\section{实验总结}
+\label{sec:summary}
+
+通过本次智慧消防物联网虚拟仿真实验，本人在虚拟环境中完整体验了一个面向真实工程场景的物联网项目从感知节点设计 $\to$ 组网部署 $\to$ 应用层联动 $\to$ 应急处置的全流程：
+
+\begin{enumerate}[leftmargin=2em]
+  \item 在感知层环节，亲手"装配"了 3 类标准节点与多种衍生节点，深入理解了"传感器—MCU—通信—执行—电源"五要素之间的参数匹配关系，特别是休眠占空比对续航的决定性影响；
+  \item 在传输层环节，对照实验室与三小两类场景，对比选择了 LoRa+4G 与 NB-IoT 两套组网方案，并分别匹配 UDP+MQTT 与 UDP+CoAP 协议栈，掌握了"按需选型"的工程方法论；
+  \item 在应用层环节，通过沉浸式电气火灾应急与引导逃生仿真，认识到智慧消防系统价值不止于"监测"，更在于"联动"与"引导"；
+  \item 在素养层面，通过课程思政与思考题环节，对"中国芯"工程及青年科技报国使命有了更深的体认。
+\end{enumerate}
+
+未来如能延展开展真实硬件实验（如基于树莓派 + LoRa Hat + DHT22 的物理节点搭建，并部署到真实 MQTT Broker 与可视化大屏），则可进一步打通"虚-实"链路，加深对物联网工程的整体把握。
+
+% ============================================================
+\section{参考资料}
+\label{sec:ref}
+
+\begin{enumerate}[leftmargin=2em,label={[\arabic*]}]
+  \item 国家虚拟仿真实验教学课程共享平台. 智慧消防物联网虚拟仿真实验. \url{http://www.ilab-x.com/details/2020?id=6494}
+  \item Semtech Corporation. SX1278 Datasheet, Rev. 7, 2020.
+  \item Sensirion AG. SHT3x-DIS Datasheet, 2019.
+  \item Quectel. BC35-G NB-IoT Module Hardware Design, V1.4, 2020.
+  \item GB 50116-2013, 火灾自动报警系统设计规范.
+  \item 3GPP TS 36.300, E-UTRAN Overall Description (NB-IoT 部分).
+  \item IETF RFC 7252, The Constrained Application Protocol (CoAP).
+  \item OASIS Standard. MQTT Version 3.1.1, 2014.
+  \item 张毅, 唐红. 物联网技术原理及应用. 西安电子科技大学出版社, 2019.
+\end{enumerate}
+
+\end{document}

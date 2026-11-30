@@ -1,0 +1,398 @@
+\documentclass[12pt,a4paper,UTF8]{article}
+\usepackage{ctex}    % 中文支持
+\usepackage{amsmath,amssymb} % 数学公式
+\usepackage{geometry}
+\usepackage{graphicx} % 插入图片必备包
+\usepackage{float}    % 用H选项强制图片位置
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm} % 页边距设置
+\usepackage{setspace}
+\linespread{1.2}    % 行间距
+\usepackage{indentfirst} % 首行缩进
+\setlength{\parindent}{2em}
+
+\begin{document}
+
+\begin{center}
+    \Large \bf 电子电路仿真实验 
+\end{center}
+
+\vspace{0.5em}
+\noindent
+实验人员：王婧 \quad 
+学号：2413615 \quad 
+年级：24电子信息\quad
+实验日期：2026.5.12 \quad 
+
+
+\vspace{0.5em}
+\section{模电实验}
+\subsection{实验目的}
+\indent 1、了解无失真传输的概念和条件。2、比较无失真传输和失真传输的情况。
+
+\subsection{实验内容}
+\indent 1、观察信号在失真系统中的波形。\\
+\indent 2、观察信号在无失真系统中的波形。
+
+
+
+\subsection{实验原理}
+
+
+
+1、一般情况下，系统的响应波形和激励波形不相同，信号在传输过程中将产生失真。
+
+线性系统引起的信号失真有两方面：一是系统响应各频率分量的相对幅度产生变化，引起幅度失真。另一是系统响应的各频率分量在时间轴上的相对位置产生变化，引起相位失真。
+
+所谓无失真是指响应信号与激励信号相比，只是大小与出现的时间不同，而无波形上的变化。设激励信号为 $e(t)$，响应信号为 $r(t)$，无失真传输的条件是
+\begin{equation}
+    r(t) = K e(t - t_0)
+\end{equation}
+式中 $K$ 是一常数，$t_0$ 为滞后时间。满足此条件时，$r(t)$ 波形是 $e(t)$ 波形经 $t_0$ 时间的滞后，虽然，幅度方面有系数 $K$ 倍的变化，但波形形状不变。
+
+\vspace{1em}
+
+2、对实现无失真传输，对系统函数 $H(j\omega)$ 应提出怎样的要求？
+
+设 $r(t)$ 与 $e(t)$ 的傅里叶变换式分别为 $R(j\omega)$ 与 $E(j\omega)$。借助傅里叶变换的延时定理，从式 4-1 可以写出
+\begin{equation}
+R(j\omega) = K E(j\omega) e^{-j\omega t_0}
+\end{equation}
+此外还有
+\begin{equation}
+R(j\omega) = H(j\omega) E(j\omega)
+\end{equation}
+所以，为满足无失真传输应有
+\begin{equation}
+H(j\omega) = K e^{-j\omega t_0}
+\end{equation}
+欲使信号在通过线性系统时不产生任何失真，必须在信号的全部频带内，要求系统频率响应的幅度特性是一常数，相位特性是一通过原点的直线。
+
+
+\subsection{实验步骤}
+
+实验一：时域波形分析
+1. 搭建 RC 放大/滤波系统电路，设置 $R=2.4\mathrm{k}\Omega$，$C=1\mathrm{\mu F}$。
+2. 输入 50Hz 正弦波，分别在无失真、失真条件下观测输出波形。
+3. 输入 50Hz 方波，重复上述观测，记录波形差异。
+
+实验二：频响特性分析
+1. 使用 Multisim 频率响应分析仪。
+2. 测量无失真、失真两种工作状态的幅频/相频特性曲线。
+3. 分析频响曲线对波形失真的影响。
+
+实验三：全局参数扫描分析
+1. 使用 PARAM 全局参数设置 $R_2$。
+2. 采用 VALUE LIST 选取 3~4 组不同阻值。
+3. 从时域波形、频域特性两方面分析 $R_2$ 对系统的影响。
+
+
+
+\subsection{实验结果图}
+
+
+\subsubsection{无失真电路}
+
+% 9. 整体页面1.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{整体页面1.png}
+    \caption{整体电路页面 1}
+\end{figure}
+
+线性系统无失真传输两大频域必备条件：
+\begin{enumerate}
+    \item 幅频特性在信号所占全部频带内为恒定常数，对不同频率分量的放大倍数一致，不产生幅度失真；
+    \item 相频特性随频率呈严格线性变化，为过原点的直线，各频率分量传输延时相同，不产生相位失真。
+\end{enumerate}
+
+
+% 14. 无失真电路图.png
+\begin{figure}[H]    
+\centering    
+\includegraphics[width=0.9\textwidth]{无失真电路图.png}    
+\caption{无失真放大电路原理图}
+\end{figure}
+
+无失真状态下，三角波线性上升、线性下降特征完整，波形为标准等腰三角形，拐点清晰、斜率均匀，无圆滑钝化、无倾斜变形。
+
+三角波由基波和若干低次谐波组成，无高频分量。系统通频带只需覆盖低次谐波范围，幅频特性平坦、相频线性，各谐波比例与相位保持不变，因此输出三角波形态规整、线性度良好。
+
+% 11. 无失真三角波.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{无失真三角波.png}
+    \caption{无失真三角波波形}
+\end{figure}
+
+无失真方波上升沿、下降沿陡峭垂直，顶部与底部平直无倾斜。方波含有大量高次谐波，系统带宽充足，高频分量无明显衰减，相位同步延时，各谐波叠加关系不变，维持标准矩形波形。
+% 12. 无失真方波.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{无失真方波.png}
+    \caption{无失真方波波形}
+\end{figure}
+
+
+无失真时输出正弦波曲线光滑、上下对称，无削顶、无畸变。输出频率与输入保持50Hz一致，仅幅度按固定比例放大并产生固定延时。
+
+正弦波只有单一频率分量，只要工作在线性区、增益恒定，极易实现无失真传输。
+
+% 13. 无失真正弦波.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{无失真正弦波.png}
+    \caption{无失真正弦波波形}
+\end{figure}
+
+
+
+\subsubsection{失真电路}
+
+
+
+失真产生原因分析:
+当系统幅频特性不均匀、相频特性非线性时，不同频率分量幅度/相位发生畸变，造成输出波形失真。
+方波由基波与各次谐波组成，对幅频、相频特性更敏感，更容易出现失真。
+
+失真状态下三角波出现明显畸变：波形上升、下降斜率不再均匀，拐点变得圆滑钝化，不再是尖锐折角；整体波形出现倾斜、不对称，线性度变差。
+
+机理分析：
+
+1. 三角波以低次谐波为主，系统低频、中频增益不均匀，造成幅度比例失衡；
+
+2. 相频特性非线性，低次谐波延时不一致，破坏线性变化规律；
+
+3. 相比正弦波，三角波多谐波叠加，失真更明显；但不含高频分量，失真程度轻于方波。
+
+% 5. 失真三角波.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{失真三角波.png}
+    \caption{失真三角波波形}
+\end{figure}
+
+失真方波畸变最为严重：上升沿、下降沿明显变缓倾斜，边沿圆角钝化；顶部下塌倾斜，失去矩形特征。
+原因：方波富含高次谐波，系统带宽不足、高频大幅衰减，边沿依赖的高频分量丢失；同时相位非线性破坏谐波时序关系，波形严重畸变。
+
+
+% 6. 失真方波.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{失真方波.png}
+    \caption{失真方波波形}
+\end{figure}
+
+失真时正弦波出现顶部或底部削平，波形光滑性被破坏，对称度下降。
+原因是静态工作点偏移，放大电路进入饱和区或截止区，产生非线性限幅；同时幅频特性偏移，单频信号增益异常。
+
+由于仅含单一频率，正弦波只有幅度失真，无相位畸变，失真程度最轻。
+
+
+
+% 8. 失真正弦波.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{失真正弦波.png}
+    \caption{失真正弦波波形}
+\end{figure}
+
+\subsubsection{无失真频率响应特性}
+
+% 3. 不失真时的频率响应特性曲线.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{不失真时的频率响应特性曲线.png}
+    \caption{不失真时的频率响应特性曲线}
+\end{figure}
+
+无失真条件下，幅频特性在工作频段内平坦，增益稳定；相频特性呈线性直线。系统对各频率分量放大倍数一致，延迟时间相同，满足无失真传输条件。
+
+
+
+\subsubsection{失真频率响应特性}
+
+失真工况下幅频高频快速衰减，相频曲线弯曲非线性。
+带宽变窄首先影响方波高次谐波，其次影响三角波低次谐波，对单频正弦波影响最小。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{失真时的频率响应特性曲线.png}
+    \caption{失真时的频率响应特性曲线}
+\end{figure}
+
+\begin{itemize}
+    \item 幅频特性不平坦直接导致幅度失真，高频衰减越大，方波边沿越慢。
+    \item 相频特性非线性导致相位失真，各频率分量无法同步叠加，波形畸变。
+    \item 频响曲线可以提前判断波形是否失真，并指出失真来源是低频、中频还是高频。
+\end{itemize}
+
+方波失真的根本原因：高频谐波被频响特性抑制，无法维持陡峭边沿。
+
+\subsubsection{全局参数扫描}
+
+\begin{figure}[H]    
+\centering    
+\includegraphics[width=0.7\textwidth]{改变阻值.png}    
+\caption{R2的变化}
+\end{figure}
+
+时域影响:
+\begin{itemize}
+    \item $R_2$ 偏小：增益低，输出幅度小，波形不易失真，但放大能力弱。
+    \item $R_2$ 适中：波形完整、无失真，方波边沿陡峭。
+    \item $R_2$ 偏大：增益过高，出现削顶失真，方波边沿退化、波形畸变。
+\end{itemize}
+
+频域影响:
+\begin{itemize}
+    \item $R_2$ 改变系统增益与带宽。
+    \item $R_2$ 增大，增益提升，但高频衰减加快，带宽变窄。
+    \item 带宽变窄直接导致方波高频分量不足，时域波形失真加剧。
+\end{itemize}
+
+$R_2$ 直接决定静态工作点与电压增益，从而影响系统线性范围与频带宽度。$R_2$ 过小增益不足；$R_2$ 过大会进入非线性区并压缩带宽，造成波形失真。只有在合适值附近，系统才能同时满足时域无失真与频域宽带宽的要求。
+
+
+
+\subsection{实验结论}
+1. 系统频响特性直接决定波形失真程度，平坦幅频+线性相频是无失真传输关键。
+
+2. 方波失真源于高频分量被衰减或相位偏移，可通过频响曲线直观解释。
+
+3. 参数 $R_2$ 影响系统增益与频率特性，是调整波形与频域性能的重要参数。
+
+4. 时域观察与频域分析相互印证，能完整揭示线性系统传输特性。
+
+
+
+\section{数电实验}
+
+
+\subsection{实验原理}
+三人表决器实现“多数表决”逻辑：当输入中大于等于2路为高电平时，输出为高电平，LED点亮；否则输出低电平。
+
+设三路输入为A、B、C，输出为Y。
+1表示同意，0表示反对；输出Y=1表示表决通过，Y=0表示不通过。
+
+\subsubsection{真值表}
+\begin{table}[H]
+\centering
+\caption{三人表决器真值表}
+\begin{tabular}{|ccc|c|}
+\hline
+A & B & C & Y \\
+\hline
+0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 1 & 1 & 1 \\
+1 & 0 & 0 & 0 \\
+1 & 0 & 1 & 1 \\
+1 & 1 & 0 & 1 \\
+1 & 1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{逻辑表达式推导}
+由真值表可得最小项表达式：
+\begin{equation}
+Y=\overline{A}BC+A\overline{B}C+AB\overline{C}+ABC
+\end{equation}
+化简得到最简与或式：
+\begin{equation}
+Y=AB+AC+BC
+\end{equation}
+转换为与非-与非式（适配74LS00）：
+\begin{equation}
+Y=\overline{\overline{AB}\cdot\overline{AC}\cdot\overline{BC}}
+\end{equation}
+
+
+
+
+\subsection{三人表决电路仿真结果}
+
+% 1. 一人同意.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{一人同意.png}
+    \caption{一人同意时电路状态}
+\end{figure}
+
+仅一路输入为高电平时：
+
+任意两个输入相与结果均为 0，第一级与非门输出仍全部为 1；
+
+第二级输入为 $1,1,1$，输出为 0；
+
+LED 不亮，不满足多数表决条件。
+
+% 4. 两人同意.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{两人同意.png}
+    \caption{两人同意时电路状态}
+\end{figure}
+
+两路输入为高电平时：
+
+$B \cdot C = 1$，对应与非门输出为 0；
+
+其余两路与非输出为 1；
+
+第二级输入中存在 0，最终与非结果为 1；
+
+LED 点亮，表决通过。
+
+% 2. 三人同意.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{三人同意.png}
+    \caption{三人同意时电路状态}
+\end{figure}
+
+三路输入均为高电平时：
+
+$AB=1, AC=1, BC=1$，第一级三个与非门输出均为 0；
+
+第二级输入为 $0,0,0$，与非结果为 1；
+
+LED 点亮，表决通过。
+
+% 16. 都不同意.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{都不同意.png}
+    \caption{都不同意时电路状态}
+\end{figure}
+
+输入全为低电平时：
+
+$AB=0, AC=0, BC=0$，第一级三个与非门输出均为 1；
+
+第二级输入为 $1,1,1$，与非结果为 0；
+
+LED 不亮，与理论输出一致。
+
+% 15. 真值表.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{真值表.png}
+    \caption{表决电路真值表}
+\end{figure}
+
+% 10. 整体页面2.png
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{整体页面2.png}
+    \caption{整体电路页面 2}
+\end{figure}
+
+
+电路由3个输入逻辑开关、6个与非门、1个LED输出指示灯构成，接线严格按照与非逻辑实现，结构清晰、功能完整。
+
+
+
+
+\end{document}

@@ -1,0 +1,243 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,multirow,float,caption,fancyhdr,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\linespread{1.12}
+\ctexset{section={format=\large\bfseries,beforeskip=13pt,afterskip=7pt},subsection={format=\normalsize\bfseries,beforeskip=9pt,afterskip=5pt}}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{nosep,leftmargin=2em,topsep=3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 信号与系统实验}\fancyhead[R]{\small 王婧\quad 2413615}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\pic}[4][0.78]{\begin{figure}[H]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\identity}[2]{\begin{center}{\LARGE\bfseries #1\quad #2}\par\vspace{12pt}姓名：王婧\qquad 学号：2413615\par 课程：信号与系统实验\end{center}\vspace{6pt}}
+\begin{document}
+
+\identity{实验二}{连续时间系统的模拟}
+\section{实验内容}
+本实验研究反相加法器、比例放大器和积分器的电路结构及输入输出关系，并使用基本运算单元构成一阶 RC 系统的模拟电路。通过直流测量和双通道波形观察，验证电阻比对增益的影响、反馈电容对动态过程的影响，以及一阶微分方程与实际电路响应之间的联系。
+
+实验内容包括两组直流加法数据、两种反馈电阻下的正弦放大、方波输入下的积分响应，以及选做的一阶 RC 系统模拟；同时结合已有 Multisim 仿真，比较不同参数下的稳态幅度和暂态响应。
+
+\section{实验仪器}
+使用 LTE-XH-03 实验系统的电压表及直流信号源模块、信号源及频率计模块、基本运算单元与连续系统模块各一块，双踪示波器一台、数字万用表一块及连接线。仿真资料包含基本运算与 RC 响应曲线。
+
+直流电压保留正负号；交流幅度明确区分峰值 $V_{\mathrm p}$ 与峰峰值 $V_{\mathrm{pp}}$。示波器黄色 CH1、绿色 CH2 在本组记录中分别用于显示被观察的输入与输出，各通道分别按自身垂直档位换算电压，并以波形的相对幅度进行比较。实验截图标有日期 2026 年 11 月 25 日，该日期对应所附波形记录。
+
+\section{基本原理与操作方法}
+\subsection{负反馈运算电路的分析条件}
+在运算放大器工作于线性负反馈区时，利用“虚短”和“虚断”近似，即 $u_-\approx u_+$、输入端电流近似为零，根据反相节点的电流守恒求得电路关系。
+
+实验前确认供电与共地，按电路图断电连接并检查反馈路径，再接通信号。直流加法器先测输入再测输出；交流测试使用双通道同时观察，调整幅度防止输出削顶。模块 U1 的 P1、P2 为输入接口、P3 为输出接口；U2 的 P4、P5 为输入接口、P6 为输出接口，按需要连接阻容元件。
+\subsection{反相加法器}
+设两路输入电阻分别为 $R_a,R_b$，反馈电阻为 $R_f$，同相端接地，则
+\begin{equation}
+\frac{u_1}{R_a}+\frac{u_2}{R_b}=-\frac{u_o}{R_f},\qquad
+u_o=-\frac{R_f}{R_a}u_1-\frac{R_f}{R_b}u_2.
+\end{equation}
+指导书取 $R_a=R_b=R_f=10\,\mathrm{k}\Omega$，因此 $u_o=-(u_1+u_2)$。该关系对直流及随时间变化的信号均成立；若两个方波相位不同，输出会出现多个离散电平。
+
+\clearpage
+\section{加法器的实验结果与分析}
+\pic[0.55]{figures/adder_circuit.png}{反相加法器电路（依据指导书图3-6）}{fig:addc}
+\subsection{直流实验数据}
+按电路接线，将两路直流输出分别接至加法器输入，调节 W1、W2 改变电压，用万用表读取两路输入及输出。两组直流测量结果见表\ref{tab:add}，电压均按相对地电位记录正负号。
+\begin{table}[H]\centering\caption{反相加法器直流实测记录}\label{tab:add}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{ccccccc}\toprule
+\multirow{2}{*}{组次}&\multicolumn{2}{c}{输入一}&\multicolumn{2}{c}{输入二}&\multicolumn{2}{c}{输出}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+&电压/V&波形&电压/V&波形&电压/V&波形\\\midrule
+1&$-4.08$&直流&$+3.57$&直流&$+0.46$&直流\\
+2&$-3.11$&直流&$-1.52$&直流&$+4.68$&直流\\\bottomrule
+\end{tabular}\end{table}
+根据 $u_{o,\mathrm{th}}=-(u_1+u_2)$，两组理论输出分别为
+\[
+u_{o,\mathrm{th},1}=+0.51\unit V,\qquad u_{o,\mathrm{th},2}=+4.63\unit V.
+\]
+两组实测相对理论的有符号偏差为 $-0.05\unit V$、$+0.05\unit V$，绝对偏差均为 $0.05\unit V$；以理论输出绝对值为分母，相对误差约为 $9.80\%$、$1.08\%$。
+
+第一组两路输入相互抵消，理论输出为 $0.51\unit V$；第二组两路输入均为负，理论输出增大至 $4.63\unit V$。两组绝对偏差同为 $0.05\unit V$，第一组由于理论输出较小，相对误差较大。实测输出的符号和幅值均与反相求和关系对应，表明电路实现了两路直流电压的反相加法运算。
+
+\clearpage
+\subsection{方波输入时的输入输出关系}
+\pic[0.74]{实验二换成方波输入输出波形.png}{加法器方波实验记录；时基 $500\unit{\mu s/div}$}{fig:addscope}
+
+图\ref{fig:addscope}黄色波形相邻同类边沿约相隔 4 格，对应周期约 $2.0\unit{ms}$、频率约 $500\unit{Hz}$。黄色波形高低电平差约 1 格，在 $2\unit{V/div}$ 档位下峰峰值约 $2\unit V$。绿色输出全幅约为 $3.3$ 格，按 CH2 的 $1.24\unit{V/div}$ 估计约为 $4.1\unit V_{pp}$。输出呈多电平变化，重复周期仍约为 $2.0\unit{ms}$，符合两路方波反相求和的特征；幅度为网格估计值。
+
+与直流求和相比，方波输入使输出电压随两路输入的电平组合发生切换。输出保留了输入的重复周期，并形成多个稳定电平，体现了加法器对时变信号的瞬时求和作用。
+\pic[0.84]{实验二加法器方波仿真.png}{加法器双路方波仿真；两路峰值分别为 $2\unit V$、$1\unit V$，频率 $400\unit{Hz}$}{fig:addsim}
+仿真配置中两组直流输入为 $(1.8,-0.6)\unit V$、$(-1.4,0.4)\unit V$，相应输出 $-1.20\unit V$、$+1.00\unit V$，均满足反相求和。方波输入的可能组合为 $(\pm2,\pm1)\unit V$，因此输出电平为 $-3,-1,+1,+3\unit V$，与图\ref{fig:addsim}一致。其完整周期为 $2.5\unit{ms}$，输出最大峰峰值为 $6\unit V$。两路输入峰峰值分别为 $4\unit V$ 和 $2\unit V$，输出电平跨度为 $6\unit V$。
+
+\clearpage
+\section{比例放大器的实验结果与分析}
+\subsection{电路原理与实验记录}
+比例放大器输入电阻为 $R_1$、反馈电阻为 $R_2$，其关系为
+\begin{equation}
+u_o(t)=-\frac{R_2}{R_1}u_i(t),\qquad A_v=-\frac{R_2}{R_1}.
+\end{equation}
+正弦输入在线性区内经放大后频率保持不变，输出相位相对输入翻转约 $180^\circ$。幅度增益由输入输出峰峰值之比给出，反相关系表现为两路波形的峰谷相对。
+\pic[0.45]{figures/amplifier_circuit.png}{反相比例放大器电路（依据指导书图3-7）}{fig:ampc}
+接入约 $1\unit{kHz}$ 正弦信号，将 $R_1$ 固定为 $1\,\mathrm{k}\Omega$，分别选择 $5.1\,\mathrm{k}\Omega$ 和 $10\,\mathrm{k}\Omega$ 反馈电阻。测量结果见表\ref{tab:amp}，输入输出电压均以峰峰值记录。
+\begin{table}[H]\centering\caption{比例放大器实测记录}\label{tab:amp}
+\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{ccccccc}\toprule
+\multirow{2}{*}{组次}&\multicolumn{2}{c}{电阻}&\multicolumn{2}{c}{输入}&\multicolumn{2}{c}{输出}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+&$R_1$/k$\Omega$&$R_2$/k$\Omega$&$V_{\mathrm{pp}}$/V&波形&$V_{\mathrm{pp}}$/V&波形\\\midrule
+1&1&5.1&1.0&正弦&5.2&正弦\\
+2&1&10&1.0&正弦&9.8&正弦\\\bottomrule
+\end{tabular}\end{table}
+由记录表计算，第一组 $|A_v|=5.2$，相对于理论 $5.1$ 的误差约 $1.96\%$；第二组 $|A_v|=9.8$，相对于理论 $10$ 的误差为 $2.00\%$。两组结果说明增益主要由反馈与输入电阻之比决定，增大反馈电阻后输出幅度增大。
+
+\clearpage
+\subsection{实测正弦波形与增益分析}
+\pic[0.70]{实验二比例放大器5倍.png}{约5倍反相放大实测；输入 $1.01\unit V_{pp}$、输出 $5.3\unit V_{pp}$；时基 $500\unit{\mu s/div}$}{fig:amp5}
+图\ref{fig:amp5}自动测量给出的输入频率为 $1.0015\unit{kHz}$、输出频率为 $999.4\unit{Hz}$，周期分别约为 $0.9985\unit{ms}$、$1.0006\unit{ms}$。两路峰谷相反，符合反相放大。按该截图本身计算 $|A_v|=5.3/1.01\approx5.248$，相对理论 $5.1$ 偏高约 $2.89\%$。
+\pic[0.70]{实验二比例放大器10倍.png}{约10倍反相放大实测；输入 $0.980\unit V_{pp}$、输出 $9.8\unit V_{pp}$；时基 $500\unit{\mu s/div}$}{fig:amp10}
+图\ref{fig:amp10}输入频率为 $1.0019\unit{kHz}$，输出为 $1.0005\unit{kHz}$，周期分别约 $0.9981\unit{ms}$ 和 $0.9995\unit{ms}$。由同组幅度读数计算，$|A_v|=9.8/0.980=10.00$，与理论增益一致。实验记录表采用输入 $1.0\unit V_{pp}$、输出 $9.8\unit V_{pp}$，对应增益为 $9.8$；两组记录均反映了约10倍的比例放大作用。
+
+两组实测波形均为正弦，输入与输出频率接近，峰谷相反。反馈电阻由 $5.1\,\mathrm{k}\Omega$ 增大至 $10\,\mathrm{k}\Omega$ 后，输出幅度相应增大，体现了反馈电阻比对增益的控制作用。
+
+\clearpage
+\subsection{比例放大器仿真与条件比较}
+\pic[0.89]{实验二放大器仿真.png}{比例放大器仿真：输入峰值 $0.6\unit V$、频率 $800\unit{Hz}$；两路输出幅度不同}{fig:ampsim}
+仿真配置中输入为峰值 $0.6\unit V$ 的正弦波，第一路比例为 $-5.1$；第二路取 $R_1=10\,\mathrm{k}\Omega$、$R_2=5.1\,\mathrm{k}\Omega$，比例为 $-0.51$。由此得到
+\begin{align}
+V_{o1,\mathrm p}&=5.1\times0.6=3.060\unit V,&V_{o1,\mathrm{pp}}&=6.120\unit V,\\
+V_{o2,\mathrm p}&=0.51\times0.6=0.306\unit V,&V_{o2,\mathrm{pp}}&=0.612\unit V.
+\end{align}
+两路输出与输入同频并反相，周期为 $T=1/800=1.25\unit{ms}$，与图\ref{fig:ampsim}一致。两路输出峰值之比为 $3.060/0.306=10$，与两路电阻比的比值相同，说明比例系数直接决定输出幅度。
+
+实测中两组电阻比分别为 $5.1$ 和 $10$，仿真中两路电阻比分别为 $5.1$ 和 $0.51$。各组输出均满足 $u_o=-(R_2/R_1)u_i$：电阻比大于1时信号幅度增大，小于1时信号幅度减小，且两种情况下均保持反相关系。
+
+\section{积分器的原理}
+\subsection{理想积分器与实际有损积分器}
+理想反相积分器反馈支路只有电容，满足
+\begin{equation}
+u_o(t)=u_o(t_0)-\frac{1}{R_iC}\int_{t_0}^{t}u_i(\lambda)\,\mathrm d\lambda.
+\end{equation}
+输入为对称方波时，每个半周期内输入为常数，输出以恒定斜率上升或下降，形成三角波；正电平输入对应输出下降，负电平对应输出上升。理想三角波峰峰值为
+\begin{equation}
+V_{o,\mathrm{pp,ideal}}=\frac{V_{i,\mathrm p}T}{2R_iC}=\frac{V_{i,\mathrm{pp}}T}{4R_iC}.
+\end{equation}
+指导书的实际电路在电容两端还并联了 $20\,\mathrm{k}\Omega$ 电阻，电路因此具有有损积分器的动态特性。
+
+\clearpage
+\subsection{有损积分器的方程与幅度预测}
+\pic[0.56]{figures/integrator_circuit.png}{实际积分器电路：$R_i=10\,\mathrm{k}\Omega$，$R_f=20\,\mathrm{k}\Omega$，$C=0.01\unit{\mu F}$（指导书图3-8）}{fig:intc}
+由反相节点电流关系得到
+\begin{equation}
+C\frac{\mathrm d u_o}{\mathrm dt}+\frac{u_o}{R_f}=-\frac{u_i}{R_i},\qquad
+H(s)=-\frac{R_f/R_i}{1+sR_fC}.
+\end{equation}
+这里时间常数 $\tau=R_fC=0.20\unit{ms}$，低频增益 $-R_f/R_i=-2$，拐点频率 $f_c=1/(2\pi\tau)\approx795.8\unit{Hz}$。在 $\omega R_fC\gg1$ 时，电路近似实现理想积分。实验频率 $1\unit{kHz}$ 接近拐点频率，反馈电阻对输出的影响较明显，各半周期内的输出呈指数变化。
+
+对峰值为 $U$、周期为 $T$ 的对称双极性方波，稳态输出两端点为 $\pm B$。每个半周期内输出向 $\mp(R_f/R_i)U$ 指数逼近，根据周期稳态条件可得
+\begin{equation}
+B=\frac{R_f}{R_i}U\tanh\!\left(\frac{T}{4\tau}\right),\qquad
+V_{o,\mathrm{pp}}=\frac{R_f}{R_i}V_{i,\mathrm{pp}}\tanh\!\left(\frac{T}{4\tau}\right).
+\label{eq:leaky}
+\end{equation}
+按名义 $1\unit{kHz}$、$1.0\unit V_{pp}$ 输入预测，理想积分器输出为 $2.50\unit V_{pp}$，实际有损电路的输出则约为 $1.697\unit V_{pp}$。反馈电阻使输出在每个半周期内趋向有限值，从而减小了稳态输出幅度。
+
+\clearpage
+\section{积分器的实测与仿真结果}
+\pic[0.70]{实验二积分器.png}{积分器实测：黄色为方波输入，绿色为弯曲的积分输出；时基 $500\unit{\mu s/div}$}{fig:intscope}
+图\ref{fig:intscope}中，输入高低电平约差2格，按 CH1 的 $500\unit{mV/div}$ 换算，得到 $V_{i,\mathrm{pp}}\approx1.0\unit V$。输出上下极值间的光标电压差为 $1.825\unit V$，对应输出峰峰值约 $1.825\unit V$。时间光标覆盖一个上升半周期，间隔为 $490\unit{\mu s}$，故完整周期约为 $980\unit{\mu s}$，对应频率约 $1.02\unit{kHz}$。
+正方波平台期间输出下降，负方波平台期间输出上升，方向满足反相积分关系。各段起始斜率较大，随后逐渐减小，形成连续的弯曲波形，与有损积分器的指数逼近过程一致。按标称 $1\unit{kHz}$ 输入计算，输出理论峰峰值为 $1.697\unit V$，实测 $1.825\unit V$ 相对该值偏高约 $7.57\%$。
+\pic[0.85]{实验二积分器仿真.png}{积分器仿真：输入峰值 $0.8\unit V$、频率 $1.25\unit{kHz}$，输出约 $2.437\unit V_{pp}$}{fig:intsim}
+仿真输入峰峰值为 $1.6\unit V$，周期 $0.8\unit{ms}$。将其代入式\eqref{eq:leaky}得 $V_{o,\mathrm{pp}}=2\times1.6\tanh(1)=2.437\unit V$，与配置记录一致。理想积分器在相同输入下的输出峰峰值为 $3.20\unit V$，有损电路的输出约为其 $76.2\%$。实测与仿真均呈现弯曲的上升、下降过程，反映了并联反馈电阻对积分波形和幅度的影响。
+
+\clearpage
+\section{一阶 RC 系统的模拟（选做）}
+\subsection{微分方程与模拟电路}
+以电容电压为输出的一阶 RC 低通电路满足
+\begin{equation}
+RC\frac{\mathrm dy(t)}{\mathrm dt}+y(t)=x(t),\qquad
+H(s)=\frac{1}{1+sRC}.
+\end{equation}
+由 $\dot y=(x-y)/(RC)$ 可知，使用比例运算、求和和积分单元，并将输出反馈，即可模拟同一方程。模拟成立的依据是输入输出微分关系相同，物理元件连接形式可以不同。
+\pic[0.87]{figures/rc_circuit.png}{一阶系统运放模拟电路（指导书图3-4(d)）}{fig:rcc}
+图\ref{fig:rcc}第一级为单位增益反相器，设其中间输出 $v=-x$。第二级为双输入积分节点，输入 $v$ 与输出反馈 $y$ 分别通过相等的 $10\,\mathrm{k}\Omega$ 电阻接入，则
+\[
+C\dot y=-\frac{v}{R}-\frac{y}{R}=\frac{x-y}{R}.
+\]
+整理后正好得到一阶 RC 方程。指导书取 $R=10\,\mathrm{k}\Omega$、$C=0.022\unit{\mu F}$，时间常数 $\tau=0.22\unit{ms}$。若按指导书建议以两只 $0.01\unit{\mu F}$ 并联替代，实际标称电容为 $0.020\unit{\mu F}$，时间常数为 $0.20\unit{ms}$，比 $0.22\unit{ms}$ 小约 $9.09\%$，相应的充放电过程更快。
+\subsection{阶跃与方波的理论响应}
+零初始状态下，幅度为 $A$ 的阶跃响应为
+\begin{equation}
+y(t)=A(1-\mathrm e^{-t/\tau})\varepsilon(t).
+\end{equation}
+$t=\tau$ 时达到终值的 $63.2\%$，约 $3\tau$ 达到 $95.0\%$，约 $5\tau$ 达到 $99.3\%$。输出电容电压连续变化，时间常数决定输出逼近终值的速度。单次阶跃响应以终值、时间常数和上升时间描述其幅度及动态特征。
+
+\clearpage
+\subsection{方波实测与时间常数分析}
+对峰值为 $U$、周期为 $T$ 的对称方波，稳态输出在每个半周期内向当前输入电平指数逼近，峰峰值为
+\begin{equation}
+V_{o,\mathrm{pp}}=V_{i,\mathrm{pp}}\tanh\!\left(\frac{T}{4\tau}\right).
+\label{eq:rcsquare}
+\end{equation}
+当 $T\gg\tau$ 时输出有足够时间接近输入平台；当 $T\ll\tau$ 时输出幅度较小、波形更接近三角形。输出仍与输入具有相同重复周期，只是谐波幅度和相位受到低通系统的影响。
+\pic[0.81]{实验二4选做.png}{一阶系统方波实测：输入 $2.09\unit V_{pp}$，输出 $1.81\unit V_{pp}$；时基 $1\unit{ms/div}$}{fig:rcscope}
+图\ref{fig:rcscope}自动测量给出输入频率 $1.0002\unit{kHz}$、输出 $1.0006\unit{kHz}$，对应周期约 $0.9998\unit{ms}$、$0.9994\unit{ms}$。绿色波形在输入跳变后连续上升或下降，边缘呈指数弯曲，无明显瞬时电压突变，符合一阶低通响应。
+以 $T\approx1.0\unit{ms}$、输入 $2.09\unit V_{pp}$ 代入式\eqref{eq:rcsquare}：若 $\tau=0.22\unit{ms}$，预测约 $1.700\unit V_{pp}$；若 $\tau=0.20\unit{ms}$，预测约 $1.773\unit V_{pp}$。后一结果与实测 $1.81\unit V_{pp}$ 的相对偏差约为 $2.09\%$，较接近两只 $0.01\unit{\mu F}$ 并联的标称配置。
+也可由实测幅度比作等效估计：
+\[
+\tau_{\mathrm{eq}}=\frac{T}{4\operatorname{artanh}(V_{o,\mathrm{pp}}/V_{i,\mathrm{pp}})}
+\approx0.190\unit{ms}.
+\]
+由实测幅度比得到的等效时间常数约为 $0.190\unit{ms}$，与标称 $0.20\unit{ms}$ 接近，反映出该电路在毫秒以内完成主要充放电过程的动态特征。
+
+\clearpage
+\subsection{阶跃响应仿真与带坐标的理论绘图}
+\pic[0.95]{实验二RC阶跃仿真.png}{一阶 RC 的 $2\unit V$ 阶跃仿真；两路输出均单调趋近终值，但上升速度不同}{fig:step}
+图\ref{fig:step}中输入跃迁后保持在 $2\unit V$，两条输出曲线均由零开始连续上升，无振荡和超调，并最终接近相同终值。较快曲线约在亚毫秒量级接近稳定，较慢曲线需要数毫秒，说明两路时间常数不同。两路响应的终值相同、上升速度不同，分别体现了相同的直流增益和不同的时间常数。
+\pic[0.95]{figures/step_annotated.png}{阶跃响应的理论坐标重绘：终值变化 $2\unit V$，$\tau$ 处为 $1.264\unit V$；单次阶跃无周期}{fig:stepdraw}
+图\ref{fig:stepdraw}按 $\tau=0.22\unit{ms}$ 和 $1.0\unit{ms}$ 分别绘制，给出了相应的理论电压变化和时间尺度。两路 $10\%$ 至 $90\%$ 上升时间 $t_r=\tau\ln9\approx2.197\tau$，分别约为 $0.483\unit{ms}$ 与 $2.197\unit{ms}$。阶跃前后电平差为 $2\unit V$；在各自时间常数处，输出均达到 $1.264\unit V$，即终值的 $63.2\%$。
+
+\clearpage
+\subsection{方波仿真及与实测的对应关系}
+\pic[0.98]{实验二RC方波响应仿真.png}{一阶 RC 方波响应仿真：输入峰值 $1.6\unit V$、频率 $2\unit{kHz}$；无源与运放模拟支路的输出幅度不同}{fig:rcsim}
+仿真配置给出的方波输入为 $3.2\unit V_{pp}$、周期 $0.5\unit{ms}$；无源和运放模拟电路输出分别约为 $0.398\unit V_{pp}$、$1.645\unit V_{pp}$。绿色方波为输入，两条平滑曲线为不同支路的输出。两路均保持输入周期，但衰减程度明显不同。
+按式\eqref{eq:rcsquare}核对，若取 $\tau=1.0\unit{ms}$，则
+\[
+V_{o,\mathrm{pp}}=3.2\tanh(0.125)\approx0.398\unit V;
+\]
+若取 $\tau=0.22\unit{ms}$，则
+\[
+V_{o,\mathrm{pp}}=3.2\tanh\!\left(\frac{0.5}{4\times0.22}\right)\approx1.645\unit V.
+\]
+两组输出幅度分别与时间常数 $1.0\unit{ms}$ 和 $0.22\unit{ms}$ 的理论响应相符。较大的时间常数使输出在半周期内变化较小，输出峰峰值更低；较小的时间常数使输出更快接近输入电平，输出峰峰值相应增大。
+\subsection{幅度比与响应速度分析}
+实测 RC 电路的输入、输出峰峰值分别为 $2.09\unit V$ 和 $1.81\unit V$，幅度比为 $1.81/2.09\approx0.866$，输出保留了约 $86.6\%$ 的输入幅度。仿真中输入峰峰值为 $3.2\unit V$，两支路输出幅度比分别为 $0.398/3.2\approx0.124$ 和 $1.645/3.2\approx0.514$，即约 $12.4\%$ 和 $51.4\%$。
+实测频率约为 $1\unit{kHz}$，仿真频率为 $2\unit{kHz}$。频率增大使每个半周期的充放电时间缩短；在相同时间常数下，输出幅度比随之减小。两支路仿真还表明，时间常数较小的电路响应更快，在相同输入下获得更大的输出幅度，与阶跃响应的快慢关系一致。
+
+\clearpage
+\section{误差分析与实验结论}
+\subsection{误差分析}
+\begin{enumerate}
+\item \textbf{电阻比对增益的影响。}比例放大器两组实验记录的幅度增益为 $5.2$、$9.8$，相对理论值的误差约为 $1.96\%$、$2.00\%$。增益由反馈电阻与输入电阻之比决定，电阻偏差会传递到输出幅度中。
+\item \textbf{输入抵消对相对误差的影响。}加法器两组绝对偏差均为 $0.05\unit V$，相对误差分别为 $9.80\%$ 和 $1.08\%$。第一组输入相互抵消，理论输出较小，因此相同的绝对偏差对应更大的相对误差。
+\item \textbf{反馈电阻对积分响应的影响。}积分器的并联反馈电阻使输出向有限电平指数逼近。仿真输出 $2.437\unit V_{pp}$ 与有损积分模型计算一致，说明该模型能够解释输出幅度与曲率。
+\item \textbf{时间常数对 RC 响应的影响。}按 $0.20\unit{ms}$ 时间常数计算，方波输出为 $1.773\unit V_{pp}$，与实测 $1.81\unit V_{pp}$ 相差约 $2.09\%$。阻容参数的偏差会改变充放电速度，并进一步影响稳态输出幅度。
+\item \textbf{幅度与时间读取。}曲线线宽、网格间距及光标位置会影响峰峰值和时间间隔的读取。积分器图中的 $490\unit{\mu s}$ 对应半周期，换算后完整周期约为 $980\unit{\mu s}$，与约 $1\unit{kHz}$ 的输入条件一致。
+\end{enumerate}
+
+\subsection{实验结论}
+\begin{enumerate}
+\item 反相加法器两组直流数据的理论输出为 $0.51\unit V$、$4.63\unit V$，实测为 $0.46\unit V$、$4.68\unit V$，绝对偏差均为 $0.05\unit V$。直流与方波结果共同支持 $u_o=-(u_1+u_2)$。
+\item 比例放大器实验记录给出的幅度增益约为 $5.2$ 和 $9.8$，相对理论值的误差约为 $1.96\%$ 和 $2.00\%$。输入输出基本同频、反相，符合反相比例运算关系。
+\item 积分器实测在方波输入下产生连续、交替上升和下降的输出，但边缘存在明显弯曲。指导书中 $20\,\mathrm{k}\Omega$ 并联反馈电阻使电路成为有损积分器；对应仿真输出 $2.437\unit V_{pp}$ 与该模型的解析计算一致。
+\item 选做 RC 模拟电路的输出连续、边缘呈指数变化，周期约 $1\unit{ms}$，输入和输出峰峰值分别为 $2.09\unit V$ 和 $1.81\unit V$，符合一阶低通充放电的特征。阶跃仿真进一步显示时间常数控制响应快慢，同一微分方程可由不同物理结构实现。
+\end{enumerate}
+本实验将基本运算电路与连续时间系统的微分方程联系起来。加法器和比例放大器验证了线性代数运算关系，积分器展示了反馈电阻、电容共同决定的动态过程，一阶 RC 模拟电路则展示了时间常数对阶跃上升速度和方波输出幅度的控制作用。理论计算、实测数据与仿真结果在相应条件下呈现一致的变化规律。
+
+
+\end{document}

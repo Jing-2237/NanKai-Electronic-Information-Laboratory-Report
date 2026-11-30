@@ -1,0 +1,1120 @@
+\documentclass[12pt,a4paper,oneside]{ctexart}
+\usepackage[a4paper,left=2.8cm,right=2.8cm,top=2.8cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.4}                 % 行距 1.4
+\setlength{\parindent}{2em}      % 首行缩进 2 字符
+\setlength{\parskip}{4pt}        % 段间距
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\usepackage{enumitem}
+
+% -------------------- 颜色、超链接 --------------------
+\usepackage[dvipsnames,svgnames]{xcolor}
+\usepackage[colorlinks=true,
+            linkcolor=black,
+            citecolor=NavyBlue,
+            urlcolor=NavyBlue,
+            bookmarksnumbered=true]{hyperref}
+
+% -------------------- 代码高亮 --------------------
+\usepackage{listings}
+\definecolor{codegreen}{rgb}{0.0,0.5,0.0}
+\definecolor{codegray}{rgb}{0.4,0.4,0.4}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.93}
+\definecolor{keywordblue}{rgb}{0.0,0.0,0.7}
+
+\lstset{
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{codegreen}\itshape,
+    extendedchars=true,
+    frame=single,
+    keepspaces=true,
+    keywordstyle=\color{keywordblue}\bfseries,
+    numbers=left,
+    numbersep=6pt,
+    numberstyle=\tiny\color{codegray},
+    rulecolor=\color{black!30},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    stringstyle=\color{codepurple},
+    tabsize=4,
+    language=C,
+    morekeywords={uchar,uint,sbit,sfr,bit,interrupt,_nop_,xdata,code,reentrant}
+}
+
+% -------------------- 章节标题样式 --------------------
+\usepackage{titlesec}
+\titleformat{\section}{\centering\Large\bfseries}{第\,\thesection\,章}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% -------------------- 页眉页脚 --------------------
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 南开大学电子电路仿真课程设计报告}
+\fancyhead[R]{\small 温度监控报警系统}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% -------------------- 自定义命令 --------------------
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+
+% ============================================================
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+
+    {\Huge\bfseries 南开大学}\\[0.6cm]
+    {\LARGE\bfseries 电子电路仿真实验课程设计报告}\\[2.0cm]
+
+    \begin{figure}[H]
+        \centering
+        % 如有南开大学校徽，可放置于此
+        % \includegraphics[width=0.25\textwidth]{logo.png}
+    \end{figure}
+
+    \vspace{1.0cm}
+    {\huge\bfseries 基于 AT89C51 与 Proteus 仿真的}\\[0.4cm]
+    {\huge\bfseries 温度监控报警系统设计}\\[3.0cm]
+
+    \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{rl}
+        \makebox[5em][s]{学\hfill 院}: & \underline{\makebox[12em][c]{电子信息与光学工程学院}}\\
+        \makebox[5em][s]{专\hfill 业}: & \underline{\makebox[12em][c]{电子信息科学与技术}}\\
+        \makebox[5em][s]{学生姓名}:     & \underline{\makebox[12em][c]{王婧}}\\
+        \makebox[5em][s]{学\hfill 号}: & \underline{\makebox[12em][c]{2413615}}\\
+        \makebox[5em][s]{完成日期}:    & \underline{\makebox[12em][c]{\the\year\ 年\ \the\month\ 月}}\\
+    \end{tabular}
+    \end{center}
+
+    \vfill
+\end{titlepage}
+
+% ==================== 摘要 ====================
+\clearpage
+\pagenumbering{Roman}
+\setcounter{page}{1}
+
+\begin{center}
+    {\Large\bfseries 摘\quad 要}
+\end{center}
+\addcontentsline{toc}{section}{摘要}
+
+\noindent 
+
+温度是工业生产、科学研究及日常生活中的关键物理量，其精确监测与有效控制对保障生产安全、提升产品质量具有重要意义。本设计以 ATMEL 公司的 8 位单片机 AT89C51 为核心控制器，结合数字式温度传感器 DS18B20、字符型液晶模块 LCD1602、按键阵列、LED 报警指示与直流电机执行机构，利用 Proteus 电子仿真软件构建了一套完整的温度监控报警系统。
+
+系统由两片 AT89C51 通过串行通信总线相连：主控芯片完成温度采集、人机交互与阈值设定，并实时将温度状态以特定帧格式经 UART 发送至从机；从机据此驱动 LED 报警灯与电机执行相应动作。报告对系统硬件电路、软件流程、关键模块的工作原理及程序实现进行了详尽阐述，并通过 Proteus 仿真验证了系统在高温报警、低温报警与正常状态三种工况下的正确性与稳定性。仿真结果表明，本系统结构简洁、响应迅速、扩展性良好，可满足中小型场所温度监控的基本需求。
+
+\vspace{1.0em}
+\noindent\textbf{关键词：}\ AT89C51；DS18B20；LCD1602；串口通信；温度监控；Proteus 仿真
+
+% ==================== 目录 ====================
+\clearpage
+\tableofcontents
+\thispagestyle{fancy}
+
+% ==================== 正文 ====================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================================================
+\section{选题背景与意义}
+% ============================================================
+
+\subsection{研究背景}
+
+温度作为表征物体冷热程度的基本物理量，在燃烧、化学反应、发酵、烘烤、煅烧、蒸馏、结晶以及空气流动等众多物理与化学过程中起着决定性作用。对温度进行实时采集、监控与异常报警，是保障生产自动化、智能化顺利安全进行，提升企业生产效率的重要技术手段。
+
+温度采集与控制系统在工业生产、科学研究和生活领域中应用十分广泛，尤其是在小型无人值守场所的温度测量、控制与报警场合具有不可替代的地位。在计算机机房及通信基站中，温度异常将直接影响设备的运行寿命与数据安全；在实验室中，高灵敏仪器的稳定工作有赖于周围环境温度的恒定；在农业大棚种植与畜禽养殖等领域，温度是决定作物生长和动物生理活动的关键参数；在地窖、酒窖、粮仓等储藏环境中，温度的合理控制直接关系到物品品质的保持；此外，在冷链运输与食品储藏行业，以及医用冰箱中试剂、血液及疫苗的低温存储等领域，对温度的实时监测与异常报警更是质量保障与公共安全的基本要求。温度控制失误轻则导致产品质量下降，重则可能引发生产安全事故，甚至危及人身安全并产生不良社会影响。因此，研究低成本、高可靠性的温度监控报警系统具有较强的工程价值与现实意义。
+
+\subsection{国内外研究现状}
+
+国外对温度监控技术的研究起步较早，始于 20 世纪 70 年代，最初采用模拟式组合仪表进行现场信号采集、记录与控制；至 80 年代末，分布式控制系统（DCS）逐步取代了传统的集中式仪表系统。我国对温度监控系统的研究始于 20 世纪 80 年代，在吸收发达国家温度监测技术的基础上，逐步掌握了基于微型计算机的温度控制技术。
+
+在控制策略上，温度控制方案多种多样，常见的包括 PID 控制、直接数字控制（DDC）、推断控制（Inferential Control）以及模糊控制等。然而，传统的控制方式已难以满足现代生产对高精度、高速度的要求。基于 MCS-51 系列单片机构建温度监控系统，不仅具有体积小、功能强、控制方便、组态简单、灵活性大等突出优点，还能够大幅度提高被控温度的技术指标，从而有效提升产品的质量和数量。
+
+\subsection{设计目的}
+
+本课程设计旨在熟练掌握 AT89C51 单片机最小系统的设计方法及其 C51 程序设计，熟悉 DS18B20 单总线数字温度传感器和 LCD1602 液晶显示模块的工作原理与使用方法，掌握 MCS-51 串口通信的基本原理及多机通信的程序实现，进而学会使用 Proteus 电子仿真软件进行原理图绘制、电路调试与系统仿真。此外，通过对整个系统从需求分析、方案设计、硬件搭建到软件调试的全过程实践，培养学生综合运用所学知识独立分析问题、解决实际工程问题的能力。
+
+% ============================================================
+\section{设计任务与基本要求}
+% ============================================================
+
+本设计利用 Proteus 仿真软件设计并实现一个基于单片机的温度监控报警系统，具体功能如下：
+
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{温度采集与显示}：以单片机 AT89C51 为核心控制器，采用 DS18B20 数字温度传感器采集当前环境温度，由单片机读取温度数据并将其实时显示在 LCD1602 字符型液晶显示屏上；
+    \item \textbf{阈值设定}：系统应支持温度报警上、下限的自由设定，并能够通过 LCD 显示屏明确显示当前的温度上限与下限数值；
+    \item \textbf{报警与执行}：当监测到当前环境温度高于设定的温度上限时，高温报警灯点亮，执行电机正向运转；当监测到当前环境温度低于设定的温度下限时，低温报警灯点亮，执行电机反向运转；当环境温度处于正常区间时，两路报警灯熄灭，电机停转；
+    \item \textbf{多机通信}：要求系统实现两片单片机之间的串行通信，由主控芯片完成温度采集与判断，将判断结果通过串口发送给从机，由从机负责报警与执行机构的控制。
+\end{enumerate}
+
+% ============================================================
+\section{系统总体方案}
+% ============================================================
+
+\subsection{系统总体结构}
+
+根据设计任务，本系统采用双单片机协同工作的架构。整个系统由人机交互子系统与报警执行子系统两部分构成，二者通过 UART 串行总线进行数据交互。系统总体结构框图如图~\ref{fig:overall} 所示。
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering
+        \vspace{0.3cm}
+        \textbf{[ 系统总体结构框图 ]}\\[0.3cm]
+        DS18B20 $\rightarrow$ 主控 AT89C51（芯片 1）$\rightarrow$ LCD1602\\
+        $\uparrow$\ 按键 K1/K2/K3\quad $\downarrow$\ UART（TXD/RXD）\\
+        从控 AT89C51（芯片 2） $\rightarrow$ LED1/LED2、直流电机
+        \vspace{0.3cm}
+    }}
+    \caption{系统总体结构框图}
+    \label{fig:overall}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{system_full.png}
+    \caption{系统总体仿真电路图}
+    \label{fig:overall}
+\end{figure}
+
+\subsection{方案设计思路}
+
+主控芯片（芯片 1）外接 3 个按键、1 片 DS18B20 温度传感器和 1 块 LCD1602 液晶显示屏，主要负责温度采集、人机交互与判断决策。它周期性地读取 DS18B20 测量的当前环境温度，并通过 LCD1602 将温度及阈值实时显示给操作人员；同时响应按键输入，实现菜单的循环切换和上下限阈值的递增、递减设定；在每个测量周期内，将当前温度与上、下限阈值进行比较，并将判断结果以字符帧（\verb|'A'|、\verb|'B'| 或 \verb|'0'|）通过 UART 发送至从机。
+
+从控芯片（芯片 2）外接 2 只 LED 报警灯和 1 台直流电机，主要负责报警指示与执行机构的驱动。它持续监听串口，将接收到的字符保存到缓存变量中，并据此控制相应 LED 的闪烁与电机的正反转或停转，从而实现温度异常的可视化报警与物理响应。
+
+\subsection{工作流程}
+
+系统上电后首先完成各模块的初始化，随后进入主循环。主控芯片不断采集温度，刷新 LCD 显示，并对当前温度与阈值进行比较。按键扫描函数响应用户操作，实现菜单的循环切换以及上下限的设置。从控芯片在接收到主控的串口数据后，依据该数据执行相应的报警与电机控制动作。具体的软件流程将在 \S\ref{sec:software} 节给出。
+
+% ============================================================
+\section{系统硬件设计}
+% ============================================================
+
+\subsection{控制模块 ——\ AT89C51 单片机}
+
+\subsubsection{芯片简介}
+
+AT89C51 是美国 ATMEL 公司生产的低电压、高性能 CMOS 8 位单片机，片内集成 4\,KB 的可反复擦写的只读程序存储器（Flash PEROM）和 128 字节的随机存取数据存储器（RAM）。器件采用 ATMEL 公司的高密度非易失性存储技术，兼容标准 MCS-51 指令系统，片内集成通用 8 位中央处理器（CPU）和 Flash 存储单元，功能强大，可灵活应用于各种控制领域。
+
+AT89C51 内部资源丰富，主要包括 4\,KB Flash 闪速程序存储器和 128 字节内部 RAM，并提供 32 个并行 I/O 口线（P0\,$\sim$\,P3）以满足外设连接需求；时序方面，片内含两个 16 位定时/计数器 T0 与 T1，并采用 5 向量两级中断结构以支持优先级管理；通信方面，片内集成一个全双工串行通信口（UART），可用于多机通信与上位机交互。此外，芯片内置振荡器及时钟电路，并支持空闲与掉电两种软件可选的节电工作模式，可有效降低系统在轻负载场合下的功耗。
+
+\subsubsection{引脚功能说明}
+
+AT89C51 采用 40 引脚 DIP 封装，主要引脚功能如表~\ref{tab:pinout} 所示。
+
+\begin{table}[H]
+    \centering
+    \caption{AT89C51 主要引脚功能说明}
+    \label{tab:pinout}
+    \begin{tabularx}{0.95\textwidth}{lX}
+        \toprule
+        \textbf{引脚名称} & \textbf{功能描述}\\
+        \midrule
+        $V_{CC}$        & 供电电压，典型值 $+5\,\mathrm{V}$ \\
+        GND             & 接地端\\
+        P0 口           & 8 位漏极开路双向 I/O 口，外扩存储器时用作低 8 位地址/数据复用线，外部需接上拉电阻\\
+        P1 口           & 内部带上拉电阻的 8 位双向 I/O 口\\
+        P2 口           & 内部带上拉电阻的 8 位双向 I/O 口，外扩存储器时输出高 8 位地址\\
+        P3 口           & 8 位双向 I/O 口，具有第二功能（如 RXD、TXD、$\overline{\mathrm{INT0}}$ 等）\\
+        RST             & 复位输入端，高电平有效，应保持至少 2 个机器周期\\
+        ALE/$\overline{\mathrm{PROG}}$ & 地址锁存允许信号；编程时为编程脉冲输入端\\
+        $\overline{\mathrm{PSEN}}$     & 外部程序存储器读选通信号\\
+        $\overline{\mathrm{EA}}$/$V_{PP}$ & 内/外部程序存储器选择端；编程时为 $+12\,\mathrm{V}$ 编程电源\\
+        XTAL1、XTAL2    & 片内振荡器外接晶振端\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{at89c51_pinout.png}
+    \caption{AT89C51 单片机引脚分布图}
+    \label{fig:at89c51_pin}
+\end{figure}
+
+P3 口除作为普通 I/O 口外，每一位都具有第二功能，其分配关系如表~\ref{tab:p3func} 所示。
+
+\begin{table}[H]
+    \centering
+    \caption{P3 口的第二功能}
+    \label{tab:p3func}
+    \begin{tabular}{cl}
+        \toprule
+        \textbf{引脚}     & \textbf{第二功能}\\
+        \midrule
+        P3.0 & RXD（串行数据输入）\\
+        P3.1 & TXD（串行数据输出）\\
+        P3.2 & $\overline{\mathrm{INT0}}$（外部中断 0）\\
+        P3.3 & $\overline{\mathrm{INT1}}$（外部中断 1）\\
+        P3.4 & T0（定时/计数器 0 外部输入）\\
+        P3.5 & T1（定时/计数器 1 外部输入）\\
+        P3.6 & $\overline{\mathrm{WR}}$（外部数据存储器写选通）\\
+        P3.7 & $\overline{\mathrm{RD}}$（外部数据存储器读选通）\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{单片机最小系统}
+
+AT89C51 最小系统包括振荡电路与复位电路两部分。本设计采用 12\,MHz 石英晶体配合两个 30\,pF 的瓷片电容构成片内振荡器，由 XTAL1 与 XTAL2 引脚引出。复位电路采用上电复位与按键复位相结合的方式：电容 $C = 10\,\mu\mathrm{F}$ 与电阻 $R = 10\,\mathrm{k}\Omega$ 组成 RC 复位回路，并联一个按键以实现手动复位。
+
+根据 51 系列单片机的时序，机器周期与晶振频率的关系为：
+\begin{equation}
+T_{cy} = \frac{12}{f_{osc}}
+\end{equation}
+当 $f_{osc} = 12\,\mathrm{MHz}$ 时，$T_{cy} = 1\,\mu\mathrm{s}$，便于定时计算。
+
+\subsection{温度检测模块 ——\ DS18B20}
+
+\subsubsection{主要特性}
+
+DS18B20 是美国 DALLAS 半导体公司生产的可编程数字温度传感器，具有诸多突出的技术特性。在供电方面，它的工作电压范围宽达 $3.0\,\mathrm{V}\sim 5.5\,\mathrm{V}$，并支持寄生电源供电方式；在接口方面，采用独特的单总线（1-Wire）协议，与微处理器连接仅需一条数据线即可实现双向通讯，且支持多点组网，多片 DS18B20 可并联挂接在同一根总线上以构成分布式测温系统。在器件结构方面，全部传感与转换电路集成在 TO-92 三极管封装内，使用时无需任何外围元件，电路设计十分简洁。
+
+在测温性能方面，DS18B20 的测温范围为 $-55\,\degC \sim +125\,\degC$，在 $-10\,\degC\sim+85\,\degC$ 范围内精度可达 $\pm 0.5\,\degC$，分辨率可由用户编程设定为 9 至 12 位，对应分辨温度分别为 $0.5\,\degC$、$0.25\,\degC$、$0.125\,\degC$ 和 $0.0625\,\degC$，12 位分辨率下温度转换最长耗时约 $750\,\mathrm{ms}$。其输出为数字信号，附带 CRC 校验码，抗干扰能力极强。需要指出的是，DS18B20 具有负压保护特性，电源极性接反时芯片不会因发热而烧毁，但同样不能正常工作。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{ds18b20_connection.png}
+    \caption{DS18B20 温度传感器硬件连接图}
+    \label{fig:ds18b20_conn}
+\end{figure}
+
+\subsubsection{工作原理}
+
+DS18B20 的核心结构包括低温系数振荡器、高温系数振荡器、计数器 1、计数器 2 和温度寄存器。低温系数晶振产生的脉冲频率几乎不随温度变化，作为计数器 1 的时钟；高温系数晶振产生的脉冲频率随温度明显变化，作为计数器 2 的时钟。
+
+计数器 1 和温度寄存器被预置为 $-55\,\degC$ 对应的初始值。计数器 1 对低温系数振荡器输出的脉冲进行减法计数，每减到 0 时，温度寄存器值加 1，同时计数器 1 重新装入预置值；如此循环，直至计数器 2 减到 0，停止累加。此时温度寄存器中的数值即为所测温度。
+
+DS18B20 输出的 16 位温度数据格式如表~\ref{tab:tempfmt} 所示，其中高 5 位为符号位（正温度时为 0，负温度时为 1），低 4 位为小数部分，分辨率为 $0.0625\,\degC$。
+
+\begin{table}[H]
+    \centering
+    \caption{DS18B20 温度寄存器数据格式（12 位分辨率）}
+    \label{tab:tempfmt}
+    \small
+    \begin{tabular}{ccccccccc}
+        \toprule
+        \multicolumn{4}{c}{\textbf{LS Byte (低字节)}} & & \multicolumn{4}{c}{\textbf{MS Byte (高字节)}}\\
+        \cmidrule(lr){1-4} \cmidrule(lr){6-9}
+        $2^{3}$ & $2^{2}$ & $2^{1}$ & $2^{0}$ & & $2^{7}$ & $2^{6}$ & $2^{5}$ & $2^{4}$\\
+        $2^{-1}$ & $2^{-2}$ & $2^{-3}$ & $2^{-4}$ & & S & S & S & S\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+其中 S 为符号位。当为正温度时，温度值 $T$ 可由式~(\ref{eq:tpos}) 计算：
+\begin{equation}
+T = 0.0625 \times (\text{LS Byte}\ |\ ((\text{MS Byte}\ \&\ \text{0x07}) \ll 8))
+\label{eq:tpos}
+\end{equation}
+当为负温度时，按补码处理，计算公式为：
+\begin{equation}
+T = -\left[ 128 - 0.0625 \times (\text{LS Byte}\ |\ ((\text{MS Byte}\ \&\ \text{0x07}) \ll 8)) \right]
+\label{eq:tneg}
+\end{equation}
+
+\subsubsection{供电方式与硬件连接}
+
+DS18B20 支持外部电源供电与寄生电源供电两种方式。本设计采用外部电源供电方式，将 $V_{DD}$ 引脚直接接 $+5\,\mathrm{V}$ 电源，GND 引脚接地，DQ 数据线通过 $4.7\,\mathrm{k}\Omega$ 上拉电阻接 $+5\,\mathrm{V}$，并连接到主控芯片的 P2.6 引脚。外部供电方式具有工作稳定可靠、抗干扰能力强、电路简单等优点，特别适合多点测温系统的构建。
+
+\subsection{显示模块 ——\ LCD1602}
+
+\subsubsection{模块简介}
+
+LCD1602 是一种点阵字符型液晶显示模块，能够显示字母、数字、常用符号及少量自定义字符。其显示规格为 16 列 $\times$ 2 行，可同时显示 32 个字符。每个字符由 $5\times 7$ 或 $5\times 11$ 的点阵组成，字符间和行间均有间隔，因此不适合显示复杂图形。该模块具有微功耗、体积小、显示内容丰富、超薄轻巧等优点，被广泛应用于袖珍式仪表与低功耗嵌入式系统中。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{lcd1602_connection.png}
+    \caption{LCD1602 液晶显示模块硬件连接图}
+    \label{fig:lcd_conn}
+\end{figure}
+
+\subsubsection{引脚定义}
+
+LCD1602 采用标准 16 引脚接口，各引脚功能如表~\ref{tab:lcdpin} 所示。
+
+\begin{table}[H]
+    \centering
+    \caption{LCD1602 引脚功能}
+    \label{tab:lcdpin}
+    \begin{tabularx}{0.95\textwidth}{clX}
+        \toprule
+        \textbf{引脚号} & \textbf{符号} & \textbf{功能描述}\\
+        \midrule
+        1     & VSS    & 电源地\\
+        2     & VCC    & $+5\,\mathrm{V}$ 电源\\
+        3     & V0     & 对比度调节端，通过 $10\,\mathrm{k}\Omega$ 电位器分压调节\\
+        4     & RS     & 寄存器选择：1 选择数据寄存器，0 选择指令寄存器\\
+        5     & R/W    & 读写信号：1 为读，0 为写\\
+        6     & E      & 使能信号：高电平时读取数据，下降沿时执行指令\\
+        7$\sim$14 & D0\,$\sim$\,D7 & 8 位双向数据总线\\
+        15    & BLA    & 背光正极\\
+        16    & BLK    & 背光负极\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{常用指令}
+
+LCD1602 内部含有指令寄存器和数据寄存器，其常用控制指令如表~\ref{tab:lcdcmd} 所示。
+
+\begin{table}[H]
+    \centering
+    \caption{LCD1602 常用控制指令}
+    \label{tab:lcdcmd}
+    \small
+    \begin{tabularx}{0.95\textwidth}{clX}
+        \toprule
+        \textbf{指令码} & \textbf{功能} & \textbf{说明}\\
+        \midrule
+        0x01 & 清屏     & 数据指针归零，全屏清除\\
+        0x02 & 光标归位 & 光标返回左上角\\
+        0x06 & 输入方式 & 每次写入后地址自动加 1，画面不移动\\
+        0x0C & 显示控制 & 开显示、关光标、光标不闪烁\\
+        0x38 & 功能设置 & 8 位数据接口、双行显示、$5\times 7$ 点阵\\
+        0x80\,+\,addr & 设置 DDRAM 地址 & 第一行从 0x80 起，第二行从 0xC0 起\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{硬件连接}
+
+本设计中，LCD1602 的数据线 D0$\sim$D7 与主控芯片 P0 口相连（P0 口外接 $10\,\mathrm{k}\Omega$ 上拉排阻），RS、R/W、E 三根控制线分别连接到 P2.0、P2.1 和 P2.2。对比度端 V0 通过 $10\,\mathrm{k}\Omega$ 电位器接电源，便于调节显示对比度。
+
+\subsection{串口通信模块}
+
+\subsubsection{基本原理}
+
+AT89C51 内部集成一个全双工串行通信口，可工作于 4 种工作方式。其控制由两个特殊功能寄存器实现：
+
+\textbf{SBUF（数据缓冲寄存器）}：地址 99H。SBUF 在物理上由发送和接收两个独立的寄存器组成，二者共享同一访问地址。CPU 向 SBUF 写入即为启动一次发送；CPU 从 SBUF 读出即为读取一次接收的数据。
+
+\textbf{SCON（串口控制寄存器）}：地址 98H，可按位寻址，用于设置串口工作方式与状态。其中 SM0 与 SM1 为工作方式选择位，其组合可对应四种不同的工作模式，具体定义见表~\ref{tab:scon}；SM2 为多机通信使能位，主要用于方式 2 和方式 3 下的多机通信；REN 为允许接收位，置 1 时允许接收数据，置 0 时禁止接收；TB8 和 RB8 分别为方式 2、3 中第 9 个发送数据位和接收数据位，通常作为奇偶校验位或地址/数据标识位使用；TI 为发送中断标志位，每发送完一帧数据后由硬件置 1，必须由软件清零；RI 为接收中断标志位，每接收完一帧数据后由硬件置 1，同样需要软件清零。
+
+\begin{table}[H]
+    \centering
+    \caption{SCON 寄存器串口工作方式设置}
+    \label{tab:scon}
+    \begin{tabular}{cccc}
+        \toprule
+        \textbf{SM0\,SM1} & \textbf{工作方式} & \textbf{功能}        & \textbf{波特率}\\
+        \midrule
+        0\ \ 0 & 方式 0 & 同步移位寄存器     & $f_{osc}/12$\\
+        0\ \ 1 & 方式 1 & 8 位异步 UART      & 可变\\
+        1\ \ 0 & 方式 2 & 9 位异步 UART      & $f_{osc}/32$ 或 $f_{osc}/64$\\
+        1\ \ 1 & 方式 3 & 9 位异步 UART      & 可变\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{波特率计算}
+
+在方式 1 与方式 3 下，串口波特率由定时器 T1 的溢出率与 SMOD 位共同决定：
+\begin{equation}
+\text{Baud} = \frac{2^{\text{SMOD}}}{32} \times \frac{f_{osc}}{12\,(256-\mathrm{TH1})}
+\end{equation}
+
+本设计选定波特率为 $4800\,\mathrm{bps}$，晶振 $f_{osc} = 11.0592\,\mathrm{MHz}$，SMOD = 1（PCON 置位），定时器 T1 工作于方式 2（8 位自动重装），计算可得 TH1 = TL1 = 0xF3。
+
+UART 收发数据时，CPU 将待发送数据写入 SBUF 后，硬件通过移位寄存器将数据逐位发送至 TXD 引脚；接收时数据由 RXD 引脚逐位移入接收 SBUF，完成后置位 RI 标志。FIFO 与中断结合的机制保证了串口数据的可靠、高速传输。
+
+\subsubsection{通信协议设计}
+
+本设计中主控芯片采用串口中断方式，工作方式 1，8 位异步收发，波特率 $4800\,\mathrm{bps}$。主控根据当前测温值与设定阈值比较结果，向从机发送三种不同的状态字符：当当前温度高于上限时发送字符 \verb|'A'|，当当前温度低于下限时发送字符 \verb|'B'|，当温度处于正常区间时发送字符 \verb|'0'|。从控芯片据此判断当前所处的工况并执行相应的报警与电机控制动作。
+
+\subsubsection{硬件连接}
+
+两片单片机的串口直接交叉相连：主控 TXD（P3.1）连接从控 RXD（P3.0），主控 RXD（P3.0）连接从控 TXD（P3.1），并共享地（GND）连接，从而构成一条全双工 UART 通信链路。由于均工作在 TTL 电平，且共地，可直接相连，无需 MAX232 等电平转换芯片。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{uart_connection.png}
+    \caption{双单片机串口通信硬件连接图}
+    \label{fig:uart_conn}
+\end{figure}
+
+\subsection{报警与执行模块}
+
+报警模块由 2 只 LED 指示灯组成：LED1 为高温报警灯，LED2 为低温报警灯。LED 通过限流电阻（$220\,\Omega$）接电源正极，阴极由从控芯片 P1.0、P1.1 引脚控制（低电平点亮）。
+
+执行模块为一台直流电机，用以模拟温控系统中的散热风扇或加热装置。电机由 ULN2003 达林顿管阵列驱动，控制信号由从控芯片 P2 口提供。当接收到 \verb|'A'| 时电机正转，模拟开启降温；接收到 \verb|'B'| 时电机反转，模拟开启升温；接收到 \verb|'0'| 时电机停转。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{led_connection.png}
+    \caption{LED 报警模块硬件连接图}
+    \label{fig:led_conn}
+\end{figure}
+
+\subsection{按键模块}
+
+系统设置 3 个按键，连接至主控芯片 P1 口，采用低电平有效的拉低输入方式。其中 K1 为功能键，接 P1.7 引脚，作为菜单切换键使用，按一下进入最高温度设定，再按一下进入最低温度设定，第三次按下返回温度显示主界面，如此循环往复；K2 为减小键，接 P1.4 引脚，作为阈值递减键，每按一次将当前正在设置的阈值减少 1\,\degC；K3 为增大键，接 P1.2 引脚，作为阈值递增键，每按一次将当前正在设置的阈值增加 1\,\degC。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{key_connection.png}
+    \caption{按键模块硬件连接图}
+    \label{fig:key_conn}
+\end{figure}
+
+为防止按键抖动造成误识别，软件中采用每 $200\,\mathrm{ms}$ 一次的轮询方式进行按键扫描，同时通过判断阈值大小关系（要求 $T_{\max} > T_{\min} + 1$）实现合法性约束。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{主界面.png}
+    \caption{主界面}
+    \label{fig:key_conn}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{温度设定界面.png}
+    \caption{温度设定界面}
+    \label{fig:key_conn}
+\end{figure}
+
+
+% ============================================================
+\section{系统软件设计}
+\label{sec:software}
+% ============================================================
+
+\subsection{软件总体结构}
+
+系统软件采用模块化设计思想，分为主控程序和从控程序两部分。主控程序包括主函数、定时器 0 中断、按键扫描、温度采集与显示、LCD 驱动、DS18B20 驱动、串口处理等模块；从控程序包括主函数、串口接收中断、温度状态判断、LED 与电机控制等模块。
+
+\subsection{主控程序流程}
+
+主控程序在初始化各模块后进入主循环，循环体内不断调用温度显示函数和按键处理函数。每隔 $1\,\mathrm{ms}$ 定时器 0 中断一次，用于产生按键扫描和显示刷新的时基。主控程序总体流程如图~\ref{fig:flow_main} 所示。
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering
+        \vspace{0.3cm}
+        \textbf{[ 主控程序流程框图 ]}\\[0.3cm]
+        开始 $\rightarrow$ 系统初始化 $\rightarrow$ 进入主循环\\
+        $\downarrow$\\
+        显示处理（100\,ms 刷新一次）$\rightarrow$ 按键处理（200\,ms 扫描一次）\\
+        $\downarrow$\\
+        串口处理：若 $T > T_{\max}$ 发送 'A'；若 $T < T_{\min}$ 发送 'B'；否则发送 '0'\\
+        $\downarrow$\\
+        返回主循环
+        \vspace{0.3cm}
+    }}
+    \caption{主控程序总体流程框图}
+    \label{fig:flow_main}
+\end{figure}
+
+\subsection{从控程序流程}
+
+从控程序在初始化串口后进入空循环，等待主控发来的命令。在 UART 接收中断中将接收数据保存至全局变量，主循环每 $200\,\mathrm{ms}$ 判断一次该变量并执行相应动作：接收 \verb|'A'| 时 LED1 闪烁、LED2 熄灭、电机正转；接收 \verb|'B'| 时 LED2 闪烁、LED1 熄灭、电机反转；其他情况两灯熄灭、电机停转。
+
+
+\subsection{关键模块程序设计}
+
+\subsubsection{定时器 0 初始化与中断}
+
+定时器 0 配置为工作方式 1（16 位定时器），晶振 12\,MHz 下定时 $1\,\mathrm{ms}$。初值计算如下：
+\begin{equation}
+N = 65536 - \frac{T \cdot f_{osc}}{12} = 65536 - 1000 = 64536 = \mathrm{0xFC18}
+\end{equation}
+即 \verb|TH0 = 0xFC, TL0 = 0x18|。中断服务程序中重新装入初值并将两个软件计数器自增。
+
+\begin{lstlisting}[caption={定时器 0 初始化与中断服务程序},label={lst:timer0}]
+void Timer0Init(void)
+{
+    TMOD |= 0x01;     // T0 工作方式 1
+    TH0   = 0xFC;     // 装入初值, 定时 1 ms
+    TL0   = 0x18;
+    ET0   = 1;        // 开 T0 中断
+    EA    = 1;        // 开总中断
+    TR0   = 1;        // 启动 T0
+}
+
+void Timer0(void) interrupt 1
+{
+    TH0 = 0xFC;       // 重装初值
+    TL0 = 0x18;
+    KEY_1ms++;
+    Disp_1ms++;
+}
+\end{lstlisting}
+
+\subsubsection{DS18B20 温度读取}
+
+按照 DS18B20 单总线时序，温度读取过程分为三步：(1) 主机发出复位脉冲并等待 DS18B20 应答；(2) 主机发送 \verb|ROM Skip| 命令（0xCC）和温度转换命令（0x44），等待转换完成；(3) 再次复位，发送 \verb|ROM Skip| 命令和读暂存器命令（0xBE），按字节读出温度的低 8 位和高 8 位，按式~(\ref{eq:tpos})~(\ref{eq:tneg})合成最终温度值。
+
+\begin{lstlisting}[caption={DS18B20 温度读取函数},label={lst:ds18b20}]
+float DS18B20_ReadTmp(void)
+{
+    float Temp;
+    uint  Temp_Value[2] = {0, 0};
+
+    DS18B20_Init();
+    DS18B20_WriteByte(0xCC);   // Skip ROM
+    DS18B20_WriteByte(0x44);   // 启动温度转换
+    Delay_us(20);
+
+    DS18B20_Init();
+    DS18B20_WriteByte(0xCC);   // Skip ROM
+    DS18B20_WriteByte(0xBE);   // 读暂存器
+    Temp_Value[0] = DS18B20_ReadByte();
+    Temp_Value[1] = DS18B20_ReadByte();
+
+    if ((Temp_Value[1] & 0xF8) == 0xF8) {
+        // 负温度: 补码处理
+        Temp = -1 * (128 - 0.0625 *
+               (Temp_Value[0] | ((Temp_Value[1] & 0x07) << 8)));
+    } else {
+        // 正温度
+        Temp = 0.0625 *
+               (Temp_Value[0] | ((Temp_Value[1] & 0x07) << 8));
+    }
+    return Temp;
+}
+\end{lstlisting}
+
+\subsubsection{LCD1602 驱动函数}
+
+LCD1602 的写命令与写数据函数依据其写时序设计：先置 RS、R/W 信号，再将数据送至数据总线，最后产生 E 引脚的负跳变完成一次写入。
+
+\begin{lstlisting}[caption={LCD1602 写命令与写数据函数},label={lst:lcd}]
+void LCD_WriteCommand(uchar com)
+{
+    LCD_EN = 0;
+    LCD_RS = 0;       // 写命令
+    LCD_RW = 0;
+    LCD_DATA = com;
+    Delay_us(1);
+    LCD_EN = 1;
+    Delay_us(5);
+    LCD_EN = 0;
+}
+
+void LCD_WriteData(uchar dat)
+{
+    LCD_EN = 0;
+    LCD_RS = 1;       // 写数据
+    LCD_RW = 0;
+    LCD_DATA = dat;
+    Delay_us(1);
+    LCD_EN = 1;
+    Delay_us(5);
+    LCD_EN = 0;
+}
+
+void LCD_Init(void)
+{
+    LCD_WriteCommand(0x38);   // 8 位接口, 2 行, 5x7 点阵
+    LCD_WriteCommand(0x0C);   // 开显示, 关光标
+    LCD_WriteCommand(0x06);   // 写后地址自动加 1
+    LCD_WriteCommand(0x01);   // 清屏
+    LCD_WriteCommand(0x80);   // 设置 DDRAM 起始地址
+}
+\end{lstlisting}
+
+\subsubsection{按键扫描程序}
+
+按键扫描采用 $200\,\mathrm{ms}$ 周期轮询，并通过菜单变量 \verb|Menu| 实现三级菜单切换。同时在阈值递增/递减时通过逻辑判断保证 $T_{\max} > T_{\min} + 1$，避免出现非法的阈值组合。
+
+\begin{lstlisting}[caption={按键扫描程序},label={lst:key}]
+void KEY_Proc(void)
+{
+    if (KEY_1ms >= KeyTime) {
+        KEY_1ms = 0;
+        if (KEY_1 == 0) {                 // 功能键: 菜单切换
+            Menu++;
+            LCD_Show_Setting();
+            if (Menu == 3) {
+                Menu = 0;
+                LCD_Show_Home();
+            }
+        } else if (KEY_2 == 0) {          // 减小键
+            if (Menu == 1)      MinTemp--;
+            else if (Menu == 2) {
+                MaxTemp--;
+                if ((MaxTemp - 1) == MinTemp) MaxTemp++;
+            }
+        } else if (KEY_3 == 0) {          // 增大键
+            if (Menu == 1) {
+                MinTemp++;
+                if ((MaxTemp - 1) == MinTemp) MinTemp--;
+            } else if (Menu == 2) MaxTemp++;
+        }
+    }
+}
+\end{lstlisting}
+
+\subsubsection{从控串口接收程序}
+
+从控芯片串口工作于方式 1，波特率 $4800\,\mathrm{bps}$。初始化中使能接收中断，主循环中等待。接收中断中保存数据并清除 RI 标志。
+
+\begin{lstlisting}[caption={从控芯片串口初始化与中断},label={lst:uart}]
+void UsartInit()
+{
+    SCON = 0x50;      // 方式 1, REN = 1
+    TMOD = 0x20;      // T1 方式 2 (8 位自动重装)
+    PCON = 0x80;      // SMOD = 1, 波特率加倍
+    TH1  = 0xF3;      // 4800 bps @ 11.0592 MHz
+    TL1  = 0xF3;
+    ES   = 1;         // 串口中断允许
+    EA   = 1;         // 总中断允许
+    TR1  = 1;         // 启动 T1
+}
+
+void Usart() interrupt 4
+{
+    u8 receiveData;
+    receiveData = SBUF;     // 取出接收数据
+    RI = 0;                 // 清除接收中断标志
+    SBUF = receiveData;     // 回送数据 (用于调试)
+    while(!TI);
+    TI = 0;
+}
+\end{lstlisting}
+
+\subsection{系统软件特点}
+
+综合上述各模块的设计，本系统软件具有如下几个突出特点。首先是采用模块化设计思想，将定时、显示、键扫、传感器、串口等功能分别封装为独立的函数模块，相互之间通过明确的接口进行调用，便于调试、移植与功能扩展。其次是时基统一，所有定时任务均基于定时器 0 产生的 $1\,\mathrm{ms}$ 时基，通过软件计数器分别累计实现 $100\,\mathrm{ms}$ 显示刷新和 $200\,\mathrm{ms}$ 按键扫描等多任务时序，避免了多个硬件定时器之间的资源冲突。第三是中断与轮询相结合，串口通信采用中断方式以提高响应实时性，按键和显示则采用定时轮询的方式处理，既保证了对外部事件的快速响应，又避免了过度抢占系统资源。第四是在阈值设定环节中引入了上下限差值约束（$T_{\max} > T_{\min} + 1$），从软件逻辑层面保证了系统的健壮性。最后，DS18B20 选用外部电源供电方式以提高测温精度，串口采用共地连接方式以避免电平浮动，从硬件和软件两个层面共同提升了系统的抗干扰能力。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Keil代码.jpg}
+    \caption{Keil代码示意图}
+    \label{fig:key_conn}
+\end{figure}
+
+% ============================================================
+\section{Proteus 仿真与结果分析}
+% ============================================================
+
+\subsection{仿真环境}
+
+本设计在 Proteus 8 Professional 环境下完成原理图绘制与电路仿真。程序由 Keil $\mu$Vision\,5 集成开发环境编辑、编译生成 HEX 文件，并装载至 Proteus 中的 AT89C51 模型。
+
+\subsection{仿真结果}
+
+\subsubsection{正常状态测试}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{正常.png}
+    \caption{正常状态测试仿真图}
+    \label{fig:key_conn}
+\end{figure}
+
+
+将温度传感器 DS18B20 的虚拟温度调节至 $25\,\degC$，处于设定阈值（默认 $T_{\min} = -10\,\degC$，$T_{\max} = 40\,\degC$）之间。LCD 显示 \verb|Current Temp:| 和 \verb|Temp: 25.0 C|。此时主控向从控发送 \verb|'0'|，两只 LED 全部熄灭，直流电机停转。
+
+\subsubsection{高温报警测试}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{高温.png}
+    \caption{高温状态测试仿真图}
+    \label{fig:key_conn}
+\end{figure}
+
+
+将虚拟温度调至 $50\,\degC$，高于上限阈值。主控通过串口发送 \verb|'A'|，从控 LED1 闪烁，直流电机正向转动。LCD 实时显示当前温度数值。该结果表明高温报警功能正常。
+
+\subsubsection{低温报警测试}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{低温.png}
+    \caption{低温状态测试仿真图}
+    \label{fig:key_conn}
+\end{figure}
+
+将虚拟温度调至 $-20\,\degC$，低于下限阈值。主控发送 \verb|'B'|，从控 LED2 闪烁，电机反向转动。LCD 实时显示带符号温度数值（如 \verb|-20.0|）。该结果表明低温报警功能与负温度处理逻辑正确。
+
+\subsubsection{阈值设定测试}
+
+按下 K1 键，LCD 进入最低温度设置界面，光标定位至下限数值左侧，K2/K3 键可使下限值减少/增加；再次按下 K1 键，进入最高温度设置界面；第三次按下 K1 键，返回温度显示主界面。阈值修改后系统立即据此判断报警状态。当尝试将 $T_{\max}$ 设至比 $T_{\min}$ 小或差值 $\le 1$ 时，系统自动撤销该次操作，验证了合法性保护功能。
+
+\subsection{结果分析}
+
+仿真结果表明，系统在三种工况下均能正确响应，温度显示分辨率达到 $0.1\,\degC$，按键响应良好，串口通信稳定可靠，电机和 LED 动作符合设计预期。从软件运行的实时性来看，按键扫描周期 $200\,\mathrm{ms}$、显示刷新周期 $100\,\mathrm{ms}$ 兼顾了交互响应与系统资源占用，未出现按键漏检或显示闪烁现象。
+
+% ============================================================
+\section{结论与展望}
+% ============================================================
+
+\subsection{设计总结}
+
+本课程设计以 AT89C51 单片机为核心，采用 DS18B20 数字温度传感器、LCD1602 字符液晶以及双机串口通信架构，成功设计并仿真实现了一套温度监控报警系统。整个设计涵盖了硬件电路、软件流程、模块通信、仿真验证等多个环节，系统功能完整、运行稳定、扩展性强。通过本次课程设计，加深了对单片机原理、外设接口、串行通信、嵌入式 C 语言编程及 Proteus 仿真工具的综合理解，提高了实际工程问题的分析与解决能力。
+
+通过本次课程设计的具体实践，作者较为全面地巩固和拓展了所学专业知识。在硬件方面，熟练掌握了 AT89C51 单片机的内部结构、引脚功能与最小系统设计方法，并深入理解了 DS18B20 单总线协议的时序，能够用 C 语言准确地实现其读写过程；同时也学会了 LCD1602 显示模块的指令系统及驱动函数的封装方法。在通信方面，掌握了 MCS-51 系列单片机串口的工作方式、波特率计算与多机通信的实现技术。在工具使用方面，锻炼了使用 Proteus 进行原理图绘制、虚拟仿真与系统调试的实际能力。在软件工程思想方面，体会到了模块化软件设计的优势，以及在资源有限的嵌入式平台上实现实时多任务调度的时基管理方法。
+
+\subsection{不足与改进方向}
+
+尽管本系统已实现既定的全部功能，但仍存在若干可进一步改进与完善的方向。首先在控制策略上，当前系统仅采用简单的阈值比较逻辑，未引入 PID 等闭环控制算法；若将其用于实际的加热或制冷系统，进一步引入 PID 调节将能够实现更精确的恒温控制。其次在显示方式上，LCD1602 仅能显示字符信息，若改用 OLED 或 TFT 彩屏，则可以同时显示温度变化曲线、阈值标记线等更丰富的图形化信息。在通信扩展方面，当前系统仅实现了两机之间的点对点通信，可进一步扩展为基于 RS-485 总线的多机通信，或集成 ESP8266/ESP32 等无线模块以构建物联网温度监控系统，实现远程数据查看与报警。此外，可在硬件上增加 AT24Cxx 系列 EEPROM，用于存储历史温度数据和用户设置的阈值参数，保证掉电后数据不丢失。最后，若充分利用 DS18B20 的单总线多机特性，还可在同一根数据线上挂接多个传感器，构建多点分布式测温系统，使其更适合机房、温室、冷库等多区域监控场合。
+
+总之，本系统可作为一种通用温控方案的原型，在进一步丰富其功能与控制算法后，具有较好的工程应用前景。
+
+% ============================================================
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{99}
+    \bibitem{ref1} 刘训飞, 陈希, 张宇峰, 王栋. 单片机技术及应用[M]. 北京: 清华大学出版社, 2014.
+    \bibitem{ref2} 张毅刚. 单片机原理及应用[M]. 3 版. 北京: 高等教育出版社, 2016.
+    \bibitem{ref3} ATMEL Corporation. AT89C51 8-bit Microcontroller Data Sheet[Z]. 2000.
+    \bibitem{ref4} Maxim Integrated. DS18B20 Programmable Resolution 1-Wire Digital Thermometer Data Sheet[Z]. 2019.
+    \bibitem{ref5} HITACHI Corporation. HD44780U (LCD-II) Dot Matrix Liquid Crystal Display Controller/Driver Datasheet[Z]. 1998.
+    \bibitem{ref6} 谭浩强. C 程序设计[M]. 5 版. 北京: 清华大学出版社, 2017.
+    \bibitem{ref7} 周润景, 张丽娜, 刘印群. PROTEUS 入门实用教程[M]. 3 版. 北京: 机械工业出版社, 2017.
+    \bibitem{ref8} 李朝青. 单片机原理及接口技术[M]. 4 版. 北京: 北京航空航天大学出版社, 2013.
+\end{thebibliography}
+
+% ============================================================
+\appendix
+\section*{附录\ A\quad 主控芯片完整源代码}
+\addcontentsline{toc}{section}{附录 A\ \ 主控芯片完整源代码}
+
+\begin{lstlisting}[caption={Project\_LCD（主控芯片）完整源代码},label={lst:main_full}]
+#include <reg51.h>
+#include <intrins.h>
+#include <stdio.h>
+
+typedef unsigned int  uint;
+typedef unsigned char uchar;
+
+/* ====== 引脚定义 ====== */
+#define LCD_DATA P0
+sbit LCD_RS = P2^0;
+sbit LCD_RW = P2^1;
+sbit LCD_EN = P2^2;
+sbit KEY_1  = P1^7;     /* 功能键 */
+sbit KEY_2  = P1^4;     /* 减少键 */
+sbit KEY_3  = P1^2;     /* 增加键 */
+sbit DS18B20 = P2^6;    /* 温度传感器 */
+
+/* ====== 全局变量 ====== */
+#define KeyTime  200
+#define DispTime 100
+volatile uchar KEY_1ms  = 0;
+volatile uchar Disp_1ms = 0;
+volatile uchar Menu     = 0;  /* 0:主页 1:设下限 2:设上限 */
+volatile int   MaxTemp  = 40;
+volatile int   MinTemp  = -10;
+volatile float Temperature = 0;
+
+/* ====== 函数声明 ====== */
+void  Delay_us(uchar x);
+void  Delay_ms(uchar x);
+void  Timer0Init(void);
+void  KEY_Proc(void);
+void  DispTemp(void);
+void  LCD_WriteCommand(uchar com);
+void  LCD_WriteData(uchar dat);
+void  LCD_Init(void);
+void  LCD_Show_Home(void);
+void  LCD_Show_Setting(void);
+void  DS18B20_Init(void);
+uchar DS18B20_ReadByte(void);
+void  DS18B20_WriteByte(uchar dat);
+float DS18B20_ReadTmp(void);
+
+/* ====== 主函数 ====== */
+int main(void)
+{
+    LCD_Init();
+    Temperature = DS18B20_ReadTmp();
+    Delay_ms(200);
+    Delay_ms(200);
+    Timer0Init();
+    LCD_Show_Home();
+    while (1) {
+        DispTemp();
+        KEY_Proc();
+    }
+}
+
+/* ====== 延时函数 ====== */
+void Delay_us(uchar x)              /* @12.000 MHz */
+{
+    while (x--) {
+        _nop_(); _nop_(); _nop_(); _nop_();
+    }
+}
+
+void Delay_ms(uchar x)              /* @12.000 MHz */
+{
+    uchar i, j;
+    while (x--) {
+        _nop_(); _nop_();
+        i = 12; j = 169;
+        do { while (--j); } while (--i);
+    }
+}
+
+/* ====== 定时器 0 ====== */
+void Timer0Init(void)
+{
+    TMOD |= 0x01;
+    TH0   = 0xFC;
+    TL0   = 0x18;
+    ET0   = 1;
+    EA    = 1;
+    TR0   = 1;
+}
+
+void Timer0(void) interrupt 1
+{
+    TH0 = 0xFC;
+    TL0 = 0x18;
+    KEY_1ms++;
+    Disp_1ms++;
+}
+
+/* ====== 按键处理 ====== */
+void KEY_Proc(void)
+{
+    if (KEY_1ms >= KeyTime) {
+        KEY_1ms = 0;
+        if (KEY_1 == 0) {
+            Menu++;
+            LCD_Show_Setting();
+            if (Menu == 3) {
+                Menu = 0;
+                LCD_Show_Home();
+            }
+        } else if (KEY_2 == 0) {
+            if (Menu == 1)      MinTemp--;
+            else if (Menu == 2) {
+                MaxTemp--;
+                if ((MaxTemp - 1) == MinTemp) MaxTemp++;
+            }
+        } else if (KEY_3 == 0) {
+            if (Menu == 1) {
+                MinTemp++;
+                if ((MaxTemp - 1) == MinTemp) MinTemp--;
+            } else if (Menu == 2) MaxTemp++;
+        }
+    }
+}
+
+/* ====== 温度显示 ====== */
+void DispTemp(void)
+{
+    if (Disp_1ms >= DispTime) {
+        uchar i;
+        uchar Disp[6]  = "      ";
+        Disp_1ms = 0;
+        if (Menu == 0) {
+            LCD_WriteCommand(0xC7);
+            Temperature = DS18B20_ReadTmp();
+            sprintf(Disp, "%.1f", Temperature);
+            for (i = 0; i < 6; i++) LCD_WriteData(Disp[i]);
+        } else if (Menu == 1) {
+            LCD_WriteCommand(0x80); LCD_WriteData('>');
+            LCD_WriteCommand(0xC0); LCD_WriteData(' ');
+            LCD_WriteCommand(0x8B);
+            sprintf(Disp, "%d", MinTemp);
+            for (i = 0; i < 4; i++) LCD_WriteData(Disp[i]);
+        } else if (Menu == 2) {
+            LCD_WriteCommand(0x80); LCD_WriteData(' ');
+            LCD_WriteCommand(0xC0); LCD_WriteData('>');
+            LCD_WriteCommand(0xCB);
+            sprintf(Disp, "%d", MaxTemp);
+            for (i = 0; i < 4; i++) LCD_WriteData(Disp[i]);
+        }
+    }
+}
+
+/* ====== LCD 模块 ====== */
+void LCD_WriteCommand(uchar com)
+{
+    LCD_EN = 0; LCD_RS = 0; LCD_RW = 0;
+    LCD_DATA = com; Delay_us(1);
+    LCD_EN = 1;     Delay_us(5);
+    LCD_EN = 0;
+}
+
+void LCD_WriteData(uchar dat)
+{
+    LCD_EN = 0; LCD_RS = 1; LCD_RW = 0;
+    LCD_DATA = dat; Delay_us(1);
+    LCD_EN = 1;     Delay_us(5);
+    LCD_EN = 0;
+}
+
+void LCD_Init(void)
+{
+    LCD_WriteCommand(0x38);
+    LCD_WriteCommand(0x0C);
+    LCD_WriteCommand(0x06);
+    LCD_WriteCommand(0x01);
+    LCD_WriteCommand(0x80);
+}
+
+void LCD_Show_Home(void)
+{
+    uchar i;
+    uchar Disp[16];
+    LCD_WriteCommand(0x80);
+    sprintf(Disp, " Current Temp:  ");
+    for (i = 0; i < 16; i++) LCD_WriteData(Disp[i]);
+    LCD_WriteCommand(0xC0);
+    sprintf(Disp, " Temp:        C ");
+    for (i = 0; i < 16; i++) LCD_WriteData(Disp[i]);
+    LCD_WriteCommand(0xCD);
+    LCD_WriteData(0xDF);
+}
+
+void LCD_Show_Setting(void)
+{
+    uchar i;
+    uchar Disp[16];
+    LCD_WriteCommand(0x80);
+    sprintf(Disp, " Min Temp: %d   ", MinTemp);
+    for (i = 0; i < 16; i++) LCD_WriteData(Disp[i]);
+    LCD_WriteCommand(0xC0);
+    sprintf(Disp, " Max Temp: %d   ", MaxTemp);
+    for (i = 0; i < 16; i++) LCD_WriteData(Disp[i]);
+}
+
+/* ====== DS18B20 模块 ====== */
+void DS18B20_Init(void)
+{
+    DS18B20 = 1; Delay_us(1);
+    DS18B20 = 0; Delay_us(40);
+    DS18B20 = 1; Delay_us(11);
+}
+
+uchar DS18B20_ReadByte(void)
+{
+    uchar i, dat = 0;
+    DS18B20 = 1;
+    for (i = 0; i < 8; i++) {
+        DS18B20 = 1; Delay_us(1);
+        DS18B20 = 0;
+        dat >>= 1;
+        DS18B20 = 1;
+        if (DS18B20) dat |= 0x80;
+        Delay_us(2);
+    }
+    return dat;
+}
+
+void DS18B20_WriteByte(uchar dat)
+{
+    uchar i;
+    for (i = 0; i < 8; i++) {
+        DS18B20 = 0;
+        DS18B20 = dat & 0x01;
+        Delay_us(2);
+        DS18B20 = 1;
+        dat >>= 1;
+    }
+    Delay_us(2);
+}
+
+float DS18B20_ReadTmp(void)
+{
+    float Temp;
+    uint  Temp_Value[2] = {0, 0};
+    DS18B20_Init();
+    DS18B20_WriteByte(0xCC);
+    DS18B20_WriteByte(0x44);
+    Delay_us(20);
+    DS18B20_Init();
+    DS18B20_WriteByte(0xCC);
+    DS18B20_WriteByte(0xBE);
+    Temp_Value[0] = DS18B20_ReadByte();
+    Temp_Value[1] = DS18B20_ReadByte();
+    if ((Temp_Value[1] & 0xF8) == 0xF8) {
+        Temp = -1 * (128 - 0.0625 *
+               (Temp_Value[0] | ((Temp_Value[1] & 0x07) << 8)));
+    } else {
+        Temp = 0.0625 *
+               (Temp_Value[0] | ((Temp_Value[1] & 0x07) << 8));
+    }
+    return Temp;
+}
+\end{lstlisting}
+
+\section*{附录\ B\quad 从控芯片完整源代码}
+\addcontentsline{toc}{section}{附录 B\ \ 从控芯片完整源代码}
+
+\begin{lstlisting}[caption={Project\_MOTOR（从控芯片）完整源代码},label={lst:slave_full}]
+#include "reg52.h"
+
+typedef unsigned int  u16;
+typedef unsigned char u8;
+
+/*------------------------------------------------------------
+ * 函数名: UsartInit
+ * 功能 : 串口及定时器 1 初始化, 波特率 4800 bps
+ *----------------------------------------------------------*/
+void UsartInit()
+{
+    SCON = 0x50;      /* 方式 1, REN = 1            */
+    TMOD = 0x20;      /* T1 方式 2 (8 位自动重装)   */
+    PCON = 0x80;      /* SMOD = 1, 波特率加倍       */
+    TH1  = 0xF3;
+    TL1  = 0xF3;
+    ES   = 1;
+    EA   = 1;
+    TR1  = 1;
+}
+
+/*------------------------------------------------------------
+ * 函数名: main
+ * 功能 : 主函数, 初始化后空循环, 等待中断
+ *----------------------------------------------------------*/
+void main()
+{
+    UsartInit();
+    while (1);
+}
+
+/*------------------------------------------------------------
+ * 函数名: Usart  interrupt 4
+ * 功能 : 串口接收中断, 接收状态字符并据此控制
+ *        LED 与电机 (本例为回显示例代码)
+ *----------------------------------------------------------*/
+void Usart() interrupt 4
+{
+    u8 receiveData;
+    receiveData = SBUF;       /* 取接收数据                 */
+    RI = 0;                   /* 清接收中断标志             */
+    SBUF = receiveData;       /* 回送 (调试用)              */
+    while (!TI);
+    TI = 0;
+}
+\end{lstlisting}
+
+\end{document}

@@ -1,0 +1,679 @@
+\documentclass[UTF8]{ctexart}
+
+\usepackage{amsmath,amssymb}
+\usepackage{cases}
+\usepackage{listings}
+\usepackage{cite}
+\usepackage{graphicx}      % 插入图片
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{float}         % 提供 [H] 选项
+\usepackage{diagbox}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}      % 自定义列表样式
+\geometry{a4paper}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+
+\title{模拟电路专题综合实验报告}
+\author{王婧 \quad 2413615}
+\date{\today}
+\pagenumbering{arabic}
+
+\begin{document}
+
+%==================== 封面页（独立一页，无页眉页脚） ====================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{1.5cm}
+
+% 如有校徽，取消下一行注释并放入图片文件
+% \includegraphics[width=0.32\textwidth]{logo.png}\\[1.2cm]
+
+{\Large\bfseries 南开大学\par}
+{\large 电子信息与光学工程学院\par}
+
+\vspace{2.5cm}
+
+\rule{\linewidth}{0.5mm}\\[0.6cm]
+{\Huge\bfseries 模拟电路专题综合实验报告\par}
+\vspace{0.6cm}
+\rule{\linewidth}{0.5mm}\\[2.5cm]
+
+{\large
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{rl}
+\textbf{姓\quad\quad 名：} & 王\ 婧 \\
+\textbf{学\quad\quad 号：} & 2413615 \\
+\textbf{课程名称：} & 模拟电路专题综合实验 \\
+\textbf{学\quad\quad 院：} & 电子信息与光学工程学院 \\
+\end{tabular}
+\par}
+
+\vfill
+
+{\large \today\par}
+
+\end{titlepage}
+
+%==================== 目录页（独立一页） ====================
+\thispagestyle{empty}
+\tableofcontents
+\newpage
+
+%==================== 正文开始，重置页码 ====================
+\setcounter{page}{1}
+\fancyhead[L]{王婧}
+\fancyhead[C]{模拟电路专题综合实验报告}
+\fancyfoot[C]{\thepage}
+
+%==================================================================
+\section{实验一：基于 TI-FilterPro 及 Analog-Filter-Designer 的滤波器设计}
+
+\subsection{实验目的}
+
+本实验以有源滤波器的软件辅助设计与仿真验证为主线，要求达到以下目标：熟练运用 FilterPro 与 Analog-Filter-Designer 完成 RC 有源滤波器的指标设定与电路生成；掌握 TINA-TI 的使用方法，能够对所设计的模拟电路进行时域与频域两方面的仿真分析；并在面包板上搭建实物电路，通过实测数据对设计结果加以验证。
+
+\subsection{实验原理}
+
+\subsubsection{滤波器的概念与分类}
+滤波器是一种具有频率选择特性的电子网络，其作用是使指定频段的信号顺利通过，同时对其余频段的信号予以衰减或抑制。依据不同的划分依据，滤波器可作如下分类：按信号处理方式可分为模拟滤波器与数字滤波器；模拟滤波器按内部有无放大器件可分为无源滤波器与有源滤波器；按通带位置可分为低通、高通、带通、带阻与全通滤波器；按逼近函数可分为巴特沃兹、切比雪夫、贝塞尔与椭圆滤波器；按阶数可分为一阶、二阶及更高阶滤波器，阶数由传递函数 $H(s)$ 分母中 $s$ 的最高次幂确定。
+
+\subsubsection{滤波器的主要性能参数}
+衡量滤波器性能的指标主要包括以下三项。第一，通带纹波幅度，用以描述通带内幅频特性曲线的波动程度。第二，$-3\,\mathrm{dB}$ 截止频率，此频率处输出与输入幅度之比降至 $0.707$，即
+\[
+20\lg\frac{V_O}{V_I} = -3\ \mathrm{dB} \;\Longrightarrow\; \frac{V_O}{V_I}\approx 0.707,
+\]
+它界定了滤波器的有效通带边界。第三，$-45\,\mathrm{dB}$ 抑制频率，对应 $20\lg(V_O/V_I)=-45\,\mathrm{dB}$，用以表征滤波器对高频成分的抑制能力，是反映阻带性能的重要指标。
+
+\subsubsection{有源低通滤波器的工作原理}
+兼顾通带平坦度与过渡带陡峭程度，本实验采用切比雪夫逼近、Sallen-Key 拓扑的二阶有源低通单元。Sallen-Key 结构以运算放大器构成同相放大电路，外接 RC 网络以实现所需的频率选择特性。设计过程为：首先将 $-3\,\mathrm{dB}$ 截止频率、$-45\,\mathrm{dB}$ 抑制频率及容许纹波等指标输入软件，由软件计算所需阶数与各元件参数；继而在 TINA-TI 中进行仿真与优化；最后在面包板上完成实物验证。
+
+\subsection{实验仪器}
+台式计算机、示波器、信号发生器、直流稳压电源、万用表、面包板等。
+
+\subsection{实验步骤}
+
+\textbf{一、利用 FilterPro 设计有源低通滤波器}
+
+设计指标为：$-3\,\mathrm{dB}$ 截止频率为 $20\ \mathrm{kHz}$，$-45\,\mathrm{dB}$ 衰减对应频率为 $100\ \mathrm{kHz}$。在软件中依次进行如下操作：
+
+\begin{enumerate}[label=\arabic*.]
+\item 新建设计工程，在滤波器类型一栏选定低通（Lowpass）。
+\item 输入技术指标：通带截止频率 $f_c=20\ \mathrm{kHz}$、通带纹波 $1\ \mathrm{dB}$、阻带频率 $f_s=100\ \mathrm{kHz}$、阻带衰减 $-45\ \mathrm{dB}$、通带增益 $0\ \mathrm{dB}$。
+\item 选择逼近函数为切比雪夫（Chebyshev），由软件据此计算所需阶数。
+\item 选择电路拓扑为 Sallen-Key，软件随即给出完整电路、元件清单（BOM）以及幅频与相频特性曲线。
+\item 导出设计报告，记录两级滤波单元各自的截止频率、品质因数 $Q$ 以及对运放增益带宽积的要求。
+\end{enumerate}
+
+\textbf{二、利用 TINA-TI 进行仿真与优化}
+
+\begin{enumerate}[label=\arabic*.]
+\item 依据 FilterPro 的设计结果，在 TINA-TI 中以 TL081C 运放复现该三阶切比雪夫低通电路，供电电压设为 $\pm10\ \mathrm{V}$。
+\item 进行交流分析：扫频范围 $10\ \mathrm{Hz}\sim 1\ \mathrm{MHz}$，采样点数 10000，采用对数扫描，得到幅频与相频特性曲线。
+\item 在曲线上读取实际的 $-3\,\mathrm{dB}$ 与 $-45\,\mathrm{dB}$ 频率，并与设计指标进行对照。
+\item 进行瞬时分析：输入正弦信号峰峰值 $2\ \mathrm{V}$、直流分量为零，对其频率在 $10\ \mathrm{Hz}\sim 100\ \mathrm{kHz}$ 范围内进行参数扫描，观察各频率点的输入、输出波形。
+\item 依据仿真结果对 RC 参数作适当微调，确定最终方案。
+\end{enumerate}
+
+\textbf{三、面包板实验验证}
+
+在面包板上搭建上述电路，运放采用 TL084（$\pm10\ \mathrm{V}$ 供电）。输入峰峰值 $2\ \mathrm{V}$ 的正弦波，频率自 $10\ \mathrm{Hz}$ 取至 $100\ \mathrm{kHz}$，并在幅频曲线下降段适当增加取点密度；逐点记录输出峰峰值后拟合幅频特性曲线，再由曲线确定 $-3\,\mathrm{dB}$ 与 $-45\,\mathrm{dB}$ 对应的频率。
+
+\subsection{实验结果和仿真结果}
+
+软件设计得到的滤波器如下图所示：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{1切比雪夫滤波.jpg}
+\caption{切比雪夫滤波}
+\end{figure}
+
+在 TINA-TI 中复现并优化后的电路如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{1滤波电路图.png}
+\caption{滤波电路图仿真}
+\end{figure}
+
+幅频特性曲线如下，据此确定两个特征频率点：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{1频域仿真图.png}
+\caption{频域仿真图}
+\end{figure}
+
+时域仿真波形如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{1时域仿真图.png}
+\caption{时域仿真图}
+\end{figure}
+
+面包板逐点测得的数据如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{1实验结果.png}
+\caption{实验结果}
+\end{figure}
+
+由实测数据拟合得到的幅频特性曲线如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{1幅频曲线.png}
+\caption{拟合过的幅频曲线}
+\end{figure}
+
+综合仿真与实测结果，电路的 $-3\,\mathrm{dB}$ 截止频率约为 $22\ \mathrm{kHz}$，$-45\,\mathrm{dB}$ 对应频率约为 $90\ \mathrm{kHz}$，与设计指标基本一致，表明设计方案正确有效。实测值与仿真值之间存在的小幅偏差，主要源于元件标称容差以及面包板引入的寄生电容、接触电阻等非理想因素。
+
+\subsection{思考题}
+
+\textbf{思考题：} 进一步提升滤波器性能，例如将 $-45\,\mathrm{dB}$ 对应频率由 $100\ \mathrm{kHz}$ 缩减至 $50\ \mathrm{kHz}$。
+
+在 $-3\,\mathrm{dB}$ 截止频率（$20\ \mathrm{kHz}$）保持不变的条件下，将 $-45\,\mathrm{dB}$ 抑制频率前移至 $50\ \mathrm{kHz}$，意味着过渡带宽度减小、对滚降陡度的要求提高，因而必须提升滤波器的阶数方可实现。具体做法为：在 FilterPro 中保留其余指标不变，仅将阻带频率 $f_s$ 修改为 $50\ \mathrm{kHz}$，软件将自动计算出更高的阶数。重新设计后所得的电路与仿真结果如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{1思考题频率.png}
+\caption{频率设置 50\,kHz}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{1思考题仿真.png}
+\caption{思考题仿真}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{1思考题时域.png}
+\caption{新的时域仿真图}
+\end{figure}
+
+\newpage
+%==================================================================
+\section{实验二：运算放大器输出稳定性研究}
+
+\subsection{实验目的}
+
+本实验包含两项内容：分析运算放大器在实际应用电路中产生输出不稳定现象的根本原因；并借助 TINA-TI 研究提高运放输出稳定性的补偿方法。
+
+\subsection{实验原理}
+
+\subsubsection{输出不稳定的成因}
+理想运放不会产生振荡，但实际电路中存在两类不可忽视的隐性电容，是导致输出稳定性下降的主要原因。
+
+其一为负载侧的等效电容 $C_L$。运放在驱动长电缆、容性传感器或后级滤波网络等负载时，负载呈现容性，电缆等效电容甚至可达微法量级，该电容与运放等效输出电阻 $R_O$ 共同构成一个低通极点。
+
+其二为封装与布线引入的寄生电容 $C_{par}$，其量级在皮法至纳法之间，附着于输入引脚，相当于在环路中引入一个附加极点，从而削弱相位裕度。
+
+其中负载极点的频率为
+\[
+f_P = \frac{1}{2\pi R_O C_L}.
+\]
+本实验取 $R_O=50\ \Omega$、$C_L=1\ \mathrm{\mu F}$，代入可得 $f_P\approx 3.2\ \mathrm{kHz}$。该极点频率恰好落在运放的正常工作频段内，使相位裕度被严重削弱，从而在方波或阶跃激励下出现明显过冲、振铃，乃至持续振荡，导致输出不稳定。
+
+\subsubsection{补偿方法}
+针对上述问题，采用提高闭环增益并在反相输入端与输出端之间跨接密勒补偿电容 $C_F$ 的补偿方案。补偿电容 $C_F$ 接入后，环路中同时引入一个零点与一个新极点：
+\[
+\begin{cases}
+\displaystyle f_Z = \frac{1}{2\pi R_2 C_F},\\[8pt]
+\displaystyle f_P = \frac{1}{2\pi \left(R_1 \parallel R_2\right) C_F},
+\end{cases}
+\]
+式中 $R_1$ 为反相输入端接地电阻，$R_2$ 为反馈电阻，$C_F$ 为补偿电容。代入实验参数可得 $f_Z\approx 10.3\ \mathrm{kHz}$、$f_P\approx 82.7\ \mathrm{kHz}$。
+
+\subsubsection{补偿机理分析}
+该补偿方案的作用机理可从三方面分析。其一，补偿电容 $C_F$ 在高频段为反馈提供通路，抑制输出信号的高频增益峰值，从而压制高频振荡分量。其二，提高反馈电阻 $R_2$ 后闭环增益随之增大，使新引入的极点 $f_P$ 移至运放工作频段之外，不再影响环路相位特性。其三，新引入的零点 $f_Z$ 位于容性极点附近，可补偿其带来的相位滞后，提升相位裕度，从而有效抑制方波响应中的过冲与振铃、缩短稳定时间，最终改善输出稳定性。需指出，补偿电容 $C_F$ 取值不宜过大，否则电路将退化为积分器；亦不宜过小，否则难以起到吸收极点的作用。
+
+\subsubsection{采用方波测试稳定性的依据}
+方波在频域上由基波及一系列高次谐波正弦分量叠加而成，能够同时激励运放从低频至高频的环路特性。因此，仅以一个方波信号即可全面考察环路在各频段的表现。通过观测方波跳变沿之后的过冲幅度、振铃周期数以及上升、下降沿的稳定时间，即可判断运放的相位裕度与环路稳定性，故方波是测试运放动态稳定性最常用的激励信号。
+
+\subsection{实验仪器}
+台式计算机、示波器、信号发生器、直流稳压电源、万用表、面包板等。
+
+\subsection{实验步骤}
+
+\begin{enumerate}[label=\arabic*.]
+\item 按图 1 搭建容性负载电路，输入 $1\ \mathrm{kHz}$、峰峰值 $200\ \mathrm{mV}$ 的方波，记录输出波形及过冲幅度、稳定时间（上升沿与下降沿均需测量）；负载电容 $C_1$ 分别取 $1\ \mathrm{\mu F}$ 与 $0.22\ \mathrm{\mu F}$ 两种情况。
+\item 在上述电路基础上去除负载电容 $C_1$（接阻性负载），重新连接后再次记录输出波形，作为对照。
+\item 按图 2 搭建电路（提高闭环增益并加入补偿电容 $C_F$），同样在 $1\ \mathrm{\mu F}$ 与 $0.22\ \mathrm{\mu F}$ 两种 $C_1$ 下记录输出波形、过冲幅度及稳定时间，以验证补偿方法的有效性。
+\end{enumerate}
+
+实验注意事项：运放采用 uA741，因无 $70\ \mathrm{k}\Omega$ 电阻，以 $68\ \mathrm{k}\Omega$ 代替，供电电压 $\pm10\ \mathrm{V}$；方波直流偏置应置零；测量前需用示波器自带的 $2.5\ \mathrm{Vpp}/1\ \mathrm{kHz}$ 校准信号对探头进行校准；电解电容长脚为正、短脚为负。
+
+\subsection{实验结果和仿真结果}
+
+\textbf{一、未加补偿、接入容性负载}
+
+% 2-1 部分
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{2-1容性负载电路图.png}
+\caption{2-1 容性负载电路图}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{2-1运放接容性负载.png}
+\caption{2-1 运放接容性负载}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{2-1阻性负载电路图.png}
+\caption{2-1 阻性负载电路图}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{2-1运放接阻性负载.png}
+\caption{2-1 运放接阻性负载}
+\end{figure}
+
+由两种负载的对比可见：接入容性负载后，方波每个跳变沿之后均出现明显的衰减振荡与较大过冲；而改接纯阻性负载后，波形趋于平稳、几乎不存在振铃。该结果证实了容性负载所引入的极点正是导致输出不稳定的主要原因。
+
+\textbf{二、提高增益并接入补偿电容}
+
+% 2-2 部分
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{2-2阻性电路图.png}
+\caption{2-2 阻性电路图}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{2-2阻性仿真.png}
+\caption{2-2 阻性仿真图}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{2-2容性负载仿真图.png}
+\caption{2-2 容性仿真图}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{2-2运放接容性负载.png}
+\caption{2-2 运放接容性负载}
+\end{figure}
+
+补偿后的结果表明：即使仍接入负载电容，方波跳变沿之后的振铃与过冲也被显著抑制，输出基本恢复平稳。这说明通过零点 $f_Z$ 提升相位裕度、并将极点 $f_P$ 移出工作频段的补偿方法确实有效。
+
+实验记录如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{2-1 容性负载实测图 C1=1￿F.jpg}
+\caption{容性负载实测图 C1=1￿F}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{2-1 容性负载实测图 C1=0.22￿F.jpg}
+\caption{容性负载实测图 C1=0.22￿F}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{2-1 容性负载实测图不接 C1.jpg}
+\caption{容性负载实测图不接 C1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{2-2 阻性负载实测图 C1=1￿F.jpg}
+\caption{阻性负载实测图 C1=1￿F}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{2-2 阻性负载实测图 C1=0.22￿F.jpg}
+\caption{阻性负载实测图 C1=0.22￿F}
+\end{figure}
+
+\subsection{思考题}
+
+\textbf{思考题：} 减小图 2 中的 $R_2$，观察能使运放输出稳定的 $R_2$ 取值，并研究其他能够使运放输出稳定的方法。
+
+\textbf{1. 减小 $R_2$ 的影响}
+
+$R_2$ 既决定电路的闭环（噪声）增益，又影响零点与极点的位置。逐档减小 $R_2$ 进行仿真，结果整理于表~\ref{tab:r2}。
+
+\begin{table}[H]
+\centering
+\caption{$R_2$ 取不同值时的相位裕度与输出波形}
+\label{tab:r2}
+\begin{tabular}{ccc}
+\toprule
+$R_2$（对应噪声增益 NG） & 相位裕度 & 输出波形 \\
+\midrule
+$70\ \mathrm{k}\Omega$（NG$\approx$8） & 约 $80^\circ$ & 波形平稳，无过冲 \\
+$40\ \mathrm{k}\Omega$（NG$\approx$5） & 约 $45^\circ$ & 过冲较小，可接受 \\
+$30\ \mathrm{k}\Omega$（NG$\approx$4） & 约 $40^\circ$ & 过冲已较明显 \\
+$20\ \mathrm{k}\Omega$（NG$\approx$3） & 约 $30^\circ$ & 振铃严重 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由表可知，随着 $R_2$ 减小，闭环增益与相位裕度同步降低，过冲与振铃逐渐加剧。综合权衡，能使输出基本保持稳定（相位裕度约 $45^\circ$）的 $R_2$ 下限约为 $40\ \mathrm{k}\Omega$。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{2思考题.png}
+\caption{思考题}
+\end{figure}
+
+\textbf{2. 其他能使运放输出稳定的方法}
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{输出端串联隔离电阻 $R_{iso}$（环外补偿）。} 在运放输出端与负载电容之间串入一个小电阻（典型值 $10\sim50\ \Omega$），反馈仍取自 $R_{iso}$ 之前的输出端，使容性极点被排除于反馈环之外，环路内不再受其影响。该方法简单可靠，其代价是 $R_{iso}$ 上存在压降，高频时负载端信号有所衰减，且当负载取直流电流时会引入直流误差。
+\item \textbf{隔离电阻配合双重反馈。} 在前一方法基础上，使直流反馈取自负载端（经电阻引回 $V_{out}$）、交流反馈取自输出端（经电容引回），直流回路保证负载端电压精度，交流回路保证稳定性，二者兼顾，是更为完善的工程方案。
+\end{enumerate}
+
+\newpage
+%==================================================================
+\section{实验三：差模小信号放大器设计}
+
+\subsection{实验目的}
+
+本实验包含两项内容：从高共模电压中提取并测量微弱差模信号；掌握提高运放输入阻抗的方法。
+
+\subsection{实验原理}
+
+\subsubsection{应用背景与信号特征}
+本实验以压力计的模拟前端电路为研究对象。压力计通常采用电阻应变片构成惠斯通电桥，将压力变化转换为电阻阻值变化，进而转换为电压信号。所用传感器满量程为 $100\ \mathrm{kg}$，灵敏度为 $-0.15\ \Omega/\mathrm{kg}$；当载荷由 $0$ 变化至 $100\ \mathrm{kg}$ 时，电桥两臂之间的差模电压在 $0\sim 20\ \mathrm{mV}$ 范围内变化，而两端对地的共模电压则高达约 $2.5\ \mathrm{V}$。有用信息仅存在于微弱的差模信号之中，共模信号属于干扰。因此，电路需同时实现以下四项功能：将差模信号放大约 50 倍；强力抑制共模电压；具备高输入阻抗以匹配电桥的高等效内阻；对放大后的信号进行低通滤波以滤除高频噪声。
+
+\subsubsection{三运放仪表放大器结构}
+能够同时满足上述要求的电路为经典的三运放仪表放大器，其由前级两个同相放大器与后级一个差分减法器级联构成。
+
+前级 $\mathrm{OP_3}$、$\mathrm{OP_4}$ 均接成同相输入组态，具有极高的输入阻抗，可良好匹配电桥的高内阻信号源，避免信号被分压衰减。设两侧反馈电阻 $R_2=R_3$、增益调节电阻为 $R_G$，则前级差模电压增益为
+\[
+A_{v1} = 1+\dfrac{2R_2}{R_G},
+\]
+且该级仅对差模信号放大，对共模信号具有抑制作用。
+
+后级 $\mathrm{OP_5}$ 构成差分减法运算电路，外围电阻 $R_4,R_5,R_6,R_7$ 需满足 $R_4=R_5$、$R_6=R_7$ 的对称条件。该级通过减法运算进一步抵消残余共模分量，使整体电路具有很高的共模抑制比。电路整体输出满足
+\[
+V_{\text{out}} = V_{BA}\left(1+\frac{2R_2}{R_G}\right),
+\]
+其中 $V_{BA}$ 为电桥输出的差模电压。
+
+\subsubsection{电阻匹配对共模抑制的影响}
+后级共模抑制能力的优劣，取决于上述四只电阻是否对称。当电阻完全匹配时，共模电压几乎被完全抑制；一旦出现失配，例如 $R_4=9.9\ \mathrm{k}\Omega$、$R_5=10.1\ \mathrm{k}\Omega$、$R_6=10.1\ \mathrm{k}\Omega$、$R_7=9.9\ \mathrm{k}\Omega$，电路对称性被破坏，共模分量无法完全抵消，输出随之产生直流偏差与漂移，共模抑制比下降。实验中通过对电桥臂电阻进行 $985\ \Omega\sim 1000\ \Omega$ 的参数扫描，以模拟载荷变化引起的阻值偏移，观察 $V_{BA}$ 与 $V_{\text{out}}$ 的对应关系，从而验证增益公式。
+
+\subsubsection{末级低通滤波}
+在放大之后引入由运放配合 $R_1$、$C_1$ 构成的一阶有源低通滤波电路。利用电容对高频阻抗小、对低频阻抗大的特性，使有用的低频差模信号顺利通过，而衰减高频噪声与干扰，从而平滑输出波形、提高测量稳定性。
+
+\subsubsection{器件与供电}
+本实验选用输入阻抗较高的 JFET 输入型运放 TL081/TL084，适于处理微弱信号；整体采用 $\pm5\ \mathrm{V}$ 双电源供电，电桥参考电压取 $+5\ \mathrm{V}$，以保证各级电路工作于线性区。
+
+\subsection{实验仪器}
+台式计算机、示波器、信号发生器、直流稳压电源、万用表、面包板等。
+
+\subsection{实验步骤}
+
+\begin{enumerate}[label=\arabic*.]
+\item 按图 4 在面包板上连接电路，TL084 采用 $\pm5\ \mathrm{V}$ 供电，电桥采用 $+5\ \mathrm{V}$ 供电。
+\item 调节可调电阻 P1（在 $1\ \mathrm{k}\Omega\sim985\ \Omega$ 范围内变化；可采用一只 $1\ \mathrm{k}\Omega$ 电位器，或用 $1\ \mathrm{k}\Omega$ 固定电阻并联 $100\ \mathrm{k}\Omega$ 电位器进行精调）。
+\item 取 $985\ \Omega$、$990\ \Omega$、$1000\ \Omega$ 三个阻值（需离线用万用表测准），其对应的 $V_{BA}$ 约在 $0\sim 20\ \mathrm{mV}$。
+\item 用万用表直流电压档至少记录上述三组对应的 $V_{BA}$ 与 $V_{\text{out}}$。（线下实验时末级低通滤波可不做。）
+\end{enumerate}
+
+\subsection{实验结果和仿真结果}
+
+\textbf{情况一：（$R_4=R_5=R_6=R_7=10\ \mathrm{k}\Omega$）}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{3仿真1.png}
+\caption{仿真 1（电阻匹配电路）}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{3仿真1结果.png}
+\caption{仿真 1 结果}
+\end{figure}
+
+\textbf{情况二：（$R_4=9.9\ \mathrm{k}\Omega$、$R_5=10.1\ \mathrm{k}\Omega$、$R_6=10.1\ \mathrm{k}\Omega$、$R_7=9.9\ \mathrm{k}\Omega$）}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{3仿真2.png}
+\caption{仿真 2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{3仿真2结果.png}
+\caption{仿真 2 结果}
+\end{figure}
+
+实验结果记录如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{3实验结果1.png}
+\caption{实验结果1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{3实验结果2.png}
+\caption{实验结果2}
+\end{figure}
+
+\subsection{思考题}
+
+\textbf{思考题：} 根据实际测试结果，对照公式
+\[
+V_{\text{out}} = V_{\text{BA}} \left( 1 + \frac{2R_2}{R_G} \right),
+\]
+分析直流电压值发生偏差的原因及解决办法。
+
+\textbf{1. 偏差产生的原因}
+
+\begin{enumerate}[label=(\arabic*)]
+\item 后级电阻 $R_4\sim R_7$ 存在阻值误差，失配破坏电路对称性、削弱共模抑制能力，从而产生直流偏移；
+\item 电桥桥臂电阻偏离标称值，引入初始差模偏置电压，经放大后误差被同步放大；
+\item TL081 运放存在输入失调电压、温漂等非理想特性，造成输出零点漂移；
+\item 面包板接触不良、接地不当、电源纹波等会引入测量误差。
+\end{enumerate}
+
+\textbf{2. 解决办法}
+
+\begin{enumerate}[label=(\arabic*)]
+\item 选用精密电阻，确保差分支路四只电阻严格匹配；
+\item 增设电桥调零电位器，补偿桥臂电阻的不对称误差；
+\item 选用低失调运放，并配合调零电路抑制零点漂移；
+\item 采用单点接地并规范布线，减小电源与布线干扰。
+\end{enumerate}
+
+\textbf{3. 实测结果与理论公式的对照}
+
+理想条件下，输出仅为差模电压 $V_{BA}$ 的纯放大，与公式完全吻合。实际测试中，由于电阻失配、运放失调及寄生参数等因素的影响，实测输出与理论值存在小幅直流偏差；但 $V_{\text{out}}$ 随 $V_{BA}$ 仍保持线性变化，放大倍数与理论增益基本一致。由此可见，该公式能够正确反映电路的放大规律，偏差主要表现为零点上的平移。
+
+\newpage
+%==================================================================
+\section{实验四：D 类功率放大器设计}
+
+\subsection{实验目的}
+完成一个 D 类功率放大器的设计与仿真。
+
+\subsection{实验原理}
+
+\subsubsection{D 类功率放大器的工作原理}
+D 类功率放大器是一种基于开关工作方式的高效功率放大器，其核心原理为 PWM 脉宽调制。首先将输入正弦信号与高频三角载波送入比较器进行比较，生成占空比随输入信号幅度线性变化的脉冲序列；该脉冲序列驱动开关功率管工作；最后经 LC 低通滤波器滤除高频载波分量，还原出被放大的低频信号。由于功率管始终工作于饱和导通或截止状态，几乎不在线性区耗散功率，因此 D 类功放的能量转换效率极高。
+
+\subsubsection{各类功率放大器性能对比}
+将 D 类功放与甲类、乙类、甲乙类功放进行对比，如表~\ref{tab:amp} 所示。
+
+\begin{table}[H]
+\centering
+\caption{各类功率放大器性能对比}
+\label{tab:amp}
+\begin{tabular}{cccc}
+\toprule
+类型 & 理论效率 & 失真情况 & 特点 \\
+\midrule
+甲类   & 最低     & 无交越失真、无开关失真 & 效率低，发热严重 \\
+乙类   & 较高     & 存在交越失真          & 结构简单，应用广泛 \\
+甲乙类 & 中等     & 失真较小            & 兼顾效率与线性度 \\
+D 类  & 接近 100\% & 失真低             & 效率极高，适于功率输出 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{三角波发生电路原理}
+三角载波由运放、稳压管与阻容元件构成的振荡电路产生，为 PWM 调制提供载波信号。其输出三角波的幅度与周期满足
+\[
+U_{\text{out}} = \pm \frac{R_2}{R_1} V_Z, \qquad T = 4 \cdot \frac{R_2}{R_1} \cdot R_F \cdot C_1,
+\]
+其中 $V_Z$ 为稳压二极管的稳压值（本实验中 $V_Z=\pm6\ \mathrm{V}$）。通过调整电阻与电容参数，可获得频率为 $10\ \mathrm{kHz}$ 的三角波信号。
+
+\subsubsection{PWM 脉宽调制原理}
+将输入正弦信号与三角载波同时送入电压比较器：当正弦信号瞬时值高于三角波时，比较器输出高电平；反之输出低电平。由此得到占空比随输入信号幅度变化的矩形波，即 PWM 信号。
+
+\subsubsection{功率放大与 LC 滤波输出原理}
+PWM 脉冲信号经功率放大后送入 LC 低通滤波电路。利用电感对高频信号的阻碍作用与电容对高频信号的旁路作用，滤除 PWM 中的高频载波分量，在负载上得到波形与输入一致、幅度与功率均被放大的低频正弦信号，由此完成 D 类功率放大的全过程。
+
+\subsection{实验仪器}
+台式计算机、示波器、信号发生器、直流稳压电源、万用表、面包板等。
+
+\subsection{实验步骤}
+
+\begin{enumerate}[label=\arabic*.]
+\item 设计一个三角波发生器，要求其频率为 $10\ \mathrm{kHz}$、幅度为 $\pm2\ \mathrm{V}$。
+\item 利用信号发生器产生峰峰值为 $200\ \mathrm{mV}/600\ \mathrm{mV}$、频率为 $100\ \mathrm{Hz}$ 的正弦波，先将其幅度放大 10 倍，再送入比较器与三角波比较，分别观察两种幅度下的脉冲输出信号。
+\item 利用 TL084 对脉冲信号进行功率放大，再经 LC 滤波还原出放大后的正弦波（面包板实验时去除 $20\ \Omega$ 的 $R_4$ 负载）。观察 $V_{pout}$ 时须采用 AC 耦合方式。
+\end{enumerate}
+
+需记录 5 张波形：
+
+当输入信号为峰峰值 $0.2\ \mathrm{V}$、频率 $100\ \mathrm{Hz}$ 正弦波时：
+\begin{itemize}
+\item 图 1：三角波；
+\item 图 2：通道 1——三角波，通道 2——比较后的方波；
+\item 图 3：通道 1——比较后的方波，通道 2——经 LC 滤波的输出波。
+\end{itemize}
+当输入信号为峰峰值 $0.6\ \mathrm{V}$、频率 $100\ \mathrm{Hz}$ 正弦波时：
+\begin{itemize}
+\item 图 4：通道 1——三角波，通道 2——比较后的方波；
+\item 图 5：通道 1——比较后的方波，通道 2——经 LC 滤波的输出波。
+\end{itemize}
+
+\subsection{实验结果和仿真结果}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{4电路仿真图.png}
+\caption{整体仿真图}
+\end{figure}
+
+三角波电路图与仿真结果如下图
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{4三角波电路.png}
+\caption{三角波电路图}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{4三角波结果.jpg}
+\caption{三角波仿真结果}
+\end{figure}
+
+加入输入正弦波进行比较后得到的方波如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{4方波.png}
+\caption{比较后的方波}
+\end{figure}
+
+加入模拟功放后，输入200mV与600mV所得结果如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{4D仿真图1.jpg}
+\caption{D 类功放输出仿真结果图}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{4D仿真图2.jpg}
+\caption{D 类功放输出仿真结果图}
+\end{figure}
+
+试验记录如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{41.jpg}
+\caption{实验记录一}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{42.jpg}
+\caption{实验记录二}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{43.jpg}
+\caption{实验记录三}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{44.jpg}
+\caption{实验记录四}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{45.jpg}
+\caption{实验记录五}
+\end{figure}
+
+
+\subsection{思考题}
+
+\textbf{思考题 1：} 利用功率 MOS 管对脉冲信号进行功率放大（描述原理即可）。
+
+可采用由功率 MOS 管构成的开关输出级替代运放进行功率放大。比较器输出的 PWM 信号经栅极驱动电路后，交替控制上、下两只 MOS 管的通断：当 PWM 为高电平时上管导通、下管截止，输出接近正电源电压；当 PWM 为低电平时下管导通、上管截止，输出接近负电源（或地）。由于 MOS 管始终在导通与截止两态间切换——导通时压降极小、截止时电流为零——其自身损耗很低，因而能够以很高的效率对脉冲信号进行放大。放大后的 PWM 信号再经 LC 低通滤波即可还原出被放大的模拟信号。为防止上、下管同时导通而造成直通短路，两路驱动信号之间需设置死区时间。
+
+\textbf{思考题 2：} 将三角波频率提高至 $100\ \mathrm{kHz}$，给出电路及仿真结果。
+
+对三角波发生电路中的RC进行参数调整，经过计算，最后在C=28nF，R=150Ω左右得到100kHz的三角波，如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{4思考题.png}
+\caption{三角波仿真}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{4思考题结果.jpg}
+\caption{仿真结果}
+\end{figure}
+
+\end{document}

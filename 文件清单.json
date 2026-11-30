@@ -1,0 +1,1885 @@
+{
+  "date": "2026-11-30",
+  "report_entries": 25,
+  "primary_pdfs": 16,
+  "overleaf_source_projects": 15,
+  "reports": [
+    {
+      "course": "01-数字电子技术实验",
+      "name": "实验三-编码译码电路",
+      "pdf": "01-数字电子技术实验/实验三-编码译码电路.pdf",
+      "pages": 10,
+      "project": "数电实验3编码译码电路",
+      "project_url": "https://www.overleaf.com/project/69edb066e77d012b2f694ec0",
+      "source": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路",
+      "items": [
+        {
+          "title": "实验三-编码译码电路",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "01-数字电子技术实验",
+      "name": "实验四-组合逻辑电路设计",
+      "pdf": "01-数字电子技术实验/实验四-组合逻辑电路设计.pdf",
+      "pages": 6,
+      "project": "数电实验4组合逻辑电路设计",
+      "project_url": "https://www.overleaf.com/project/69fff04ae6c5060a3fe81643",
+      "source": "01-数字电子技术实验/LaTeX源码/实验四-组合逻辑电路设计",
+      "items": [
+        {
+          "title": "实验四-组合逻辑电路设计",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "01-数字电子技术实验",
+      "name": "实验五-双稳态触发器",
+      "pdf": "01-数字电子技术实验/实验五-双稳态触发器.pdf",
+      "pages": 7,
+      "project": "数电实验5双稳态触发器",
+      "project_url": "https://www.overleaf.com/project/6a01e73448d2479c436afc70",
+      "source": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器",
+      "items": [
+        {
+          "title": "实验五-双稳态触发器",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "01-数字电子技术实验",
+      "name": "集成计数器的应用",
+      "pdf": "01-数字电子技术实验/集成计数器的应用.pdf",
+      "pages": 7,
+      "project": "集成计数器的应用",
+      "project_url": "https://www.overleaf.com/project/6a1936fa0ae27833f17389db",
+      "source": "01-数字电子技术实验/LaTeX源码/集成计数器的应用",
+      "items": [
+        {
+          "title": "集成计数器的应用",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "01-数字电子技术实验",
+      "name": "开放实验-24秒倒计时器",
+      "pdf": "01-数字电子技术实验/开放实验-24秒倒计时器.pdf",
+      "pages": 8,
+      "project": "数电开放实验王婧",
+      "project_url": "https://www.overleaf.com/project/6a2bbae6b9385f6e9621bd4f",
+      "source": "01-数字电子技术实验/LaTeX源码/开放实验-24秒倒计时器",
+      "items": [
+        {
+          "title": "开放实验-24秒倒计时器",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "02-模拟电路专题综合实验",
+      "name": "模拟电路专题综合实验报告-汇总",
+      "pdf": "02-模拟电路专题综合实验/模拟电路专题综合实验报告-汇总.pdf",
+      "pages": 32,
+      "project": "模拟电路实验报告汇总王婧",
+      "project_url": "https://www.overleaf.com/project/69fbf6b74a35d4021288a782",
+      "source": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总",
+      "items": [
+        {
+          "title": "实验一-基于TI-FilterPro及Analog-Filter-Designer的滤波器设计",
+          "page": 4
+        },
+        {
+          "title": "实验二-运算放大器输出稳定性研究",
+          "page": 10
+        },
+        {
+          "title": "实验三-差模小信号放大器设计",
+          "page": 19
+        },
+        {
+          "title": "实验四-D类功率放大器设计",
+          "page": 25
+        }
+      ],
+      "root_tex": "template.tex"
+    },
+    {
+      "course": "03-电子电路仿真实验",
+      "name": "第一次-基础电路仿真与分析",
+      "pdf": "03-电子电路仿真实验/第一次-基础电路仿真与分析.pdf",
+      "pages": 8,
+      "project": "电子电路仿真1",
+      "project_url": "https://www.overleaf.com/project/69f1c6d2234caad1cd43b304",
+      "source": "03-电子电路仿真实验/LaTeX源码/第一次-基础电路仿真与分析",
+      "items": [
+        {
+          "title": "第一次-基础电路仿真与分析",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "03-电子电路仿真实验",
+      "name": "第二次-仿真仪器与555定时器",
+      "pdf": "03-电子电路仿真实验/第二次-仿真仪器与555定时器.pdf",
+      "pages": 5,
+      "project": null,
+      "project_url": null,
+      "source": null,
+      "items": [
+        {
+          "title": "第二次-仿真仪器与555定时器",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "course": "03-电子电路仿真实验",
+      "name": "第三次-无失真传输与三人表决电路",
+      "pdf": "03-电子电路仿真实验/第三次-无失真传输与三人表决电路.pdf",
+      "pages": 11,
+      "project": "1",
+      "project_url": "https://www.overleaf.com/project/6a03041b2716f6a3765ba0ec",
+      "source": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路",
+      "items": [
+        {
+          "title": "第三次-无失真传输与三人表决电路",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "04-温度监控报警系统课程设计",
+      "name": "温度监控报警系统-仿真课程设计报告",
+      "pdf": "04-温度监控报警系统课程设计/温度监控报警系统-仿真课程设计报告.pdf",
+      "pages": 36,
+      "project": "电子系统",
+      "project_url": "https://www.overleaf.com/project/6a15bf446b8e435fe4477977",
+      "source": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告",
+      "items": [
+        {
+          "title": "温度监控报警系统-仿真课程设计报告",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "04-温度监控报警系统课程设计",
+      "name": "温度监控报警系统-PCB实物设计与制作报告",
+      "pdf": "04-温度监控报警系统课程设计/温度监控报警系统-PCB实物设计与制作报告.pdf",
+      "pages": 20,
+      "project": "实物制作报告",
+      "project_url": "https://www.overleaf.com/project/6a30f9bef8f48b6e22e82d84",
+      "source": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-PCB实物设计与制作报告",
+      "items": [
+        {
+          "title": "温度监控报警系统-PCB实物设计与制作报告",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "04-温度监控报警系统课程设计",
+      "name": "温度监控报警系统-实操与实物制作详细报告",
+      "pdf": "04-温度监控报警系统课程设计/温度监控报警系统-实操与实物制作详细报告.pdf",
+      "pages": 29,
+      "project": "电子系统实操实验报告",
+      "project_url": "https://www.overleaf.com/project/6a2173c851bc56052b6ab31b",
+      "source": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告",
+      "items": [
+        {
+          "title": "温度监控报警系统-实操与实物制作详细报告",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "05-计算机原理实验",
+      "name": "计算机原理实验报告-汇总",
+      "pdf": "05-计算机原理实验/计算机原理实验报告-汇总.pdf",
+      "pages": 41,
+      "project": "计算机原理实验王婧",
+      "project_url": "https://www.overleaf.com/project/6a0701b2b3a7fe90c9a32d68",
+      "source": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总",
+      "items": [
+        {
+          "title": "实验一-汇编语言程序的调试与运行",
+          "page": 3
+        },
+        {
+          "title": "实验二-分支程序设计（一）",
+          "page": 9
+        },
+        {
+          "title": "实验三-分支程序设计（二）",
+          "page": 13
+        },
+        {
+          "title": "实验四-循环程序设计（一）",
+          "page": 17
+        },
+        {
+          "title": "实验五-循环程序设计（二）",
+          "page": 21
+        },
+        {
+          "title": "实验六-子程序结构",
+          "page": 24
+        },
+        {
+          "title": "期末作业-无符号数降序排序",
+          "page": 30
+        }
+      ],
+      "root_tex": "name.tex"
+    },
+    {
+      "course": "06-信号与系统实验",
+      "name": "实验一-常用信号分类与观察",
+      "pdf": "06-信号与系统实验/实验一-常用信号分类与观察.pdf",
+      "pages": 8,
+      "project": "信号与系统实验1",
+      "project_url": "https://www.overleaf.com/project/6b0b9fed6ee35ae4edd81859",
+      "source": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察",
+      "items": [
+        {
+          "title": "实验一-常用信号分类与观察",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "06-信号与系统实验",
+      "name": "实验二-连续时间系统的模拟",
+      "pdf": "06-信号与系统实验/实验二-连续时间系统的模拟.pdf",
+      "pages": 13,
+      "project": "信号与系统实验2",
+      "project_url": "https://www.overleaf.com/project/6b0baa496a7319d40cf89d17",
+      "source": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟",
+      "items": [
+        {
+          "title": "实验二-连续时间系统的模拟",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    },
+    {
+      "course": "07-智慧消防虚拟仿真实验",
+      "name": "智慧消防物联网虚拟仿真实验报告",
+      "pdf": "07-智慧消防虚拟仿真实验/智慧消防物联网虚拟仿真实验报告.pdf",
+      "pages": 16,
+      "project": "消防实验",
+      "project_url": "https://www.overleaf.com/project/6a16e7bb20d1da15a753d508",
+      "source": "07-智慧消防虚拟仿真实验/LaTeX源码/智慧消防物联网虚拟仿真实验报告",
+      "items": [
+        {
+          "title": "智慧消防物联网虚拟仿真实验报告",
+          "page": 1
+        }
+      ],
+      "root_tex": "main.tex"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 65,
+      "sha256": "8794918e59c24dda1868e02359e492fe1555e4e919f8d90386bc460cab18c9ba"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 237,
+      "sha256": "3142a2a61f4db5b060a486b2b67c5358ca3e3e10da62105984e7dfeb2f6e263b"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.2.1.jpg",
+      "bytes": 411433,
+      "sha256": "d8fb358471baaa0c7335c275f3abe83355973adad7ef60cad1955ce08ca5df52"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.2.2.jpg",
+      "bytes": 434316,
+      "sha256": "3ca0542831b94c07edb2bba45bb764d66a2d63ffe7847ced5ca5f048f28bdc39"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.2.3.jpg",
+      "bytes": 442323,
+      "sha256": "45faf3a1d92e6ba8cba0c802893f2b7fd6d54f1c337c124ad5230dcdb02b18cf"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.3.1.jpg",
+      "bytes": 727385,
+      "sha256": "38c71baebd09bc704317698d32f741ef8efd7a4e86059932cc359f77885e9d11"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.3.2.jpg",
+      "bytes": 720487,
+      "sha256": "098164fea4ef3345d7757fd04229b1d86154e4c2230528037600cea86b302f4c"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.3.3.jpg",
+      "bytes": 721600,
+      "sha256": "b35b63ee439257428adb4d4fc3d69e438865fb39d2e1b377715df3748e4ba780"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.4.1.jpg",
+      "bytes": 454420,
+      "sha256": "7bbe6d8053865536810379e2d05b7773884cc60e0a4e82157ecb5016674263a9"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.4.2.jpg",
+      "bytes": 453787,
+      "sha256": "8296c76202dcbf7cd725f922d5ed7c553cd01c60e0574c57a976273f1c342672"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.4.3.jpg",
+      "bytes": 422110,
+      "sha256": "7690a4450f7ffe134909ffd1c066aa513cb4552d2e740f336ed690e0a20d38e6"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.4.4.jpg",
+      "bytes": 455175,
+      "sha256": "13ab8bf175dbc9aa0706eca5c2e322ef3da5cbd309ada4bd119928be30f33745"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.5.1.jpg",
+      "bytes": 319161,
+      "sha256": "d0b901adbed431c1cb937eb9214cb43be5168c3b67cff3b00ebdfb70859fde10"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.5.2.jpg",
+      "bytes": 313691,
+      "sha256": "7781c957cbbb050fb3e1955e4bafb633b77cc0b65447e7c945df29a3f28ea15a"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.5.3.jpg",
+      "bytes": 315330,
+      "sha256": "07d9f0ec9a6adc9313b91828390295e3dc70e604dec768c732c216888725a67b"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/3.5.4.jpg",
+      "bytes": 323632,
+      "sha256": "3de5a9134d2575b2748ed41dd74bbcaf0e9e4d89c8c76922cbb8d7ccd4203c68"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验三-编码译码电路/main.tex",
+      "bytes": 10533,
+      "sha256": "092cc741a47d730f99747f4acf8e76d1aa432c63e910c22e748ddb6699e85a2b"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器/D触发器和JK触发器相互转换.png",
+      "bytes": 69359,
+      "sha256": "dfd5951e568593eebb64336b2cb00b95620b5adcb6d6ac6a1531a27d71203d7c"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器/D触发器的特点1.png",
+      "bytes": 35418,
+      "sha256": "8e0e6c9fdc5623855934ecc3e2d5967646e2f29cd98f6fdda973e650d64494c3"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器/D触发器的特点2.png",
+      "bytes": 34297,
+      "sha256": "59e36a1254a18606963c792e9499bb6633465cb82d0e4dfd32cf8987d7005c90"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器/D触发器的特点3.png",
+      "bytes": 47661,
+      "sha256": "70d9639aa3f40094a59e450e56e2f5b2b18b948c65298f9af429ced3bda31887"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器/J低电平K高电平.png",
+      "bytes": 110397,
+      "sha256": "44d9bb05529379c0352b7d46514a9039360537b0323ac9b973cd6c7ff479c79f"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器/J和K都为高电平.png",
+      "bytes": 117966,
+      "sha256": "fd0ceee96765810e976a0d3bf79da5a63a74b94367f3eb034388fd707eab7d0b"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器/J和K都是低电平.png",
+      "bytes": 111000,
+      "sha256": "bbb11a8b735ba421b7c3d2d0b044504c8bfd2559eb23fc314686e47b1f205b7a"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器/J高电平K低电平.png",
+      "bytes": 109956,
+      "sha256": "df2ff1a1f40e663d3d7471190cd30aa161feae5efdb05789435d7bf1720b348c"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器/main.tex",
+      "bytes": 4922,
+      "sha256": "97fbf8d9f4054f36576618734c55a7d04434b9d4c74575603eea0bacbf007763"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器/两位二进制加法计数器.png",
+      "bytes": 60748,
+      "sha256": "748fbbf362674ec98e223b3c5aca955740ea264b7d32d9235b397a1dbdc9faa5"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验五-双稳态触发器/单脉冲产生电路.png",
+      "bytes": 59092,
+      "sha256": "0236e2802eff9668d77d4121bc0b5f73e4faed1860dace6227db301de7a2b976"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验四-组合逻辑电路设计/main.tex",
+      "bytes": 6400,
+      "sha256": "fb5a19314d6f08a96872f7d146c27d81af5aeac0692d0e91d8691904289a63ab"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验四-组合逻辑电路设计/一位全减器.png",
+      "bytes": 61172,
+      "sha256": "e088f6ee92331a05fd58fcb2545b79f5b98c35e6b8bb36d690df29831405faa3"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验四-组合逻辑电路设计/三人表决电路1.png",
+      "bytes": 43962,
+      "sha256": "7bbf4c1610ae86dd38bd75e5e090a38c49c3815892be8e7eb8767a39320612bf"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验四-组合逻辑电路设计/三人表决电路2.png",
+      "bytes": 44982,
+      "sha256": "428c148ea25cc8d6b6c2ad4efebce45b03f3c7187eb576e0b9f0b3b3e2649a24"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验四-组合逻辑电路设计/四位二进制全加器760.png",
+      "bytes": 40784,
+      "sha256": "a6361761c8d3d79882ce0be6829ecd6fcbc04c9bc7f0ef1ac9990942d1bbe265"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验四-组合逻辑电路设计/四位二进制全加器891.png",
+      "bytes": 40565,
+      "sha256": "ce845ed9d9272e4adfc43bf6f2408d6787a99b2cd8ccd7b8325e0de457833795"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验四-组合逻辑电路设计/密码锁.png",
+      "bytes": 78562,
+      "sha256": "de5fb44c93c98ca1e826b3e0e5e11477cb72ff40352fad98a67cb9c1ef1b5979"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验四-组合逻辑电路设计/对称的无弃权四人表决电路.png",
+      "bytes": 58577,
+      "sha256": "d75b5aa7f2fae562dc7bcb926409ec51b6d1eb76682cef5e0bbc1b3584d1222b"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验四-组合逻辑电路设计/无弃权四人表决电路1.png",
+      "bytes": 63713,
+      "sha256": "a3a10f4a6334006dfd7d23bb8aa1f70dd3ee60f8e7cc0d282d885fdd91275f74"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/实验四-组合逻辑电路设计/无弃权四人表决电路2.png",
+      "bytes": 63476,
+      "sha256": "f9d625cfa0e6001d877df6e9e125ed011092117a434912d7c1325ef85472838a"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/开放实验-24秒倒计时器/main.tex",
+      "bytes": 13510,
+      "sha256": "74fca45bae4202fd6dc57ed1b0147e16b71479b1365e18e6373d8ec31ddf69a9"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/开放实验-24秒倒计时器/倒计时开始24.png",
+      "bytes": 77234,
+      "sha256": "f3c6f0f4fe3a939afc21919858651348161e7550583f4acc2d4ff94747c097d8"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/开放实验-24秒倒计时器/倒计时显示08.png",
+      "bytes": 76881,
+      "sha256": "c40d032e6a583ecf7ca343f46de85b91f847fcf5f2729bb5573fad1e1af1dc6f"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/开放实验-24秒倒计时器/倒计时显示20.png",
+      "bytes": 76476,
+      "sha256": "2cd12e0497fa37e9a7ff7af1117f378458391572003ca8066f091e5adc36daeb"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/开放实验-24秒倒计时器/倒计时结束显示00.png",
+      "bytes": 77475,
+      "sha256": "6a1b3068542971a15cd4f810c45a74765dcca1435bfa28991b8e9653b91af59c"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/开放实验-24秒倒计时器/电路原理图.png",
+      "bytes": 76709,
+      "sha256": "2086bd02ff961517ef329ff5c38934e6935ee5e0fdbf6218e270cdc20fd5640f"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/集成计数器的应用/6.1.png",
+      "bytes": 31415,
+      "sha256": "6cf2d6b6a3d5b0f4f476814e182feb3d742308b07ab6b6909049045949f416e8"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/集成计数器的应用/6.2.png",
+      "bytes": 34040,
+      "sha256": "35699b4132333d1da313453386231446e97e810140b505edc1de694daa2635d4"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/集成计数器的应用/6.3.png",
+      "bytes": 56285,
+      "sha256": "b230a258f2a7811f9fea1cecff4928a12fd262509a6e0253ba8f3256b9aaea38"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/集成计数器的应用/6.4二分频.png",
+      "bytes": 33421,
+      "sha256": "b2d587e8e6cafcc04b7ec4e07963c1310b8084a86825ad0fa5a0eccabfb91247"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/集成计数器的应用/6.4十分频.png",
+      "bytes": 33639,
+      "sha256": "11eb8dff2ff4dc1e33692c232e8c0839b1b2172a1cd816d71db2a8f074d54fce"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/集成计数器的应用/6.6.png",
+      "bytes": 60454,
+      "sha256": "171735ccb427b8d4e444e0b0f060870e9e9cc4dc7e288a0f971c6d6b993230ef"
+    },
+    {
+      "path": "01-数字电子技术实验/LaTeX源码/集成计数器的应用/main.tex",
+      "bytes": 12938,
+      "sha256": "f4507d74f70e2cfecbd3b7a7e6bc1f761b737973cd406fbdced732f162730de6"
+    },
+    {
+      "path": "01-数字电子技术实验/README.md",
+      "bytes": 2244,
+      "sha256": "7dab3c3e7626cb9796ed563967d1907cb559faf2b5080345abf8ad60b779e70b"
+    },
+    {
+      "path": "01-数字电子技术实验/仿真文件/24秒倒计时器.ms14",
+      "bytes": 259833,
+      "sha256": "7f3184db5215671ec1b5f82f402c716b27b247001e1c11584bb6b17f07348ba9"
+    },
+    {
+      "path": "01-数字电子技术实验/历史版本/24秒倒计时器-无封面正文版.pdf",
+      "bytes": 601114,
+      "sha256": "9b71430ee52574ec20231d423e24e2fdc40116f417021031a130b1e43b730162",
+      "pages": 7
+    },
+    {
+      "path": "01-数字电子技术实验/实验三-编码译码电路.pdf",
+      "bytes": 6688995,
+      "sha256": "08e9997dc1eafdf7a3f369c984e0be5f12a02272d3aad970e8725a3f05f3a8a6",
+      "pages": 10
+    },
+    {
+      "path": "01-数字电子技术实验/实验五-双稳态触发器.pdf",
+      "bytes": 856098,
+      "sha256": "b5498536c76e774fa3eb479bb966daa3d7bb1f8886177be18f9b50b7a5faaa91",
+      "pages": 7
+    },
+    {
+      "path": "01-数字电子技术实验/实验四-组合逻辑电路设计.pdf",
+      "bytes": 474013,
+      "sha256": "ba308e4874ba06e669518ee6d8fc67287991c82396bef32d4ba7f5ec17e6a9f4",
+      "pages": 6
+    },
+    {
+      "path": "01-数字电子技术实验/开放实验-24秒倒计时器.pdf",
+      "bytes": 700563,
+      "sha256": "532abf29baf07dff4a5519f2d476d14ef10021cdbaff1219fd878b2e6af7a8dd",
+      "pages": 8
+    },
+    {
+      "path": "01-数字电子技术实验/集成计数器的应用.pdf",
+      "bytes": 418342,
+      "sha256": "2960badc74b1853f1d74cc59c601276dde910daa0ebf0296067956f5c0946a47",
+      "pages": 7
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/1切比雪夫滤波.jpg",
+      "bytes": 507737,
+      "sha256": "684a0aa3625928c4e33130aa8ceca257380a56f3050ff9dc68f7710156ada82d"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/1实验结果.png",
+      "bytes": 225470,
+      "sha256": "9e4401726dd96ef884b1e49dca9d14938ea28060b0dbaf30e4b369d3cd8f4f69"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/1幅频曲线.png",
+      "bytes": 33661,
+      "sha256": "b5f8c1f83f033584a27044e8b9b8ba683ea7daa880b26fada931f22d7cb5dcf9"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/1思考题仿真.png",
+      "bytes": 60904,
+      "sha256": "708ab84de5aa937acb5fc29ea21a14b0f2f0f7aa415ab6bf16cba57ff580445b"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/1思考题时域.png",
+      "bytes": 183385,
+      "sha256": "b658b342950c2417b4ae50a79e9f840b97238ead5152930bf29b1bd5869ad3cb"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/1思考题频率.png",
+      "bytes": 95207,
+      "sha256": "33dd9e6be0f6170d4162ff297a139c8c045d96a596e02f650f3bb742d1a5dc37"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/1时域仿真图.png",
+      "bytes": 86490,
+      "sha256": "007cdb27694376ca043d440c315af0b43a551e5c45db0b8a2569bf630969efd1"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/1滤波电路图.png",
+      "bytes": 46298,
+      "sha256": "6dd65f865fc643df3613df7f889e11f2de64dfa5b8f82fece537311f1cc3e9e0"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/1频域仿真图.png",
+      "bytes": 134865,
+      "sha256": "ef1d7eea24ddddadc82c894808f3ac8076840c3579597645685caa669db0cd10"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-1 容性负载实测图 C1=0.22￿F.jpg",
+      "bytes": 4236183,
+      "sha256": "2d7c04534f67317ba7cd9900384807f003ff5c769b9c97f66f4bfae1ac604151"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-1 容性负载实测图 C1=1￿F.jpg",
+      "bytes": 3000760,
+      "sha256": "ee6f8cc8d01d8f89a16191fb05dda0e665ae1f1821107fb47b48bbe1be090177"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-1 容性负载实测图不接 C1.jpg",
+      "bytes": 3224121,
+      "sha256": "7404a728be4468a5332ef89cfa8ce875734276bc40007b67a453ef2e1577e34e"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-1容性负载电路图.png",
+      "bytes": 14539,
+      "sha256": "79104ad022b77c221bcf693ae879314654eddf68215d8cefc8768cfa3c826c56"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-1运放接容性负载.png",
+      "bytes": 36954,
+      "sha256": "ec19bdcf96b93cfb0371e6912c5da7a9fccbf6b7484c5593ac8067ef842198ab"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-1运放接阻性负载.png",
+      "bytes": 31620,
+      "sha256": "363dc7dd680179829d278cb2d1402738875dfaf06759e44c0ec3cb9593c742ca"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-1阻性负载电路图.png",
+      "bytes": 12592,
+      "sha256": "6729e36069b921d4cdbb6d7f5db483ec190f4b4582489af837cb0680e4c2c7eb"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-2 阻性负载实测图 C1=0.22￿F.jpg",
+      "bytes": 3978338,
+      "sha256": "26a461e788425efef5524ea4d9d5a3e69843d7995acc1ce963173d197da842a0"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-2 阻性负载实测图 C1=1￿F.jpg",
+      "bytes": 3399934,
+      "sha256": "da35997d989f60f20b156aee3c119d79f6b10c86054b1457ed72b25857caa1a0"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-2容性负载仿真图.png",
+      "bytes": 47146,
+      "sha256": "75ca017c52c4ee2df12e82050804e7ea1f1c15b5b63de631381f0a0ca163d77d"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-2运放接容性负载.png",
+      "bytes": 12102,
+      "sha256": "a82b19e1359bc10be82fdcdb5aee4edcb0b7f9223209212925bc33a221eb8854"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-2阻性仿真.png",
+      "bytes": 29226,
+      "sha256": "92db9bc777a54622515c6b393a9fb9839582e59b7ebec10c7e141ffaeb61b5d0"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2-2阻性电路图.png",
+      "bytes": 12209,
+      "sha256": "68dc7c325a8e429be87978069885664ce63363e566f82d24de3ee3f4ab38ca50"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/2思考题.png",
+      "bytes": 70683,
+      "sha256": "6021c26566010792fbd6bd6cc7886e09e9ce87bf5bb7d84e20d9291ddd9c420c"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/3仿真1.png",
+      "bytes": 78308,
+      "sha256": "8c650560f906386f384e16d531fa539a0e1d5aec17c0dcc522a7d9b5720bae6b"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/3仿真1结果.png",
+      "bytes": 78615,
+      "sha256": "43097da3eb54e5b9c0102e042afd6cdc49324d9289106136f49ff8f2deedcd47"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/3仿真2.png",
+      "bytes": 81111,
+      "sha256": "00b731ea6543e62a81d7f5677223d10e834f1f6cea000fbe5a88cdff0fb4daf5"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/3仿真2结果.png",
+      "bytes": 87984,
+      "sha256": "c059e4b1661043ff801c231fa396c0b211cce83e75ad9bc7daf2ae794cbb976c"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/3实验结果1.png",
+      "bytes": 336815,
+      "sha256": "1ef4fd2c6342bc8f714e112cb529db5df27a2796c5e4a94e5947c97e2f429f8f"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/3实验结果2.png",
+      "bytes": 280396,
+      "sha256": "fc083682a46ddb8d7e25df935718116fd4a7282dd910c62535d59b2ff59fe910"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/41.jpg",
+      "bytes": 3764162,
+      "sha256": "ee3e31a86bf29008390da265db2997e1b07d676d965536a388aa91bb53432a6d"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/42.jpg",
+      "bytes": 3274762,
+      "sha256": "7b65c1821516abfd848f3c3beff21afa8f53832453688f9af2c8b05e47800dd1"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/43.jpg",
+      "bytes": 3170915,
+      "sha256": "f4e75d20d7e1c366c6b53e600492dab6c90f2e87846fdf8a8a060a5c9e45b00a"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/44.jpg",
+      "bytes": 3666102,
+      "sha256": "3797ba5d9d9d31628e4234ecc86edb449d2a3f020c5d84b3ba24840f5391c634"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/45.jpg",
+      "bytes": 4465640,
+      "sha256": "46e6db851b1fa437ede9939961a8c4a34a998ddee260d0491ca598d2f5e455bb"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/4D仿真图1.jpg",
+      "bytes": 95375,
+      "sha256": "879c751d221a50f0fe3b3d0586cef2d784962dfd01e635f6477432f52672b8df"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/4D仿真图2.jpg",
+      "bytes": 111001,
+      "sha256": "40daf1bddf73afbd646f68d1c1c2398285de54eda10d52d42b39f6f6885b02ce"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/4D类功放输出仿真结果图.png",
+      "bytes": 111976,
+      "sha256": "f664cce5f75da6235184643ba793280c9b88f2e1fcc785c65f8878b218a1db7d"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/4三角波电路.png",
+      "bytes": 47306,
+      "sha256": "07f6737ba68ada1c00bd5a6e05c93a4d0bbceb6d96af2db37552082865599cf7"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/4三角波结果.jpg",
+      "bytes": 295591,
+      "sha256": "9ad17aced72e821bdd4f847ed04c53de32668298895a25594b4eecbd89dd629e"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/4思考题.png",
+      "bytes": 130828,
+      "sha256": "e3e983821cdd03b1ef8b45fdaf6d424f67dc1b89372f9786a3b4f888ab2225d0"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/4思考题结果.jpg",
+      "bytes": 135563,
+      "sha256": "d40594a58db68742399f6328ac350f57009814f5d9c9f100b579d972c0279b30"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/4方波.png",
+      "bytes": 118977,
+      "sha256": "10fd6b2786c7591f264bc8ebfe574bb89360dd5357f1963ee6252f60d12189b6"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/4电路仿真图.png",
+      "bytes": 121921,
+      "sha256": "bf2011de848811f6f40ac6f8156a227458df5a333fb0c7f24174d0a4819dc9be"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/picture/example.png",
+      "bytes": 6867,
+      "sha256": "59e66afad4c3ccf42e50d844400dfae8047ad7fa3d6a7bbe615dd125e67b70c0"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/LaTeX源码/模拟电路专题综合实验报告-汇总/template.tex",
+      "bytes": 32567,
+      "sha256": "9ea0921d071024a98cfd0e98ec8e789ea8dafacd7c625e0e5b9da82b49438ee7"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/README.md",
+      "bytes": 1345,
+      "sha256": "fbdafbfc21b57a50f653fbe7d4618c3d8fc560d1085228c3450ef02d2a8d5798"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/模拟电路专题综合实验报告-汇总.pdf",
+      "bytes": 37732431,
+      "sha256": "906bc408d83acc457af4f81efbfac3a7a6ed48d8fd9fe9ea33d7b8ed4297cc3b",
+      "pages": 32
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第一次-基础电路仿真与分析/1.jpg",
+      "bytes": 757712,
+      "sha256": "a1794f93acd463e7c4521ba11d0cbeb35d777da98fe2536c567e412fb71b0be6"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第一次-基础电路仿真与分析/2.jpg",
+      "bytes": 491897,
+      "sha256": "fbf552f9e3cb3dc48c195dbb806fe71bf526a6f5c5c30c995980383dff538fd3"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第一次-基础电路仿真与分析/3.jpg",
+      "bytes": 502719,
+      "sha256": "1db86076e00dced6a4ab88b9f3769274167c3e6c4f15743e14bb0b61f3344444"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第一次-基础电路仿真与分析/4 1.jpg",
+      "bytes": 809071,
+      "sha256": "5cf9c6469500f88ce04d0288c1ac49a523f801a51c5232d1cda579a368e2ccbe"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第一次-基础电路仿真与分析/4 2.jpg",
+      "bytes": 758364,
+      "sha256": "c3a2426a2c170ca13c77d2a6dbfd976d8ebf35c614938c755656c2f53918f172"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第一次-基础电路仿真与分析/5 1.jpg",
+      "bytes": 484865,
+      "sha256": "250310875363270574fdac1755867ab547d0da5b4ccb1282f4058738b044bcb3"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第一次-基础电路仿真与分析/5 2.jpg",
+      "bytes": 433495,
+      "sha256": "60458ff34e201248cd90c0f982c310720e2117d64998bce621733bfdf2bf00dd"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第一次-基础电路仿真与分析/6 1.jpg",
+      "bytes": 417105,
+      "sha256": "287c7bbf5a09000d7f0344bd8f54c6e1a0936085cd4dbfb3cc267fdee3bb60e0"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第一次-基础电路仿真与分析/6 2.jpg",
+      "bytes": 399312,
+      "sha256": "2ba94a962f9f719eba305559619092d4c363be2634ecba31439c7b7bf25032f5"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第一次-基础电路仿真与分析/main.tex",
+      "bytes": 2231,
+      "sha256": "95387bd875f0abea16f34c84f4a8621e7eb88885eb8589f86408a41f505072a5"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/main.tex",
+      "bytes": 13377,
+      "sha256": "e2ae190d8783b5f4f9cab05a5412d6bf0b39c48e256ed79c3436b525f4ab7df3"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/一人同意.png",
+      "bytes": 41621,
+      "sha256": "5b5f97860eaa4fac174fc78d721aa8f0d2c79cc85cb00d711a8fd912dde02d23"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/三人同意.png",
+      "bytes": 41551,
+      "sha256": "26aa5e64d519bd174450a6e73cfe1e98a98ace5336e1e45113cd3ae505fcb0e6"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/不失真时的频率响应特性曲线.png",
+      "bytes": 38389,
+      "sha256": "0914c9fb332951ac4d4dd9394f84f59b5167055a3e9f78e41fa2efe946303e26"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/两人同意.png",
+      "bytes": 41652,
+      "sha256": "a2a311cbf278c0733ea24521d753b3ed42767f9cb3d3925c67802430e20907b1"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/失真三角波.png",
+      "bytes": 81855,
+      "sha256": "08e3ae241e2a44981c85d3efce597a2337ae642f4619faaeef6d132171083dfc"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/失真方波.png",
+      "bytes": 78767,
+      "sha256": "93521752fdf27c81b7172034b6d251bbf8c6414a986d28cf5a97acfcead6dee3"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/失真时的频率响应特性曲线.png",
+      "bytes": 40954,
+      "sha256": "59d1499cfd1cbe224716076def296d6696730e84c8fc6050926ed20bb49e24f7"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/失真正弦波.png",
+      "bytes": 84231,
+      "sha256": "cd77fc451ff29a48889fbf757e858c2eaeb50b0570379592cfdbabdc0e149521"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/改变阻值.png",
+      "bytes": 52544,
+      "sha256": "1f27687302aa0ef27dcfb840e2be1d81d28e062703ca3215e29ff1d65e441161"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/整体页面1.png",
+      "bytes": 248523,
+      "sha256": "bc00457d4bcc9bdb9953c0541b61182da0b669706b1e0e04005ff5b4d1bc584d"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/整体页面2.png",
+      "bytes": 331844,
+      "sha256": "25c6a2e0e1e36c886d35e747f8a3bb86154b83737d5ee590374144e0309796bf"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/无失真三角波.png",
+      "bytes": 88975,
+      "sha256": "3edb5bc182201adfa75b5793b2e65af5c4c1b0b84693cdf723286ca9be4e53d3"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/无失真方波.png",
+      "bytes": 81297,
+      "sha256": "9ab26f6a31d732f42efda6a52cfa45bb78234650d7ecf0405908c3cea267d4ae"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/无失真正弦波.png",
+      "bytes": 92254,
+      "sha256": "b611d89d6d8673273fe957fb6e52724daaee193289c3830960b996ef7f307a96"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/无失真电路图.png",
+      "bytes": 21974,
+      "sha256": "781a30de57ebeb49222cd8e2c8fcbf1c33b1c85cb32457d2aaf529f2b27c7a54"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/真值表.png",
+      "bytes": 20041,
+      "sha256": "04a1a7860c882f8985fb5368deb7d80e87765b76e1122ae7d910bbe759508919"
+    },
+    {
+      "path": "03-电子电路仿真实验/LaTeX源码/第三次-无失真传输与三人表决电路/都不同意.png",
+      "bytes": 41770,
+      "sha256": "9a73acfde7785299b6b56671f83f99c883ee23e3634e8cf6560992d6e17353ea"
+    },
+    {
+      "path": "03-电子电路仿真实验/README.md",
+      "bytes": 1350,
+      "sha256": "a07f1c1651ac746706328ed9e47ad87c5568b2960501c28fe9b856b50cb09ed0"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/11.ms14",
+      "bytes": 140293,
+      "sha256": "b5f58ab66c3b6d3e8f8eacedc67e283960e70e181bd1e3003f0523d423f4ba32"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/11net.cir",
+      "bytes": 21601,
+      "sha256": "c6c928ab55d02be3ccb1960adf1b6da904e628a67f1e4d3ab28b883ce3192398"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/12.ms14",
+      "bytes": 146056,
+      "sha256": "b5586540162365dc3b32629e55b377223f2b01ef947ea3d277afd47492fe8989"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/13.ms14",
+      "bytes": 38636,
+      "sha256": "1109887d01cab8a6bedeb244b5ce47a16684e000f8156dc43751ffaac8b38340"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/14.ms14",
+      "bytes": 65973,
+      "sha256": "20d27eb732f3f0883b0f4acf9743d13a98b40e004ea246f143c6e0cbe45e329e"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/142.ms14",
+      "bytes": 68951,
+      "sha256": "d31de00e5289dc08a05f74b2900bac9fd312994deee0e7a4400d0cde3e0630e7"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/15.ms14",
+      "bytes": 39444,
+      "sha256": "3fbcee68c9c333614f99759717415f948f7409e1351364aca5caf19352018ba9"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/16.ms14",
+      "bytes": 34542,
+      "sha256": "bca319d44d1613b0843b9bbf9e9c4e140c97cc4b41369d681fc10a366f60310b"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/作业1/1.jpg",
+      "bytes": 757712,
+      "sha256": "a1794f93acd463e7c4521ba11d0cbeb35d777da98fe2536c567e412fb71b0be6"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/作业1/2.jpg",
+      "bytes": 491897,
+      "sha256": "fbf552f9e3cb3dc48c195dbb806fe71bf526a6f5c5c30c995980383dff538fd3"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/作业1/3.jpg",
+      "bytes": 502719,
+      "sha256": "1db86076e00dced6a4ab88b9f3769274167c3e6c4f15743e14bb0b61f3344444"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/作业1/4 1.jpg",
+      "bytes": 809071,
+      "sha256": "5cf9c6469500f88ce04d0288c1ac49a523f801a51c5232d1cda579a368e2ccbe"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/作业1/4 2.jpg",
+      "bytes": 758364,
+      "sha256": "c3a2426a2c170ca13c77d2a6dbfd976d8ebf35c614938c755656c2f53918f172"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/作业1/5 1.jpg",
+      "bytes": 484865,
+      "sha256": "250310875363270574fdac1755867ab547d0da5b4ccb1282f4058738b044bcb3"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/作业1/5 2.jpg",
+      "bytes": 433495,
+      "sha256": "60458ff34e201248cd90c0f982c310720e2117d64998bce621733bfdf2bf00dd"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/作业1/6 1.jpg",
+      "bytes": 417105,
+      "sha256": "287c7bbf5a09000d7f0344bd8f54c6e1a0936085cd4dbfb3cc267fdee3bb60e0"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第一次/作业1/6 2.jpg",
+      "bytes": 399312,
+      "sha256": "2ba94a962f9f719eba305559619092d4c363be2634ecba31439c7b7bf25032f5"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第三次/Design1.ms14",
+      "bytes": 62693,
+      "sha256": "bb27a3f0f59a0328690c5866474f7b3157ddf570686d39f8142d666b9a5f53d4"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第三次/Design2.ms14",
+      "bytes": 136193,
+      "sha256": "5535180361459999f93bba8302c82f0b735013f4bc4ebdc79858fdaf3657b4be"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第三次/Design3.ms14",
+      "bytes": 169625,
+      "sha256": "0372b1b03ae2ec5ab6903b0e49c57b3440a87fbe72be7b5bb88345c240c764a9"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第二次/Design1.ms14",
+      "bytes": 280197,
+      "sha256": "50c415d86f98ca1badfd3e5d2e1e7358d02ee96b02f29224d3bd63ffa64d3a21"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第二次/Design2.ms14",
+      "bytes": 332590,
+      "sha256": "164cd1abb0d099b50c8d8d314129b37812b9d707d599dcefea62967223da3ec1"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第二次/Design3.ms14",
+      "bytes": 71771,
+      "sha256": "b449c8a98ca6215a701451541bba6974b148777685a1d31c8bdd8b7fb5a0e50f"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第二次/Design4.ms14",
+      "bytes": 317718,
+      "sha256": "50c9128b4304e03a488103e731aed855299baf773cbe41ff918462679e1551d7"
+    },
+    {
+      "path": "03-电子电路仿真实验/仿真文件/第二次/Design5.ms14",
+      "bytes": 350898,
+      "sha256": "26966b091e647909c840303af8d13697b3b65dec3c6bf48d5536de5cc346104e"
+    },
+    {
+      "path": "03-电子电路仿真实验/第一次-基础电路仿真与分析.pdf",
+      "bytes": 5117387,
+      "sha256": "4934e624b36880c9f33703cc1304b8aa40ae69df8c71016b0156c2305dce193f",
+      "pages": 8
+    },
+    {
+      "path": "03-电子电路仿真实验/第三次-无失真传输与三人表决电路.pdf",
+      "bytes": 1637046,
+      "sha256": "42834b92faee9bcde432a0981ac039ca507aa4cf9eed1b1c954bf7dd743475b9",
+      "pages": 11
+    },
+    {
+      "path": "03-电子电路仿真实验/第二次-仿真仪器与555定时器.docx",
+      "bytes": 1059007,
+      "sha256": "a2b61bbdee62bd9fcedda396abdb202ff24e992fc17d332330a59b60d7939a47"
+    },
+    {
+      "path": "03-电子电路仿真实验/第二次-仿真仪器与555定时器.pdf",
+      "bytes": 1284431,
+      "sha256": "29dc9b8d7099e7c9ab227abe2392ab4c1a55b80fc4824f42bdfe919ac3bd0992",
+      "pages": 5
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/Altium设计文件/PCB1.PcbDoc",
+      "bytes": 3781632,
+      "sha256": "54d8633283a6a4bcabdd46c0f46bf30a49d60161ae8dfdfff01603ab8fda4fb0"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/Altium设计文件/PCB_Project.PrjPcb",
+      "bytes": 41009,
+      "sha256": "35709e9f67425e3597db8368b635d8c734c8eaac83ee66d624994b6aceb3cd9c"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/Altium设计文件/PcbLib1.PcbLib",
+      "bytes": 122880,
+      "sha256": "dc75356844072ed61708ca8e17e67c43426ea5e6d1b9fafb512a7eaf78b41b94"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/Altium设计文件/Schlib1.SchLib",
+      "bytes": 18432,
+      "sha256": "58489ab79121d72a69cfcaa48cb510ff6217dad3b5a5694a9005ad944a154bf0"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/Altium设计文件/Sheet1.SchDoc",
+      "bytes": 261120,
+      "sha256": "46af150013d2f776ca5f44268168774953dbddf34a594cb9e606177e3813057f"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-PCB实物设计与制作报告/BOT层.png",
+      "bytes": 317983,
+      "sha256": "66015eb401cc69bd1515c564595c6f1673533bc9dc8c79e9ff687874cbb4fcc4"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-PCB实物设计与制作报告/main.tex",
+      "bytes": 32221,
+      "sha256": "aa295374e3a514a45c70e710425c8cc247da8a75b1db340199485a5cce3b4c7f"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-PCB实物设计与制作报告/PCB中的GND.png",
+      "bytes": 369033,
+      "sha256": "32dfb4c27ba92623ff58ef096e0339970d812e55d0b1d6f570720f42716b8683"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-PCB实物设计与制作报告/PCB中的VCC.png",
+      "bytes": 172352,
+      "sha256": "b0ca82ae4efd963905cf94d1d3b8f501fe3e76c7a0285d56983ee20b2d150e73"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-PCB实物设计与制作报告/PCB整体图.png",
+      "bytes": 375048,
+      "sha256": "cbdbe52a98fa9162120ea66a71944607ca498ef10316cf532ddb0673e4e084a0"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-PCB实物设计与制作报告/TOP层.png",
+      "bytes": 314984,
+      "sha256": "78d23ebba1ca8ee26708b616561f570e4cbad4c3f19507cdc6e9f991cfff3e37"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-PCB实物设计与制作报告/原理图.png",
+      "bytes": 108009,
+      "sha256": "be63b2bb9dfdf5310ee8be5fe822a74180bc9ff7c56bef0156194336ab010f05"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-PCB实物设计与制作报告/原理图库编辑.png",
+      "bytes": 333840,
+      "sha256": "11721d4ba7e8ee0e415c327706b52ab9f76fc34faf0a09d8fb222bddf77ae45e"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-PCB实物设计与制作报告/封装编辑1.png",
+      "bytes": 350610,
+      "sha256": "7f880a49f0a61a4692306d80b4cf37b2c589830f89f87abbf1acc75bc9a5ebbf"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-PCB实物设计与制作报告/封装编辑2.png",
+      "bytes": 350224,
+      "sha256": "50f3fdd5c9cc6a5cc0d9bc46f0d22e82bfed987013bc4e61b782b4381ff0e973"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/at89c51_pinout.png",
+      "bytes": 541625,
+      "sha256": "87ad22d2acb3b9961168ae7a4b59df87d78e817f400af88595e4ad89781ac2c6"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/ds18b20_connection.png",
+      "bytes": 11264,
+      "sha256": "4b10563559ff8815499f05c5dd88d29717acfec95213ea23e1b8c4af05bf8937"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/Keil代码.jpg",
+      "bytes": 482135,
+      "sha256": "b6fe9ec99c6df60bd54ee81a752634d28bd76fef1f3cf8700482596b2386ba77"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/key_connection.png",
+      "bytes": 11055,
+      "sha256": "b4b7eb25c4d224144b161de20c8b2abfbcf75ea5ac7fed95d97724d21c1a19a7"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/lcd1602_connection.png",
+      "bytes": 28866,
+      "sha256": "6ad9199bf12c39f50f9bdb991b816bc248701f23447e3f7434e705c9a8cefb73"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/led_connection.png",
+      "bytes": 13984,
+      "sha256": "19eef94378da69c23b44c8ba81b585ced16ccab6d7c733e18080b5eb3a99b4f0"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/main.tex",
+      "bytes": 52853,
+      "sha256": "76242320bd4b21c7a7babf394bf786969b88e3dbeedb2cdb7607b9115af37092"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/system_full.png.png",
+      "bytes": 98510,
+      "sha256": "2de9738a77c82a75de5cb31c8b2eb2af6c11734cc5c604c903fa39d9161e9279"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/uart_connection.png",
+      "bytes": 76050,
+      "sha256": "2d12cffd885e626ebdc1896f08bf05567144a6d6acb2e7281258e39c63e80fc3"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/主界面.png",
+      "bytes": 4639,
+      "sha256": "e8ccaf5aaad0318d6f10a97272c842132a3f0495e64f04d6c878185e777d5932"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/低温.png",
+      "bytes": 98687,
+      "sha256": "e37e1a7f702cc414fd5bfdee61403868ee5bd711fcb4cfe14228ab49e9cc9ce0"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/正常.png",
+      "bytes": 98328,
+      "sha256": "53d6b9a7c391a788a69ff5067c8f4973af271f167d6e79c878b45b69aebbedb8"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/温度设定界面.png",
+      "bytes": 4969,
+      "sha256": "cfbfb23fa17651f0ef52fc21d56bfc6aceb1d92a8f7c7a3d9ccdcd163a85547d"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-仿真课程设计报告/高温.png",
+      "bytes": 98874,
+      "sha256": "3c83defece15c46c90471f1a8997dad8968b4b5c240211e9b5b5aac2d27365e9"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/at89c51_pinout.png",
+      "bytes": 541625,
+      "sha256": "87ad22d2acb3b9961168ae7a4b59df87d78e817f400af88595e4ad89781ac2c6"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/ds18b20_connection.png",
+      "bytes": 11264,
+      "sha256": "4b10563559ff8815499f05c5dd88d29717acfec95213ea23e1b8c4af05bf8937"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/Keil代码.jpg",
+      "bytes": 482135,
+      "sha256": "b6fe9ec99c6df60bd54ee81a752634d28bd76fef1f3cf8700482596b2386ba77"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/key_connection.png",
+      "bytes": 11055,
+      "sha256": "b4b7eb25c4d224144b161de20c8b2abfbcf75ea5ac7fed95d97724d21c1a19a7"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/layout_zone.png",
+      "bytes": 292394,
+      "sha256": "51c534c7b592ae31b25c23af880912c20bb8f02dbcaab55e5973a52f67bc8a18"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/lcd1602_connection.png",
+      "bytes": 28866,
+      "sha256": "6ad9199bf12c39f50f9bdb991b816bc248701f23447e3f7434e705c9a8cefb73"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/led_connection.png",
+      "bytes": 13984,
+      "sha256": "19eef94378da69c23b44c8ba81b585ced16ccab6d7c733e18080b5eb3a99b4f0"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/main.tex",
+      "bytes": 53885,
+      "sha256": "7d2dff237f598d65f73c78f62655e3e87415e9a65e4b324859bb3b80e19bcf1f"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/pcb_layout.png",
+      "bytes": 299492,
+      "sha256": "5998b2bebff9834da0dc9907f90783ebf0ada11713db2ee2b1b89ff8555dba5d"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/PCB布局截图.png",
+      "bytes": 52409,
+      "sha256": "96b95cf3fab839c064c55e6ff04c424320a2d112bd236794644051150b1cf9ae"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/PCB覆铜后截图.png",
+      "bytes": 49562,
+      "sha256": "26d4509bda819949efb098c85ee16f988cd0a4120bec988c16f9e0627e76220e"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/system_full.png.png",
+      "bytes": 98510,
+      "sha256": "2de9738a77c82a75de5cb31c8b2eb2af6c11734cc5c604c903fa39d9161e9279"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/uart_connection.png",
+      "bytes": 76050,
+      "sha256": "2d12cffd885e626ebdc1896f08bf05567144a6d6acb2e7281258e39c63e80fc3"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/主界面.png",
+      "bytes": 4639,
+      "sha256": "e8ccaf5aaad0318d6f10a97272c842132a3f0495e64f04d6c878185e777d5932"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/低温.png",
+      "bytes": 98687,
+      "sha256": "e37e1a7f702cc414fd5bfdee61403868ee5bd711fcb4cfe14228ab49e9cc9ce0"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/正常.png",
+      "bytes": 98328,
+      "sha256": "53d6b9a7c391a788a69ff5067c8f4973af271f167d6e79c878b45b69aebbedb8"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/温度设定界面.png",
+      "bytes": 4969,
+      "sha256": "cfbfb23fa17651f0ef52fc21d56bfc6aceb1d92a8f7c7a3d9ccdcd163a85547d"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/LaTeX源码/温度监控报警系统-实操与实物制作详细报告/高温.png",
+      "bytes": 98874,
+      "sha256": "3c83defece15c46c90471f1a8997dad8968b4b5c240211e9b5b5aac2d27365e9"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/PCB生产文件/Main - CADCAM Bottom Copper.GBR",
+      "bytes": 63998,
+      "sha256": "6deedb1c6a644c9043ad1eb42cfeee545b82b7fe11284866af5ed207e7174d1d"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/PCB生产文件/Main - CADCAM Bottom Solder Resist.GBR",
+      "bytes": 6593,
+      "sha256": "1e0cef9824ebe5b58ba3f56591c2ef28c1a861781939dadcbe973d2cf5824acd"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/PCB生产文件/Main - CADCAM Drill TOP-BOT Filled and Plated.GBR",
+      "bytes": 340,
+      "sha256": "a54d78ddf68e875e5f65547e1f1fa7ff670fe6d675e4d59fcdc11c75f5a1d146"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/PCB生产文件/Main - CADCAM Drill TOP-BOT Plated.GBR",
+      "bytes": 3853,
+      "sha256": "d455a3df0123bd90e31ccb9013aeb2a18cb83c2eb8d628d21bc76aa1a4ae533e"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/PCB生产文件/Main - CADCAM Netlist.IPC",
+      "bytes": 11398,
+      "sha256": "5cac7170e53d57912cd5b62475138af58269dba8d4d851147e1bb245ec95ce70"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/PCB生产文件/Main - CADCAM Profile.GBR",
+      "bytes": 525,
+      "sha256": "5e757e2805342a9539c900b4b13da175224f31155abbdbd13c217ef5252c6b24"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/PCB生产文件/Main - CADCAM READ-ME.TXT",
+      "bytes": 4597,
+      "sha256": "3b36617b2711ae6afeb014a74b989e84326d69a276cebe725ee15cb13a33dee4"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/PCB生产文件/Main - CADCAM Top Assembly.GBR",
+      "bytes": 12373,
+      "sha256": "43cf5f0c1a584b956ecbc90c6ba130f51a9ba8d99c93becd75eb4c2eefbedf5c"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/PCB生产文件/Main - CADCAM Top Copper.GBR",
+      "bytes": 6585,
+      "sha256": "6beee80fefae157e59f877f32f19c59dac6aaabd9ecebcb4774343ac18ce67d8"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/PCB生产文件/Main - CADCAM Top Silk Screen.GBR",
+      "bytes": 16721,
+      "sha256": "4f1552943e0209f24c78a0df8ede6e1adc73d4eff41a21f1747e6b99cdb6c493"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/PCB生产文件/Main - CADCAM Top Solder Resist.GBR",
+      "bytes": 6593,
+      "sha256": "39adcdb9413dcea02e0963c77ee55497d220fd4d66b0ce046b7fd9fdb1a1a004"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/Proteus与Keil工程/Main.pdsprj",
+      "bytes": 37604,
+      "sha256": "063a684bbb31909f5cf931a2f5093dd8d2548adf369bea714e4ab576e389070e"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/Proteus与Keil工程/Master/main.c",
+      "bytes": 7688,
+      "sha256": "cd445e91a2cc15322fa45dc5bf3d00b71174c0330a96cc08db0dcbbffc857b85"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/Proteus与Keil工程/Master/Master.uvproj",
+      "bytes": 14351,
+      "sha256": "393d4d6fc352ad34848d3db65aaf29cda9efbc696979d4311cd42840cc939787"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/Proteus与Keil工程/Master.uvproj",
+      "bytes": 14072,
+      "sha256": "dffd65dc8dcda484bd6943ef963f25c24c26821852d84d1bb55f9a65c087ded4"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/Proteus与Keil工程/Slave/main.c",
+      "bytes": 2302,
+      "sha256": "6da3b6a9dd25980dd1d0bdb9470b4f1f5359791ef7c2d2f2aef386464bc9799b"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/Proteus与Keil工程/Slave/Slave.uvproj",
+      "bytes": 14273,
+      "sha256": "79a6916833c4cf9da8a6c8d0e34fe3f8fb95d4d1ca6c9fe2f8c9f1d6a5196419"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/README.md",
+      "bytes": 2098,
+      "sha256": "5c6a40d4e64f46d7ca12aa14152c73afc4b32d5bedbac7723ef05ab830c036bf"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/历史版本/温度监控报警系统-2026年5月封面版.pdf",
+      "bytes": 2147611,
+      "sha256": "bd0721d9e2f5ab5b1679ab55d7b7e741b9470c4f4e78f6a7c64a4b6bd1358aa7",
+      "pages": 36
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/温度监控报警系统-PCB实物设计与制作报告.pdf",
+      "bytes": 3076524,
+      "sha256": "b14802cf2444f2518c9720a7d5b137a3897e51b5ef3017c9499e3676344dcc7e",
+      "pages": 20
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/温度监控报警系统-仿真课程设计报告.pdf",
+      "bytes": 2147608,
+      "sha256": "146d350939bd7549ae10f44182a05aaf44fd23ee95119d2916912ca6d8d90d7d",
+      "pages": 36
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/温度监控报警系统-实操与实物制作详细报告.pdf",
+      "bytes": 1202341,
+      "sha256": "6ad101e50db148bccf624142ad03ad6503a89013b87b451fe7eecefb3533663f",
+      "pages": 29
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/温度监控报警系统-课程设计答辩.pptx",
+      "bytes": 1952954,
+      "sha256": "0ff58cc21cc30c8ac53c9838116e895ef7d9e417f0e444b305fecc6d46b3b671"
+    },
+    {
+      "path": "04-温度监控报警系统课程设计/附件/温度监控报警系统-PCB设计图册.pdf",
+      "bytes": 2755639,
+      "sha256": "aac9cd045c2a885491ea7c2f647c0cf743c8e8c1e121d00abb1cb62ab0c65367",
+      "pages": 8
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/2LED灯闪烁.png",
+      "bytes": 37649,
+      "sha256": "0ad3fad83c920d1b5df1b30bd7a667d100d04caec7ff1d9632f00f2c7a0ba6b5"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/2TEST前后的变化.png",
+      "bytes": 14942,
+      "sha256": "8f249e3dd5b45db6db1d8b9cfc30c181f05d1f1bd8658ca42652f119d7038293"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/2更改后的代码.png",
+      "bytes": 11974,
+      "sha256": "8a2516c62bb8c21580b0f834771364d8d966daaa7f54c5d27f057ba2480b94ba"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/2程序调试.png",
+      "bytes": 11171,
+      "sha256": "f084a1de311a641da186132536e9f1cc4bb6e485310d4c37f93f50446e37afa6"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/3DEBUG调试修改前可执行程序.png",
+      "bytes": 14956,
+      "sha256": "5e24bbbc220b9912aefcd0b222ff3c608ee96b99b3e3fe030f1a61db04e08215"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/3X等于0.png",
+      "bytes": 16829,
+      "sha256": "2e6e70b3f7957628fe8214e361e5cdfc17ac1b80045c858799bb416ca0b7a153"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/3X等于5.png",
+      "bytes": 17638,
+      "sha256": "5dd3d218d43e2180e93045acc82e1e01172658e6078a1316d1faf38ad2d1bda8"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/3受控流水灯代码.png",
+      "bytes": 25732,
+      "sha256": "987de9aa3914a5909e378b3248c537f0ebbe084aa571f744c9062ca46927cd4c"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/3受控流水灯电路图.jpg",
+      "bytes": 395669,
+      "sha256": "fec9e96261f98209e6a50e362ced92282069c0f6da265c185dacd6b098b02370"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/3生成的lst文件.png",
+      "bytes": 14736,
+      "sha256": "4131087c500b8a32fb0d87e332210ea111846fce4d85504f0c3b64ec28f7cc51"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/4中断代码图.png",
+      "bytes": 29656,
+      "sha256": "1170b0f390a70cfcf1d8ca26899cbcc8e1b739040eb4519d386ab653a02f0020"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/4仿真截图.png",
+      "bytes": 87397,
+      "sha256": "53ea7e7c323ff998b36771baacbe18b1cc3b2a4b898731f564ed34eddff2806f"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/4拔河电路截图.png",
+      "bytes": 92895,
+      "sha256": "138fa1b2068d2cd0da190e3d16433d0be8e2a9edcf4437b46b3b21517be435a0"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/5定时灯仿真截图.png",
+      "bytes": 125305,
+      "sha256": "36e530094b355b120e04dc810caea1258cd960eb730186847985d82d2f077350"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/5示波器使用.png",
+      "bytes": 179270,
+      "sha256": "ecbe80f10cdbfcc62d226a6296976bdb6829af78ba55c7a8c5281b47eddf3e6b"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/6仿真5号灯亮.png",
+      "bytes": 112731,
+      "sha256": "34f7de17b09c59c0b0ce2f08ef617e035f56519c789519f53b9e18a899a85383"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/6仿真6号灯亮.png",
+      "bytes": 111522,
+      "sha256": "a8ecbc334f494593fb0ef92b70a17e74e1637c9b6cd01176892583bd23bcae81"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/6仿真示意图.png",
+      "bytes": 192357,
+      "sha256": "0760a18a36c8b4bb32c4613d8f4f089e9124fa5f307c0378e48a20d371d00aa3"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/6双模式代码.png",
+      "bytes": 24381,
+      "sha256": "2b0ff18d59940b959855a80d5c6cb4ccd06c987b3ee779aa12254712ba5b6d10"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/name.tex",
+      "bytes": 68325,
+      "sha256": "0579e5a037a756594aa655aeaa8e8bd9845fc0e3db63e36f8dc266fe40906a69"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/picture/example.png",
+      "bytes": 6867,
+      "sha256": "59e66afad4c3ccf42e50d844400dfae8047ad7fa3d6a7bbe615dd125e67b70c0"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/冒泡.jpg",
+      "bytes": 72083,
+      "sha256": "59e0e2e99d6a10523ed99ff2d2246b35529642afd13c1cf9b71d48a352b182f9"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/冒泡代码.png",
+      "bytes": 171157,
+      "sha256": "69c3ba6e712b6f8095591ed86f46c92864a77347f1b0ec5d3ef3bdbb8a89dbb8"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/冒泡仿真.png",
+      "bytes": 204873,
+      "sha256": "2d783ac9c6e6c5e2916aff9289f5847671860b930b0437d33779d48fb76719c0"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/实验6.png",
+      "bytes": 50359,
+      "sha256": "342d73c505713966cf8e512d811013f5232718c3d14bb15bbc42d6aedbaa3e31"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/改前寄存器的值.png",
+      "bytes": 12698,
+      "sha256": "973eaa79637996378f651db1aa4a958095e0aca685263a573104a57e68c17d15"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/改后正确的答案和寄存器的值.png",
+      "bytes": 13035,
+      "sha256": "e6865245ea798e24cd0c60ae89c585091d83b1b1809506d6f3703f58e1fd39c2"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/正确生成程序及文件.png",
+      "bytes": 113803,
+      "sha256": "816e19c6b6c6fe0e8c46920f533f306ce53b78881a6f9feaad13fef9fa562f31"
+    },
+    {
+      "path": "05-计算机原理实验/LaTeX源码/计算机原理实验报告-汇总/选择.jpg",
+      "bytes": 74749,
+      "sha256": "65510bbc65711943b87fdade9767a30d03d30875f2cea195a18a8c7ca6d251b4"
+    },
+    {
+      "path": "05-计算机原理实验/README.md",
+      "bytes": 1646,
+      "sha256": "11f7f74c79f6e0a3bff238cea25d9f7875f0174ceaaea5a1bca4126d44178946"
+    },
+    {
+      "path": "05-计算机原理实验/计算机原理实验报告-汇总.pdf",
+      "bytes": 2822718,
+      "sha256": "9c0a2fcc09c0049d38f001f2f260bc636fe1f7fc071b5882bf4f843635b743ca",
+      "pages": 41
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/figures/standard_signals.png",
+      "bytes": 426380,
+      "sha256": "93e99916d19a0381d9171b5511c06d8c1f0723fc541ee366fabfb1eb5129e5dd"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/latexmkrc",
+      "bytes": 29,
+      "sha256": "4333e4c016d08a81aa94fbdd00eda114a6d9eed76000141f0dc8d012f873469d"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/main.tex",
+      "bytes": 14681,
+      "sha256": "358b10d9b6829588152299aaec9cfca3bb95dc81336cd6e03e92ca778a24a299"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/实验一1.png",
+      "bytes": 19875,
+      "sha256": "4727dd34edab8631c4220eca63672d73e7240ee40501d49c93520ab48b3be809"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/实验一2.png",
+      "bytes": 21822,
+      "sha256": "e415aedd022a0d82a1304f3c5d0c0f8a4dd6bcc671eb965976d37a3c09f67d80"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/实验一3.png",
+      "bytes": 21580,
+      "sha256": "539685bae6d6ff53a642a91e824922c137e3e846654234965f3acddf8f6ce440"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/实验一抽象信号.png",
+      "bytes": 21110,
+      "sha256": "e5128f4fe50da7074dce3a0c5fed356e54d1d4706f01e7ce59844d506ee65311"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/实验一指数信号实验a大于0.png",
+      "bytes": 28313,
+      "sha256": "03d74c5d0443b1d0de3586d21628cd31545753a1e0bea16883e62490e1f9d9cd"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/实验一指数信号实验a小于0.png",
+      "bytes": 26825,
+      "sha256": "af6ad804f57f11f18036a10f283e963a3cd27508cc86c2838088cdbd29a792af"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/实验一指数正弦信号增长.png",
+      "bytes": 41253,
+      "sha256": "7dde08e19912a9529283f4d4cb4f58b81dd5040cd845d52b9cba60f20f88cb54"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/实验一指数正弦信号衰减.png",
+      "bytes": 44326,
+      "sha256": "a5e7980754b2029907791cfe68d27240a03bb1ab0ee6733cd5c5edd36091e7a3"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验一-常用信号分类与观察/实验一钟形信号.png",
+      "bytes": 21868,
+      "sha256": "37b543ee02382a3b2015571f39f70e5f9f2bf955438dc5f3d3767f491db63c11"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/figures/adder_circuit.png",
+      "bytes": 31266,
+      "sha256": "8945ae4af273f813edf93dbe3ed796ce45f660619b251963cf518a236c1e315b"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/figures/amplifier_circuit.png",
+      "bytes": 24846,
+      "sha256": "5e62618374eb51314fdcc5001cfc0859d5122eddae2a7813f411bef9ef2e63ed"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/figures/integrator_circuit.png",
+      "bytes": 35000,
+      "sha256": "bf72d7afeea63b735df9d01cee6b4b7a3fcc2b6871166206fb921984798ac5fb"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/figures/rc_circuit.png",
+      "bytes": 28926,
+      "sha256": "dd038b67bbf9abda98b338b23db8f8e6971ef986fb3406e7f7eee15f82275335"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/figures/step_annotated.png",
+      "bytes": 147117,
+      "sha256": "3fd2203f2d81bf542aa108ab380db29cff6198da5b9f48d5faf726016eceb150"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/latexmkrc",
+      "bytes": 29,
+      "sha256": "4333e4c016d08a81aa94fbdd00eda114a6d9eed76000141f0dc8d012f873469d"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/main.tex",
+      "bytes": 23623,
+      "sha256": "0c288a49c9cc97012297b57d0468ead7f8e6824074369346bda577a896f13f5f"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二4选做.png",
+      "bytes": 35027,
+      "sha256": "531b4b08a707cd00d764acceb715b4a8e20429c2f0d889eb7edaca5668664ba5"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二RC方波响应仿真.png",
+      "bytes": 30195,
+      "sha256": "5c61ef8de76bd0a0ccb021b6801c84704d4f197de49174fb836fe01ae5e7c5da"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二RC阶跃仿真.png",
+      "bytes": 18834,
+      "sha256": "06b56071342891e84f6c8baf2c666090761f08c3d0cf1150ba8048643edc531e"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二仿真配置.png",
+      "bytes": 132213,
+      "sha256": "67c7dbd38b69bb292bff989587ab00def21fff231a025d124c7fac63fdac702d"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二加法器方波仿真.png",
+      "bytes": 16678,
+      "sha256": "7a8a6704e3abb9a0f9dbe55034d88640fee430f43904a978e6f005b14f6577cc"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二加法器结果.jpg",
+      "bytes": 97933,
+      "sha256": "b8e008b6add55f3361ea50253b548eeed1580e2faddb5615d0acbcef50fbe990"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二换成方波输入输出波形.png",
+      "bytes": 25933,
+      "sha256": "2eebf8337dba63d8b96c42444b7892c749326ffe3c019d3ffc86e13132d21a88"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二放大器仿真.png",
+      "bytes": 31301,
+      "sha256": "2d512cc9ee05693dd0aa22200037f3c69aaa22a5f6c6f986982efab757a65dd2"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二比例放大器10倍.png",
+      "bytes": 35842,
+      "sha256": "b697549da9d9e79cf11d60d092e751c8fecd81608a4bd835fa6146e3f142d49e"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二比例放大器5倍.png",
+      "bytes": 32423,
+      "sha256": "520ef437135ea43b5e3d01a5dbe46e705d58027d104718454544f8f4db003411"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二比例放大器结果.jpg",
+      "bytes": 132477,
+      "sha256": "f96744475680d36af4137fa7f904d0cd5a4f9e46ceafa29c0d4dd4ceba2a6c06"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二积分器.png",
+      "bytes": 32363,
+      "sha256": "913aaf0e22d0894c7b1eb15e6c856ab03becd4bf4b002a1f0851aa53d358c145"
+    },
+    {
+      "path": "06-信号与系统实验/LaTeX源码/实验二-连续时间系统的模拟/实验二积分器仿真.png",
+      "bytes": 23448,
+      "sha256": "c63f265cc05e00c8b77a572f631ebc15854f44c95f05c1236546ba30d632ffee"
+    },
+    {
+      "path": "06-信号与系统实验/README.md",
+      "bytes": 1070,
+      "sha256": "84a4b50ea3dc482dcebabe764af28b71c96310f01f5bd57a273a179130a397a5"
+    },
+    {
+      "path": "06-信号与系统实验/实验一-常用信号分类与观察.pdf",
+      "bytes": 834542,
+      "sha256": "d44e29c2ed34abe8cc109abd69a8809c734b7f7108a43ec8d039a70017a7d9c8",
+      "pages": 8
+    },
+    {
+      "path": "06-信号与系统实验/实验二-连续时间系统的模拟.pdf",
+      "bytes": 775372,
+      "sha256": "8a45611f72571acd4c3b04e6ea6f37b7e8a7899a23ab7c6364ea2691f1bba5ac",
+      "pages": 13
+    },
+    {
+      "path": "07-智慧消防虚拟仿真实验/LaTeX源码/智慧消防物联网虚拟仿真实验报告/main.tex",
+      "bytes": 30599,
+      "sha256": "da4cb3247cf4b1985d3f9cb1f02a71e4c2928452f0e4aa87fdcee6096d2b9dd0"
+    },
+    {
+      "path": "07-智慧消防虚拟仿真实验/LaTeX源码/智慧消防物联网虚拟仿真实验报告/三小场景无线传感节点部署虚拟设计实验.jpg",
+      "bytes": 250983,
+      "sha256": "d42ff9144a2633d18fb3b6e63d3728bf7a47f431decae119626006387220a210"
+    },
+    {
+      "path": "07-智慧消防虚拟仿真实验/LaTeX源码/智慧消防物联网虚拟仿真实验报告/仿真实验任务.jpg",
+      "bytes": 65718,
+      "sha256": "627491069a11c6fff247499f1f05e1bd301ee7a3827a441badfa71eb581c9e23"
+    },
+    {
+      "path": "07-智慧消防虚拟仿真实验/LaTeX源码/智慧消防物联网虚拟仿真实验报告/基于 LoRa 的烟感无线传感节点的虚拟设计实验.jpg",
+      "bytes": 236201,
+      "sha256": "5437d543b01fcce07c4ae398243190ef58b9027c0c2986e97bec6cd6dfc22394"
+    },
+    {
+      "path": "07-智慧消防虚拟仿真实验/LaTeX源码/智慧消防物联网虚拟仿真实验报告/实验室场景感知层和传输层的综合性虚拟仿真实验.jpg",
+      "bytes": 258377,
+      "sha256": "f7c7438fbbb305622b4f459a0acd17282a79259a1f8dfe27d6d1174e27e4d55d"
+    },
+    {
+      "path": "07-智慧消防虚拟仿真实验/LaTeX源码/智慧消防物联网虚拟仿真实验报告/实验总体完成情况.jpg",
+      "bytes": 168856,
+      "sha256": "1d35d11e1d840e70384df6f13352c5c4225b2d45bb3514f8024e293659bf37e4"
+    },
+    {
+      "path": "07-智慧消防虚拟仿真实验/LaTeX源码/智慧消防物联网虚拟仿真实验报告/智慧消防物联网虚拟引导逃生实验.jpg",
+      "bytes": 138537,
+      "sha256": "bf68dcfa86fcefd2cbaefd95ddcb8f4a813a65d95c4570a2bb62f3ae24db3305"
+    },
+    {
+      "path": "07-智慧消防虚拟仿真实验/README.md",
+      "bytes": 702,
+      "sha256": "bf185f16c487087f75e1e0bf65fd25c556b7f6416fcd3b663a6f11accec85134"
+    },
+    {
+      "path": "07-智慧消防虚拟仿真实验/智慧消防物联网虚拟仿真实验报告.pdf",
+      "bytes": 1562980,
+      "sha256": "57539fa1871b652ade3891c238dc9b9dfd93e518f0be5bc4941a539e775e8225",
+      "pages": 16
+    },
+    {
+      "path": "README.md",
+      "bytes": 2803,
+      "sha256": "d80a2bfe913aefe648d316b4d3b338194433afc3de4c2cfdecae846740bcaf95"
+    },
+    {
+      "path": "报告目录.md",
+      "bytes": 7511,
+      "sha256": "032d2e52b4c5cdd91fc9650a171ec5ad1914b753243a80c47a5c895cd9db99fb"
+    },
+    {
+      "path": "整理说明.md",
+      "bytes": 4231,
+      "sha256": "cacb6294821fbe7e6c60154870419236766a0ca2801650ceb6da8e9ba5faad5f"
+    }
+  ]
+}

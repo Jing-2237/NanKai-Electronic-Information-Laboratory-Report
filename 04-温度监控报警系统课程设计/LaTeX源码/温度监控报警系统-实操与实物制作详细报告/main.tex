@@ -1,0 +1,778 @@
+% =============================================================
+%  温度监控报警系统 —— PCB 实物制作报告
+%  编译方式：Overleaf 选择 XeLaTeX（菜单 Menu -> Compiler -> XeLaTeX）
+%  需要随本文件一起上传的图片：pcb_layout.png、layout_zone.png
+% =============================================================
+\documentclass[12pt,a4paper,oneside]{ctexart}
+\usepackage[a4paper,left=2.8cm,right=2.8cm,top=2.8cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.4}                 % 行距 1.4
+\setlength{\parindent}{2em}      % 首行缩进 2 字符
+\setlength{\parskip}{4pt}        % 段间距
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\usepackage{enumitem}
+
+% -------------------- 颜色、超链接 --------------------
+\usepackage[dvipsnames,svgnames]{xcolor}
+\usepackage[colorlinks=true,
+            linkcolor=black,
+            citecolor=NavyBlue,
+            urlcolor=NavyBlue,
+            bookmarksnumbered=true]{hyperref}
+
+% -------------------- 警示框（tcolorbox） --------------------
+\usepackage[most]{tcolorbox}
+\newtcolorbox{warnbox}[1]{
+    enhanced, breakable,
+    colback=orange!6, colframe=orange!72!black,
+    boxrule=0.6pt, arc=2pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    leftrule=3pt,
+    coltitle=orange!55!black, fonttitle=\bfseries,
+    title={注意：#1}
+}
+
+% -------------------- 代码高亮 --------------------
+\usepackage{listings}
+\definecolor{codegreen}{rgb}{0.0,0.5,0.0}
+\definecolor{codegray}{rgb}{0.4,0.4,0.4}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.93}
+\definecolor{keywordblue}{rgb}{0.0,0.0,0.7}
+
+\lstset{
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{codegreen}\itshape,
+    extendedchars=true,
+    frame=single,
+    keepspaces=true,
+    keywordstyle=\color{keywordblue}\bfseries,
+    numbers=left,
+    numbersep=6pt,
+    numberstyle=\tiny\color{codegray},
+    rulecolor=\color{black!30},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    stringstyle=\color{codepurple},
+    tabsize=4,
+    language=C,
+    morekeywords={uchar,uint,sbit,sfr,bit,interrupt,_nop_,xdata,code,reentrant,u8,u16,void,while,switch,case,default,break,if,else}
+}
+
+% -------------------- 章节标题样式 --------------------
+\usepackage{titlesec}
+\titleformat{\section}{\centering\Large\bfseries}{第\,\thesection\,章}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% -------------------- 页眉页脚 --------------------
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 南开大学电子电路仿真课程设计——实物制作报告}
+\fancyhead[R]{\small 温度监控报警系统}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% -------------------- 自定义命令 --------------------
+\setlength{\emergencystretch}{2em}   % 缓解中英混排长串导致的轻微 overfull
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\uF}{\ensuremath{\,\mu\mathrm{F}}}
+\newcommand{\ohm}{\ensuremath{\Omega}}
+\newcommand{\kohm}{\ensuremath{\,\mathrm{k}\Omega}}
+
+% ============================================================
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+
+    {\Huge\bfseries 南开大学}\\[0.6cm]
+    {\LARGE\bfseries 电子电路仿真实验课程设计——实物制作报告}\\[2.0cm]
+
+    \begin{figure}[H]
+        \centering
+        % 如有南开大学校徽，可放置于此
+        % \includegraphics[width=0.25\textwidth]{logo.png}
+    \end{figure}
+
+    \vspace{1.0cm}
+    {\huge\bfseries 基于 AT89C51 的温度监控报警系统}\\[0.4cm]
+    {\huge\bfseries PCB 设计、封装选型、绘制与实物制作}\\[3.0cm]
+
+    \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{rl}
+        \makebox[5em][s]{学\hfill 院}: & \underline{\makebox[12em][c]{电子信息与光学工程学院}}\\
+        \makebox[5em][s]{专\hfill 业}: & \underline{\makebox[12em][c]{电子信息科学与技术}}\\
+        \makebox[5em][s]{学生姓名}:     & \underline{\makebox[12em][c]{王婧}}\\
+        \makebox[5em][s]{学\hfill 号}: & \underline{\makebox[12em][c]{2413615}}\\
+        \makebox[5em][s]{完成日期}:    & \underline{\makebox[12em][c]{\the\year\ 年\ \the\month\ 月}}\\
+    \end{tabular}
+    \end{center}
+
+    \vfill
+\end{titlepage}
+
+% ==================== 摘要 ====================
+\clearpage
+\pagenumbering{Roman}
+\setcounter{page}{1}
+
+\begin{center}
+    {\Large\bfseries 摘\quad 要}
+\end{center}
+\addcontentsline{toc}{section}{摘要}
+
+\noindent
+
+本报告承接前一阶段已在 Proteus 中完成功能仿真的温度监控报警系统，记录将其由仿真原理图转化为可加工、可焊接、可独立运行的双层印制电路板（PCB）的完整工程过程。系统以两片 AT89C51 为核心，配合 DS18B20 数字温度传感器、LCD1602 字符液晶、按键阵列、LED 报警与继电器驱动直流电机，通过 UART 实现主从双机协同。
+
+报告依次阐述了从仿真到实物的设计流程、元器件选型与封装确定（含完整 BOM）、原理图复用与网表生成、PCB 板框与布局布线、覆铜与设计规则检查、Gerber 输出与打样、采购焊接与分模块调试等全部环节；并重点剖析了仿真中无须考虑、而实物必须解决的若干关键工程问题，包括电源与去耦、EA 引脚接法、晶振频率统一、P0 口上拉、继电器续流、电机隔离、程序下载接口与固件补全等。本报告可作为该系统由“仿真验证”走向“实物落地”的完整工程指导。
+
+\vspace{1.0em}
+\noindent\textbf{关键词：}\ AT89C51；PCB 设计；封装选型；嘉立创打样；STC89C52RC；实物调试
+
+% ==================== 目录 ====================
+\clearpage
+\tableofcontents
+\thispagestyle{fancy}
+
+% ==================== 正文 ====================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================================================
+\section{从仿真到实物：概述与设计流程}
+% ============================================================
+
+\subsection{设计背景与目标}
+
+在课程的前一阶段，本系统已在 Proteus 8 Professional 中完成原理图绘制与功能仿真，验证了以双片 AT89C51 为核心、配合 DS18B20 数字温度传感器、LCD1602 字符液晶、按键阵列、LED 报警与继电器驱动直流电机的温度监控报警方案在“正常—高温—低温”三种工况下的逻辑正确性。仿真只验证“逻辑层面”的正确性，而实物制作则要把理想化的电路落到真实的物理载体——印制电路板（PCB）上，必须额外面对电源完整性、信号完整性、封装与机械尺寸、可制造性、可焊接性与可调试性等一系列仿真中并不存在的工程问题。
+
+本报告的目标，是把上述仿真原理图转化为一块可加工、可焊接、可独立运行的双层 PCB，并完整记录从元器件选型与封装确定、原理图复用与网表生成、PCB 布局布线、覆铜与设计规则检查（DRC），到 Gerber 输出、打样、采购、焊接装配、上电调试与功能验证的全过程；同时重点说明仿真原理图直接落地时必须补充或修正的若干关键工程问题。
+
+\subsection{从仿真到 PCB 的总体流程}
+
+电子产品由原理设计走向实物，遵循一条相对固定的工程流程。本系统的实施路线如下：
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+    \item \textbf{原理图设计/复用}：在 EDA 工具中绘制（或从 Proteus 原理图迁移）电气连接关系，进行电气规则检查（ERC）。
+    \item \textbf{元器件选型与封装匹配}：为每个元件确定具体型号与 PCB 封装（Footprint），生成物料清单（BOM）。
+    \item \textbf{生成网络表（Netlist）}：把原理图的连接关系导出为 PCB 可识别的“网络”，作为布线依据。
+    \item \textbf{PCB 布局（Layout）}：定义板框尺寸与安装孔，按信号流与功能分区摆放器件。
+    \item \textbf{PCB 布线（Routing）与覆铜}：按线宽/间距规则连线，铺设地平面，处理过孔与丝印。
+    \item \textbf{设计规则检查（DRC）}：检查短路、开路、间距违规，确保可制造。
+    \item \textbf{生成 Gerber 与钻孔文件 $\to$ 打样}：交付板厂（如嘉立创/JLCPCB）制造裸板。
+    \item \textbf{采购 $\to$ 焊接装配 $\to$ 调试测试}：贴装元件、分模块上电调试，直至功能与仿真一致。
+\end{enumerate}
+
+\subsection{EDA 工具的选择}
+
+由于前期仿真已在 Proteus 中完成，最“省事”的路线是直接使用 Proteus 自带的 PCB 设计模块 \textbf{ARES}：在 ISIS 原理图界面中执行 Tools $\to$ Netlist to ARES，原理图的连接关系与元件即可一键转入 ARES 进行布局布线（本报告所附版图即基于该路线，见图~\ref{fig:pcb}）。这一路线的优点是无须重新绘制原理图、元件一一对应，缺点是其封装库相对有限、覆铜与规则设置不如专业 EDA 灵活。
+
+若希望获得更规范的工程文件、更丰富的封装库以及与打样厂更顺畅的衔接，推荐改用 \textbf{立创EDA（嘉立创EDA）} 或 \textbf{Altium Designer}。其中立创EDA 免费、内置海量国产元件封装、可直接关联立创商城 BOM 与嘉立创一键下单打样，对学生与原型开发尤为友好。无论使用哪种工具，本报告所述“封装选型—布局—布线—覆铜—DRC—出 Gerber”的方法与原则完全通用。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{pcb_layout.png}
+    \caption{本设计已完成的双层 PCB 版图（Proteus ARES，红色=顶层走线，蓝色=底层走线，品红色=焊盘）}
+    \label{fig:pcb}
+\end{figure}
+
+图~\ref{fig:pcb} 为本设计当前的版图状态：中部上下两片 DIP-40 即主控 U1 与从控 U3；左下为 LCD1602 的 16P 排针与 P0 口上拉排阻 RP1；右侧 R4 与 U2 为 DS18B20 及其上拉电阻；X1、X2 为接线端子；右上两只为高/低温报警 LED；继电器与三极管驱动区位于右侧；晶振、复位与负载电容分布于两片单片机周围。后续章节将在此基础上说明选型依据，并指出仍需补充的板框、覆铜、去耦、电源与下载接口等内容。
+
+% ============================================================
+\section{元器件选型与封装选择}
+% ============================================================
+
+\subsection{封装选型的总原则}
+
+“封装（Package / Footprint）”决定了元件在 PCB 上的焊盘形状、引脚间距、占用面积与焊接方式，是连接“原理图符号”与“物理实物”的桥梁。选型时需在以下几方面权衡：
+
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{插件（THT）还是贴片（SMD）}：插件元件引脚穿过过孔焊接，机械强度高、便于手工焊接与更换、易于测量与排错；贴片元件体积小、布线密度高，但手工焊接（尤其细间距）难度大。本设计为教学/原型、手工焊接，因此除非必要，一律优先选用插件封装；阻容等可在插件 1/4\,W、0805 之间二选一。
+    \item \textbf{可获得性与一致性}：优先选择立创商城/淘宝常备、且与仿真元件管脚定义一致的标准封装，避免买到管脚顺序不同的“同名异封装”器件。
+    \item \textbf{电气与机械约束}：大电流器件（继电器）焊盘要大、铜箔要宽；接口类器件（LCD 排针、电源/电机端子、下载口）应能从板边引出；发热器件要留散热与间距。
+    \item \textbf{可维护性}：核心芯片建议配 IC 座（插座），既能避免焊接高温损伤芯片，又便于烧录与更换。
+\end{itemize}
+
+\subsection{完整物料清单（BOM）与封装}
+
+下表给出实物制作的完整 BOM。其中标注“\textbf{\textcolor{red}{$\star$新增}}”的条目为仿真原理图中没有、但实物必须补充的器件（电源、去耦、下载口、防反接、电源指示等），原因详见第~5~章。封装栏给出推荐封装；阻容若选贴片，统一用 0805 便于手工焊接。
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{>{\centering\arraybackslash}p{0.55cm} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.75cm} >{\centering\arraybackslash}p{0.6cm} >{\raggedright\arraybackslash}p{4.6cm}}
+\caption{温度监控报警系统实物制作完整 BOM 与封装}\label{tab:bom}\\
+\toprule
+\textbf{\#} & \textbf{位号} & \textbf{名称 / 规格} & \textbf{推荐封装} & \textbf{数量} & \textbf{选型说明 / 备注}\\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\small（续表~\ref{tab:bom}）}\\
+\toprule
+\textbf{\#} & \textbf{位号} & \textbf{名称 / 规格} & \textbf{推荐封装} & \textbf{数量} & \textbf{选型说明 / 备注}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\small 接下页}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & U1, U3 & 单片机 AT89C51（建议改用引脚兼容的 STC89C52RC） & DIP-40（配 40P IC 座） & 2 & 主控 / 从控；IC 座便于烧录与更换；见 5.3、5.8 \\
+2 & U2 & 数字温度传感器 DS18B20 & TO-92-3 & 1 & 建议用三线引出至板外测真实环境温度，远离热源 \\
+3 & LCD1 & 字符液晶模块 LCD1602（HD44780） & 单排 16P 直插 2.54\,mm（排针/排母） & 1 & 整体模块插接；排针置于板边 \\
+4 & Y1, Y2 & 石英晶振 11.0592\,MHz & HC-49S（卧式矮体）或 HC-49U & 2 & $\star$注意：原图标注 12\,MHz，实物两片须统一，建议 11.0592\,MHz；见 5.4 \\
+5 & C1, C2, C4, C5 & 瓷片电容 30\,pF & 直插 引脚间距 5.08\,mm & 4 & 晶振负载电容，紧靠晶振 \\
+6 & C3, C6 & 电解电容 10\uF / 16\,V & 直插 D5$\times$11 间距 2.0\,mm & 2 & 上电复位 RC \\
+7 & RST1, RST2 & 轻触按键 6$\times$6$\times$H & 直插 4 脚 & 2 & 主/从手动复位（与复位电容并联） \\
+8 & R1, R2 & 电阻 10\kohm & 直插 1/4\,W 或 0805 & 2 & 复位下拉 \\
+9 & R3, R4 & 电阻 1\kohm$\sim$100\kohm（按复位电路） & 直插 1/4\,W 或 0805 & 0$\sim$2 & 复位回路放电（视所用复位电路而定） \\
+10 & R5 & 电阻 4.7\kohm & 直插 1/4\,W 或 0805 & 1 & DS18B20 单总线 DQ 上拉，靠近 U2 或 MCU 端 \\
+11 & RP1 & 排阻 10\kohm $\times$ 8（9 脚公共端） & SIP-9 单排直插 & 1 & $\star$实物必需：P0 口为开漏，须外接上拉；见 5.5 \\
+12 & RV1 & 精密电位器 10\kohm & 卧式 3296W 或立式 3362 & 1 & LCD 对比度 V0 调节 \\
+13 & R6, R7 & 电阻 220\,\ohm & 直插 1/4\,W 或 0805 & 2 & 报警 LED 限流 \\
+14 & D1, D2 & 发光二极管（蓝/红） & 直插 $\phi$3/$\phi$5 或 0805 & 2 & D1 高温、D2 低温报警；注意极性 \\
+15 & R8, R9 & 电阻 1\kohm & 直插 1/4\,W 或 0805 & 2 & 三极管基极限流 \\
+16 & Q1, Q2 & NPN 三极管 S8050 / 2N2222 / 2N3904 & TO-92 或 SOT-23 & 2 & 驱动继电器线圈；注意 E/B/C 管脚 \\
+17 & D3, D4 & 二极管 1N4148 / 1N4007 & DO-35 / DO-41 或 SMA & 2 & $\star$必需：继电器线圈续流，方向不可接反；见 5.6 \\
+18 & RL1, RL2 & 继电器 5\,V（SRD-05VDC-SL-C 或信号继电器） & 对应继电器封装 & 2 & RL1 电机正转、RL2 反转，互斥导通 \\
+19 & M1 & 直流电机 5\,V（小型） & 经端子外接 & 1 & 执行机构（模拟散热/加热） \\
+20 & U\textsubscript{reg} \textcolor{red}{$\star$} & 稳压 7805（TO-220）或 AMS1117-5.0（SOT-223） & TO-220 / SOT-223 & 1 & 板载 5\,V 稳压（若用外部 5\,V 可省）；见 5.2 \\
+21 & C\textsubscript{in/out} \textcolor{red}{$\star$} & 电解 100\uF/16\,V + 瓷片 0.1\uF（$\times$2） & 直插 / 0805 & 若干 & 稳压输入输出滤波 \\
+22 & Cd1$\sim$Cd4 \textcolor{red}{$\star$} & 瓷片电容 0.1\uF（标号 104） & 直插 间距 5.08\,mm 或 0805 & $\geq$4 & 每片 IC 电源去耦，紧靠 VCC/GND；见 5.2 \\
+23 & D5 \textcolor{red}{$\star$} & 肖特基二极管 1N5819 & DO-41 / SMA & 1 & 电源防反接（串联） \\
+24 & D6+R10 \textcolor{red}{$\star$} & 电源指示 LED（绿）+ 1\kohm & 直插 $\phi$3 / 0805 & 1 套 & 上电指示 \\
+25 & K1, K2, K3 & 轻触按键 6$\times$6$\times$H & 直插 4 脚 或 贴片 & 3 & K1 功能 / K2 减 / K3 加，靠近主控 P1 口 \\
+26 & J\textsubscript{PWR} & 电源输入端子 / 排针 & KF301-2P(5.08\,mm) 或 2.54 排针 & 1 & DC 输入 \\
+27 & J\textsubscript{M1} & 电机接线端子 & KF301-2P(5.08\,mm) & 1 & 直流电机引出，置板边 \\
+28 & J\textsubscript{ISP} \textcolor{red}{$\star$} & 排针 1$\times$4（或 1$\times$6） & 2.54\,mm 直针 & 1 & 串口下载/编程：VCC/GND/RXD/TXD；见 5.8 \\
+29 & PCB & FR-4 双层覆铜板，板厚 1.6\,mm & —— & 1 & 成品裸板，喷锡或沉金 \\
+\end{longtable}
+\endgroup
+
+\noindent\textbf{说明：}原仿真报告 4.5 节文字描述电机由 ULN2003 达林顿阵列驱动、控制信号取自 P2 口；但实际仿真原理图与本版图均采用“两路继电器 + 两只 NPN 三极管 + 两只续流二极管”的方案，控制信号取自从控 P1.6 / P1.7。本 BOM 与后续内容以实际原理图（继电器方案）为准。
+
+\subsection{关键器件封装的确定依据}
+
+\subsubsection{单片机 AT89C51 —— DIP-40 + IC 座}
+
+AT89C51 提供 DIP-40 与 PLCC-44/TQFP-44 等封装。教学实物选 40 脚双列直插（DIP-40，引脚间距 2.54\,mm、列间距 15.24\,mm/600\,mil），并强烈建议焊接 40P IC 座、芯片插入座中：一是避免焊接时的高温损伤芯片；二是 AT89C51 需用编程器烧录（见 5.8），可随时取下；三是若调试中烧毁，直接更换芯片即可，无须拆焊。
+
+\subsubsection{DS18B20 —— TO-92-3}
+
+DS18B20 常见 TO-92（直插三极管型）与 SOP-8 两种封装。选 TO-92-3，三脚依次为 GND、DQ、VDD（型号面朝自己、引脚朝下时通常自左至右为 1-GND、2-DQ、3-VDD，务必以所购批次数据手册为准）。为测得真实“环境温度”而非板面温度，建议不直接贴板，而用三根导线把 DS18B20 引出到板外空气中，远离稳压器、继电器与电机等发热体。
+
+\subsubsection{LCD1602 —— 单排 16P 排针/排母}
+
+LCD1602 是带 16 脚单排引出的成品模块，PCB 上只需放置一排 16P、2.54\,mm 间距的排针（或排母）即可整体插接，无须单独为液晶画封装。建议把该排针放在板的边缘，方便液晶平铺安装与观察；模块的 V0（对比度）经 10\kohm 电位器 RV1 调节。
+
+\subsubsection{晶振与负载电容 —— HC-49 + 直插瓷片}
+
+11.0592\,MHz 石英晶振选用 HC-49S（卧式矮体）或 HC-49U 封装，两脚不分极性；配套两只 30\,pF 瓷片电容采用 5.08\,mm 间距直插封装。三者须紧靠单片机 XTAL1/XTAL2 引脚布置、走线尽量短（见 4.4）。
+
+\subsubsection{排阻 RP1 —— SIP-9}
+
+P0 口的 8 路上拉做成排阻，选 9 脚单排直插（SIP-9，A 型公共端排阻：1 脚为公共端接 +5\,V，其余 8 脚分别串 10\kohm 接 P0.0$\sim$P0.7）。注意排阻第 1 脚（公共端，通常有圆点或色带标记）的方向，切勿装反。
+
+\subsubsection{继电器、三极管与续流二极管 —— 驱动区}
+
+继电器选 5\,V 线圈、触点电流满足电机要求的型号（如 SRD-05VDC-SL-C 或体积更小的信号继电器），按厂家封装放置；驱动三极管选 TO-92 直插的 S8050/2N2222（注意 E-B-C 管脚顺序随型号不同）；续流二极管 1N4148/1N4007 选 DO-35/DO-41 直插，靠近继电器线圈反并联，方向（阴极带白环朝 +5\,V）绝不能接反。
+
+\subsubsection{接线端子 —— KF301 螺钉端子}
+
+电源输入与直流电机引出选用 5.08\,mm 间距的 KF301-2P 蓝色螺钉接线端子，置于板边，便于反复接拆导线、且能承受电机的较大电流；若手头没有端子，也可用 2.54\,mm 排针替代，但机械强度与载流能力较弱。
+
+% ============================================================
+\section{原理图设计与网表生成}
+% ============================================================
+
+\subsection{原理图的迁移与复用}
+
+PCB 布线的唯一“蓝本”是原理图导出的网络表，因此必须先有一份电气正确、元件封装齐全的原理图。两条可行路径：
+
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{路径一（推荐，承接现有仿真）}：在 Proteus ISIS 中打开已仿真的原理图，为每个元件指定 PCB 封装（元件属性中的 PCB Package 字段），然后 Tools $\to$ Netlist to ARES，元件与连接关系即整体进入 ARES。本设计版图（图~\ref{fig:pcb}）即由此而来。
+    \item \textbf{路径二（迁移到专业 EDA）}：在立创EDA/Altium 中按仿真原理图重新连线。虽然要重画，但能用更完整的封装库、更规范地管理工程，并直接对接打样厂。
+\end{itemize}
+
+\subsection{网络标号与电源处理}
+
+为减少飞线、提高可读性，对“多处连接、跨区走线”的网络使用网络标号（Net Label）而非长导线，尤其是：
+
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{电源与地}：统一命名 +5\,V、GND，用电源/地符号标注，避免逐根连线。
+    \item \textbf{双机串口交叉}：主控 TXD(P3.1) $\leftrightarrow$ 从控 RXD(P3.0)、主控 RXD(P3.0) $\leftrightarrow$ 从控 TXD(P3.1)，务必“交叉”相连且两片共地；可用网络标号 M\_TXD/M\_RXD 明确对应关系，防止接成 TX–TX。
+    \item \textbf{总线类信号}：LCD 数据 D0$\sim$D7、地址/控制等可用总线（Bus）与标号成组管理。
+\end{itemize}
+
+\subsection{电气规则检查（ERC）与网表导出}
+
+连线完成后执行 ERC（Electrical Rule Check），重点排查：悬空引脚、输出对输出短接、电源/地未连、单点网络（只连了一端的网络）等。确认无误后导出网络表（Netlist）。该网表既是布线依据，也是生成 BOM 的来源。常见的检查项还包括：每片 IC 的 EA、VCC、GND 是否都已连接；上拉/限流电阻是否就位；接插件引脚是否对应。
+
+\begin{warnbox}{务必在原理图阶段补齐实物必需网络}
+仿真原理图往往省略电源稳压、去耦电容、复位细节、EA 接法与下载接口。在迁移/绘制原理图时，应把第~5~章所列的 \textbf{电源电路、每片 IC 的 0.1\uF 去耦、EA$\to$VCC、P0 上拉排阻、继电器续流二极管、下载排针} 一并补入原理图，再导出网表，避免在 PCB 阶段“无中生有”地补飞线。
+\end{warnbox}
+
+% ============================================================
+\section{PCB 绘制：板框、布局、布线与覆铜}
+% ============================================================
+
+\subsection{板框定义、层叠与安装孔}
+
+新建 PCB 后，首先在机械层/板框层绘制板子外形（Board Outline）。本系统元件不多，采用双层板（顶层 Top + 底层 Bottom）即可；建议尺寸约 100\,mm$\times$80\,mm（可按实际器件排布微调），四角放置 4 个 $\phi$3.2\,mm 安装孔（配 M3 铜柱/螺丝），孔周留出禁布区。板厚取标准 1.6\,mm。
+
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{层数}：2 层，顶层与底层均可走线与覆铜。
+    \item \textbf{板厚 / 铜厚}：FR-4，1.6\,mm，外层铜厚 1\,oz（约 35\,\textmu m）。
+    \item \textbf{安装孔}：四角 $\phi$3.2\,mm 非金属化孔，远离焊盘与走线。
+\end{itemize}
+
+\subsection{导入网表 / 更新 PCB}
+
+将第~3~章导出的网表导入 PCB（Proteus 为“Netlist to ARES”，Altium 为“Update PCB Document”，立创EDA 为“更新/转换为 PCB”）。导入后，元件以“飞线（Ratsnest，表示尚未布线的电气连接）”形式出现，所有连接关系一目了然。若提示封装缺失，需回到原理图为对应元件补全封装后重新导入。
+
+\subsection{元件布局（Placement）原则}
+
+布局质量直接决定布线难易与系统性能，约占 PCB 设计工作量的一半。本设计按“信号流 + 功能分区”布局，建议如图~\ref{fig:zone} 所示分区：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{layout_zone.png}
+    \caption{温度监控报警系统 PCB 功能分区布局建议（顶视图）}
+    \label{fig:zone}
+\end{figure}
+
+具体布局要点：
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+    \item \textbf{先固定、后核心、再阻容}：先放置位置受限的接口件（LCD 排针、电源/电机端子、报警 LED、下载排针——均沿板边），再放核心芯片 U1/U3，最后就近摆放各自的晶振、复位、去耦与上拉。
+    \item \textbf{按模块分区、就近原则}：主控最小系统、从控最小系统、显示接口、按键、传感器、驱动/执行各成一区，区内器件紧凑、区间界线清晰，缩短关键连线。
+    \item \textbf{晶振电路就近且最短}：晶振及其两只 30\,pF 负载电容必须紧贴单片机 XTAL1/XTAL2，走线最短，电容地端就近回地。
+    \item \textbf{去耦电容贴紧电源引脚}：每片 IC 的 0.1\uF 去耦电容放在 VCC 与 GND 引脚之间、尽量贴近芯片。
+    \item \textbf{敏感与大电流分离}：DS18B20、晶振等敏感/高频信号远离继电器、电机与稳压器等大电流/发热器件；驱动执行区与信号区在物理上拉开距离。
+    \item \textbf{人机交互面向用户}：LCD、按键、报警 LED 朝向操作面，端子与下载口朝向板边，方便接线与观察。
+\end{enumerate}
+
+\subsection{布线（Routing）原则与线宽规则}
+
+布局确认后开始布线。双层板的常用策略是“一层为主、另一层补充并铺地”。本设计建议顶层走信号为主、底层大面积覆地兼走少量跨接。布线遵循下述原则：
+
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{先难后易、先关键后一般}：先布晶振、复位、串口交叉、单总线 DQ 等关键短线，再布数据/控制线，最后布电源。
+    \item \textbf{电源与地加粗、就近回流}：+5\,V 主干与地线显著加宽（或直接覆铜），缩短大电流回流路径。
+    \item \textbf{避免直角、减少过孔}：走线拐弯用 45$^{\circ}$ 或圆角，过孔尽量少（每个过孔都增加电阻、电感与制造风险）。
+    \item \textbf{关键信号短而直}：晶振走线最短并尽量用地包围；串口 TXD/RXD 与单总线 DQ 短直走线、远离继电器/电机线。
+    \item \textbf{大电流回路独立}：继电器线圈与电机回路单独加粗布线，尽量不与逻辑信号并行长距离走线。
+\end{itemize}
+
+线宽按网络的电流大小分级设置，推荐如表~\ref{tab:trace} 所示（外层 1\,oz 铜，温升约 10\degC 时，约 0.5\,mm/20\,mil 线宽可承载约 1\,A，仅作经验参考，富余越大越稳）：
+
+\begin{table}[H]
+    \centering
+    \caption{PCB 走线线宽分级推荐}
+    \label{tab:trace}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.2cm} >{\centering\arraybackslash}p{4.2cm} X}
+        \toprule
+        \textbf{网络类型} & \textbf{推荐线宽} & \textbf{说明}\\
+        \midrule
+        一般信号（I/O、LCD 数据/控制、按键） & 10–12\,mil（0.25–0.30\,mm） & 电流很小，以可靠制造为准\\
+        串口 TXD/RXD、单总线 DQ & 12\,mil，尽量短 & 保证信号完整性，远离干扰源\\
+        晶振 XTAL1/XTAL2 & 10–12\,mil，最短并包地 & 防止时钟辐射与干扰\\
+        逻辑电源 +5\,V / GND 主干 & 30–40\,mil（0.8–1.0\,mm）或覆铜 & 供电稳定、压降小\\
+        继电器线圈 / 直流电机驱动 & 40–60\,mil（1.0–1.5\,mm） & 大电流，需足够铜箔与散热\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{覆铜（敷铜）与地平面}
+
+布线完成后，在顶/底层空白区域覆铜并连接到 GND 网络，形成大面积地平面。覆铜的作用：降低地阻抗、提供低阻回流路径、增强抗干扰、利于散热并节省蚀刻药水。注意设置合适的覆铜与焊盘间距、为细颈处补“铜桥”、并在覆铜后重新 DRC 检查是否产生孤岛或与信号短接。
+
+\subsection{丝印（Silkscreen）}
+
+在丝印层标注：每个元件的位号（U1、RL1、D3……）、二极管/电解电容/LED 的极性标记、三极管管脚方向、排阻第 1 脚标记、连接器引脚定义（如下载口的 VCC/GND/RXD/TXD）、电源极性与电压、板名与版本/作者。丝印文字不要压在焊盘上，字高建议 $\geq$0.8\,mm。
+
+\subsection{设计规则检查（DRC）与泪滴}
+
+出图前必做 DRC，重点检查：线-线/线-焊盘/焊盘-焊盘间距是否满足板厂工艺（一般最小线宽/间距 $\geq$6\,mil）、是否存在短路或未布线（飞线残留）、过孔/钻孔尺寸是否合规、覆铜是否有孤岛或开口。可对走线与焊盘连接处添加“泪滴（Teardrop）”以增强连接可靠性、减少应力集中与钻孔偏移导致的断裂。全部通过后方可进入出图阶段。
+
+% ============================================================
+\section{仿真未涉及、实物必须解决的关键问题}
+% ============================================================
+
+这是“仿真能跑、实物不工作”的高发区。Proteus 默认理想电源、理想器件模型，且对某些连接较为“宽容”；真实硬件则必须把下列问题逐一落实，否则极可能上电后毫无反应或工作异常。
+
+\subsection{这些问题为何在仿真中“看不见”}
+
+仿真中电源是理想恒压源、无噪声、无内阻；器件是行为模型，部分引脚（如 EA、P0 上拉）即使不接也按理想处理；没有寄生电感/电容、没有上电时序问题、没有焊接缺陷。实物里这些“理想假设”全部失效，必须用实际元件补偿。
+
+\subsection{供电与去耦：从“理想 5\,V”到真实电源}
+
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{稳压电源}：仿真直接给 +5\,V；实物需提供稳定的 5\,V：可由 USB 5\,V 直接供电，或由 DC 插座输入 7$\sim$12\,V 经 7805/AMS1117-5.0 稳压。稳压器输入端配 100\uF 电解 + 0.1\uF 瓷片，输出端配 10$\sim$100\uF + 0.1\uF。
+    \item \textbf{去耦电容（最易被遗忘、却最关键）}：每片单片机的 VCC–GND 之间紧贴芯片放一只 0.1\uF（104）瓷片电容，DS18B20、LCD 电源脚同样各加一只。缺少去耦时，开关瞬态会引起电源跌落，导致单片机随机复位、程序“跑飞”、温度乱跳。
+    \item \textbf{电源指示与防反接}：加一只绿色 LED + 1\kohm 作上电指示；电源入口串一只 1N5819 肖特基二极管（或 P-MOS）防止接反烧板。
+\end{itemize}
+
+\subsection{EA 引脚必须接 +5\,V（实物“黑板”第一元凶）}
+
+\begin{warnbox}{EA/VPP（第 31 脚）务必接 VCC}
+AT89C51/STC89C52 的 \textbf{EA = 1（接 +5\,V）} 才会从片内 Flash 取指运行；EA 悬空或接地时芯片去取“外部程序存储器”，于是整板毫无反应。
+
+Proteus 仿真常默认从内部存储器运行而“看不出”这个问题，真实芯片却必须把第 31 脚直接（或经上拉）接到 +5\,V。这是 51 单片机实物最常见的“上电不工作”原因，务必在原理图与 PCB 上明确连接。
+\end{warnbox}
+
+\subsection{晶振频率必须两片统一（及与波特率的关系）}
+
+双机串口通信的前提是两片单片机的实际波特率一致，而波特率由晶振频率与定时器 T1 重装值共同决定。原版图中两片晶振标注为 12\,MHz，而程序注释按 11.0592\,MHz 设置 TH1=0xF3——这并不会立刻导致通信失败，因为两片用了相同晶振、相同设置，实际波特率“同步偏移”、彼此仍能通信。但需要把握以下要点：
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+    \item \textbf{两片晶振必须完全相同}：若一片 12\,MHz、另一片 11.0592\,MHz，实际波特率不同，通信必然失败。
+    \item \textbf{推荐统一为 11.0592\,MHz}：该频率能整除常用波特率，误差最小；将来若要用 USB-TTL 接电脑串口助手调试，电脑端按标准 4800/9600\,bps 也能对上。
+    \item \textbf{严格 4800\,bps 的重装值}：在 11.0592\,MHz、SMOD=1、T1 方式 2 下，真正的 4800\,bps 应取 TH1=TL1=0xF4（0xF3 实为约 4430\,bps，两片一致时不影响互通）。
+    \item \textbf{1\,ms 定时基准随晶振变化}：主控 Timer0 的重装值 0xFC18 是按 12\,MHz 算的 1\,ms。若改用 11.0592\,MHz，可改为约 0xFC66 得到约 1\,ms；即使不改，100\,ms/200\,ms 节拍只是略有偏差，对显示刷新与按键扫描无实质影响。
+\end{enumerate}
+
+\subsection{P0 口上拉排阻必不可少}
+
+AT89C51 的 P0 口是漏极开路（开漏）结构，内部没有上拉，输出高电平时无法自行拉高。本设计 P0 用作 LCD 的 8 位数据总线，因此必须外接上拉（10\kohm 排阻 RP1 接 +5\,V）。仿真中即便不接也可能“正常显示”，实物缺了它则 LCD 花屏或无显示。
+
+\subsection{继电器/电感性负载的续流与吸收}
+
+继电器线圈是电感，三极管关断瞬间会产生很高的反向电压尖峰，足以击穿三极管。必须在每只继电器线圈两端反并联一只续流二极管（1N4148/1N4007，阴极朝 +5\,V），仿真里漏掉可能无碍，实物里漏掉会烧管或工作不稳。继电器触点驱动直流电机时，触点处还可加 RC 吸收（如 0.1\uF + 100\,\ohm）抑制电弧，延长触点寿命。
+
+\subsection{电机供电与隔离}
+
+直流电机启动与堵转电流大、且换向噪声强。建议：电机回路走线加粗、单独从电源端取电并在电机驱动端就近放一只较大电解电容（如 100$\sim$470\uF）做能量缓冲；电机/继电器布线远离 DS18B20 与晶振；逻辑与电机共地但分开走线。如条件允许可用光耦隔离驱动级，本课程用共地继电器驱动即可。
+
+\subsection{程序如何烧进真实芯片：下载接口}
+
+\begin{warnbox}{AT89C51 不能串口下载，建议改用引脚兼容的 STC89C52RC}
+Atmel AT89C51 没有串口 Bootloader，必须用通用编程器（如 TL866/XGecu 等）离线烧录 HEX——这正是 2.3.1 建议加 IC 座的原因。
+
+更省事的做法：换用与 AT89C51 \textbf{引脚完全兼容的 STC89C52RC}（DIP-40 同脚位、Flash 更大），它支持 \textbf{串口冷启动 ISP 下载}：只需一只 USB-TTL 模块接到下载排针 J\_ISP（VCC、GND、单片机 RXD$\leftrightarrow$模块 TXD、单片机 TXD$\leftrightarrow$模块 RXD），用 STC-ISP 软件先点“下载”再给板子上电即可烧录，无须专用编程器。程序源码几乎无须改动。
+\end{warnbox}
+
+无论哪种方案，PCB 上都应预留一个 1$\times$4（或 1$\times$6）的 2.54\,mm 下载/调试排针，引出 VCC、GND、RXD、TXD（必要时含复位），既可烧录又便于接串口助手观察通信。
+
+\subsection{固件补全：让实物真正“动起来”}
+
+原报告附录中的代码尚不能完成报告所描述的全部动作，实物前需补齐两处。
+
+\subsubsection{主控：补上串口初始化、温度判断与上报}
+
+附录 A 的主控代码只做了温度采集与 LCD 显示、按键处理，并未初始化串口、也没有把“高于上限/低于下限/正常”的判断结果通过串口发出。需补充如下函数，并在 \texttt{main()} 初始化阶段调用 \texttt{UsartInit()}、在主循环中周期性调用 \texttt{Temp\_Report()}：
+
+\begin{lstlisting}[caption={主控芯片需补充的串口初始化、发送与温度上报函数}]
+/* 主控：串口初始化（方式1，~4800bps @ 11.0592MHz，SMOD=1）*/
+void UsartInit(void) {
+    SCON = 0x50;            // 方式1，允许接收(REN=1)
+    TMOD |= 0x20;           // T1 方式2(8位自动重装)，与 T0(0x01) 并存->TMOD=0x21
+    PCON = 0x80;            // SMOD=1，波特率加倍
+    TH1  = 0xF4;            // 4800bps @ 11.0592MHz（与从机保持一致即可）
+    TL1  = 0xF4;
+    TR1  = 1;               // 启动 T1（仅发送可用查询方式，可不开 ES）
+}
+
+/* 主控：查询方式发送一个字节 */
+void Uart_SendByte(uchar dat) {
+    SBUF = dat;
+    while (!TI);            // 等待发送完成
+    TI = 0;
+}
+
+/* 主控：比较温度与阈值并上报，放入主循环（紧随 DispTemp 之后调用）*/
+void Temp_Report(void) {
+    if (Temperature > MaxTemp)        Uart_SendByte('A');  // 高温
+    else if (Temperature < MinTemp)   Uart_SendByte('B');  // 低温
+    else                              Uart_SendByte('0');  // 正常
+}
+\end{lstlisting}
+
+并把 \texttt{main()} 改为：初始化处加 \texttt{UsartInit();}，主循环改为 \texttt{\{ DispTemp(); KEY\_Proc(); Temp\_Report(); \}}。
+
+\subsubsection{从控：用真实控制逻辑替换“回显”示例}
+
+附录 B 的从控中断只是把收到的字符原样回发（调试用），并未驱动 LED 与继电器。应改为：中断里仅保存收到的状态字符，主循环据此控制两只 LED 闪烁与两路继电器的正/反转（互斥），实现报警与执行。完整从控代码如下（引脚依实际原理图：LED1=P1.0、LED2=P1.1、继电器 RL1=P1.6 正转、RL2=P1.7 反转，LED 低电平点亮）：
+
+\begin{lstlisting}[caption={从控芯片完整控制代码（替换原“回显”示例）}]
+#include "reg52.h"
+typedef unsigned char u8;
+typedef unsigned int  u16;
+
+sbit LED1   = P1^0;   // 高温报警灯（低电平点亮）
+sbit LED2   = P1^1;   // 低温报警灯（低电平点亮）
+sbit RELAY1 = P1^6;   // 继电器1：电机正转（高电平经NPN导通）
+sbit RELAY2 = P1^7;   // 继电器2：电机反转
+
+volatile u8 RecData = '0';   // 当前状态：'A'高温 / 'B'低温 / '0'正常
+
+void Delay_ms(u16 n){ u16 i,j; while(n--) for(i=0;i<114;i++) for(j=0;j<6;j++); }
+
+void UsartInit(void){
+    SCON=0x50; TMOD=0x20; PCON=0x80;   // 方式1, T1方式2, SMOD=1
+    TH1=0xF4; TL1=0xF4;                // 与主机一致(~4800bps@11.0592MHz)
+    ES=1; EA=1; TR1=1;                 // 开串口中断、总中断、启动T1
+}
+
+void main(void){
+    UsartInit();
+    LED1=1; LED2=1;                    // 初始熄灭
+    RELAY1=0; RELAY2=0;                // 继电器初始断开（电机停）
+    while(1){
+        switch(RecData){
+            case 'A':                  // 高温：LED1闪烁，电机正转
+                LED2=1; RELAY2=0; RELAY1=1;
+                LED1=~LED1; break;
+            case 'B':                  // 低温：LED2闪烁，电机反转
+                LED1=1; RELAY1=0; RELAY2=1;
+                LED2=~LED2; break;
+            default:                   // 正常：双灯灭，电机停
+                LED1=1; LED2=1; RELAY1=0; RELAY2=0; break;
+        }
+        Delay_ms(200);                 // 闪烁周期约200ms
+    }
+}
+
+void Usart(void) interrupt 4{          // 串口接收中断：仅保存状态
+    if(RI){ RecData = SBUF; RI = 0; }
+}
+\end{lstlisting}
+
+\begin{warnbox}{继电器互斥，严禁同时导通}
+用两路继电器切换电机极性实现正/反转时，\textbf{任何时刻只能有一路导通}。上面的代码已保证互斥；接线时也要确认两路同时闭合不会造成电源短路，必要时在硬件上加互锁。
+\end{warnbox}
+
+% ============================================================
+\section{Gerber 输出与 PCB 打样}
+% ============================================================
+
+\subsection{生成 Gerber 与钻孔文件}
+
+DRC 通过后，导出制造文件：各层 Gerber（RS-274X）+ 钻孔文件（Excellon NC Drill）。一套常见层文件包括：顶/底层铜箔（GTL/GBL）、顶/底层阻焊（GTS/GBS）、顶/底层丝印（GTO/GBO）、板框（GKO/GML）与钻孔（TXT/DRL）。Proteus ARES 用 Output $\to$ Gerber/Excellon Output；立创EDA/Altium 各有对应的 Fabrication Output。
+
+\subsection{Gerber 检查}
+
+用 Gerber 查看器（如嘉立创下单页面预览、CAM350、KiCad GerbView）逐层核对：层是否齐全、阻焊开窗是否对准焊盘、丝印是否压盘、钻孔是否对位、板框是否闭合。确认无误再下单。
+
+\subsection{打样参数与流程}
+
+以嘉立创/JLCPCB 为例，上传 Gerber（或直接由立创EDA 一键下单），按表~\ref{tab:fab} 选择常规参数即可：
+
+\begin{table}[H]
+    \centering
+    \caption{PCB 打样常规参数（以嘉立创/JLCPCB 为例）}
+    \label{tab:fab}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.0cm} X}
+        \toprule
+        \textbf{参数项} & \textbf{推荐取值} & \textbf{说明}\\
+        \midrule
+        板材 / 层数 & FR-4 / 2 层 & 本设计双层足够\\
+        板厚 / 铜厚 & 1.6\,mm / 1\,oz & 标准工艺，价廉\\
+        最小线宽 / 间距 & $\geq$6\,mil & 本设计余量充足\\
+        最小过孔/孔径 & 0.3\,mm/0.2\,mm 以上 & 按板厂能力\\
+        阻焊颜色 / 字符 & 绿色 / 白色 & 最常规、最便宜\\
+        表面处理 & 有铅喷锡(HASL)或沉金(ENIG) & 手焊喷锡即可；沉金更平整\\
+        拼板 / 数量 & 单片，5$\sim$10 片起 & 打样通常 5 片起、工期数天\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+提交后等待制造与物流（通常数日）。收到裸板后先目视检查：有无缺口、孔偏、阻焊缺陷，并用万用表抽测 +5\,V 与 GND 之间是否短路。
+
+% ============================================================
+\section{元器件采购与焊接装配}
+% ============================================================
+
+\subsection{采购}
+
+依据第~2~章 BOM 在立创商城/淘宝采购。注意：按封装下单（DIP-40、TO-92、HC-49S、SIP-9 等），适当多买易损/小件（电阻、电容、二极管、LED、按键）；继电器、晶振、单片机各备 1$\sim$2 个余量。建议同时购买 40P IC 座、排针/排母、KF301 端子与 USB-TTL 下载模块。
+
+\subsection{焊接工具与材料}
+
+恒温电烙铁（建议 300$\sim$350\degC，尖头）、含松香焊锡丝（0.6$\sim$0.8\,mm）、助焊剂/松香、镊子、斜口钳、吸锡器/吸锡带、万用表，必要时备热风枪（贴片用）。
+
+\subsection{焊接顺序与要点}
+
+遵循“先低后高、先小后大、先贴片后插件、先内后外”的顺序，避免高器件挡住后续焊接：
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+    \item 贴片元件（若有）：先焊阻容、再焊 IC/三极管。
+    \item 最矮的卧式电阻、二极管（注意 1N4148/1N4007 方向：白环=阴极）。
+    \item IC 座（DIP-40，注意缺口方向与丝印一致，先别插芯片）、瓷片电容、排阻（注意第 1 脚方向）。
+    \item 晶振、电位器、LED（长脚=阳极，注意极性）、按键、三极管（按 E/B/C 丝印）。
+    \item 较高的电解电容（注意极性：长脚正、外壳负标灰条）、继电器。
+    \item 最后焊接线端子 KF301、排针（电源/电机/下载口）。
+    \item 全部焊完、检查无误后，再把单片机芯片插入 IC 座（注意缺口/第 1 脚方向）。
+\end{enumerate}
+
+\subsection{焊后检查与清洗}
+
+用放大镜检查有无虚焊、连锡、漏焊；用万用表蜂鸣档复测 +5\,V 与 GND 不短路、相邻引脚不短路；用酒精/洗板水清除多余助焊剂。确认极性器件（电解电容、二极管、LED、三极管、IC、排阻）方向全部正确后方可上电。
+
+% ============================================================
+\section{调试与功能测试}
+% ============================================================
+
+\subsection{上电前检查}
+
+\begin{itemize}[leftmargin=1.8em]
+    \item 断电用万用表测 +5\,V$\leftrightarrow$GND 电阻：应为几百欧以上、不能近似 0\,\ohm（0\,\ohm 表示短路，须先排查）。
+    \item 核对所有极性器件方向、IC 缺口方向、EA(31 脚) 是否接 +5\,V、排阻第 1 脚方向。
+\end{itemize}
+
+\subsection{分模块逐级上电调试}
+
+不要一上来就期望整机工作，应分模块、由内到外逐级验证：
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+    \item \textbf{电源}：先只接电源（必要时先不插芯片），测稳压输出是否为 5.0\,V$\pm$0.25\,V，电源指示灯亮，电流在合理范围（几十 mA）。正常后断电插入芯片。
+    \item \textbf{最小系统}：上电后用示波器看 XTAL2 是否有约 11.0592\,MHz 振荡（或测复位脚上电后回到低电平）；确认单片机已运行。
+    \item \textbf{烧录程序}：用编程器（AT89C51）或 USB-TTL + STC-ISP（STC89C52RC）把主控/从控 HEX 分别烧入两片芯片。
+    \item \textbf{LCD 显示}：调节对比度电位器 RV1，直到清晰显示“Current Temp / Temp: xx.x \degC”。若无显示先调对比度、查 P0 上拉与 RS/RW/E 连线。
+    \item \textbf{温度采集}：观察温度是否合理（室温约 20$\sim$30\degC）；用手指捏住 DS18B20，读数应缓升。若恒为 85.0\degC 说明传感器未应答（查 4.7\,k 上拉、供电与 DQ 连线）。
+    \item \textbf{按键与阈值}：按 K1 切换设置界面，K2/K3 增减上下限，验证阈值约束 $T_{max} > T_{min}+1$ 生效。
+    \item \textbf{串口通信}：可先用 USB-TTL 接下载口、用串口助手观察主控是否周期发送 'A'/'B'/'0'；再连通两片，验证从机能收到。
+    \item \textbf{报警与执行}：把传感器加热到上限以上：D1 闪烁、继电器吸合、电机正转；降到下限以下：D2 闪烁、电机反转；回到正常区间：双灯灭、电机停。
+\end{enumerate}
+
+\subsection{常见故障与排查}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{5.3cm} >{\raggedright\arraybackslash}p{5.6cm}}
+\caption{实物常见故障现象与排查方法}\label{tab:debug}\\
+\toprule
+\textbf{故障现象} & \textbf{可能原因} & \textbf{排查 / 解决}\\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small（续表~\ref{tab:debug}）}\\
+\toprule
+\textbf{故障现象} & \textbf{可能原因} & \textbf{排查 / 解决}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\small 接下页}\\
+\endfoot
+\bottomrule
+\endlastfoot
+整板无反应、单片机不运行 & EA 脚未接 +5\,V；晶振未起振；复位异常；电源不正常；芯片插反 & 测 EA 电平=5\,V；测晶振波形/换晶振与电容；测复位脚；测 5\,V；核对芯片缺口方向\\
+LCD 无任何显示 & 对比度未调；P0 无上拉(RP1)；RS/RW/E 接错；未供电/未初始化 & 调 RV1；检查 RP1 与第 1 脚方向；核对控制线；查 VCC/背光\\
+LCD 有亮块无字符 & 时序/初始化问题；E 或数据线接触不良 & 检查 E/RS/RW 与 D0$\sim$D7；确认初始化 0x38/0x0C/0x06/0x01\\
+温度恒显示 85.0\degC & DS18B20 未应答：缺 4.7\,k 上拉/供电异常/接反/时序 & 补/查 4.7\,k 上拉；查 VDD、GND、DQ 连线与极性\\
+温度数值乱跳 & 缺去耦电容；电源噪声；走线长无包地；电机干扰 & 每片 IC 加 0.1\uF；远离电机/继电器；优化布线；加滤波\\
+两机串口不通信 & 两片晶振不一致；波特率设置不一致；TXD/RXD 未交叉；未共地 & 统一 11.0592\,MHz；统一 TH1/SMOD；确认 TX$\leftrightarrow$RX 交叉；确认共地\\
+继电器/电机不动作 & 三极管损坏/装反；基极电阻；驱动电平不对；续流管反接；电机无电 & 测/换 Q1Q2 并核对 EBC；查 R8R9；查 P1.6/P1.7 电平；查 D3D4 方向；查电机供电\\
+按键无效或误触发 & 接线错误；未共地；去抖；上拉问题 & 核对 K1$\sim$K3 连线与共地；确认软件去抖与 P1 口\\
+上电即发烫/烧器件 & 电源接反；短路；电解/二极管/IC 方向反 & 立即断电；测对地电阻找短路；逐一核对极性\\
+STC 程序下载失败 & RXD/TXD 未交叉；未“先下载后上电”；波特率/驱动；线序错 & 按 STC-ISP 流程：先点下载再给板上电；确认 USB-TTL 驱动与交叉接线\\
+\end{longtable}
+\endgroup
+
+% ============================================================
+\section{实物成果展示}
+% ============================================================
+
+（本章用于粘贴实物照片，建议至少包含以下内容，并在图下加图注。）
+
+\begin{itemize}[leftmargin=1.8em]
+    \item 裸板正/反面照片（突出板框、丝印与覆铜）。
+    \item 焊接装配完成的整板照片（标注主要模块）。
+    \item 上电后 LCD 正常显示室温的照片。
+    \item 高温工况：D1 亮/闪、电机正转；低温工况：D2 亮/闪、电机反转；正常工况：双灯灭、电机停——三张对照照片。
+    \item （可选）USB-TTL 接串口助手，显示主控发送 'A'/'B'/'0' 的截图，佐证通信正确。
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][4.2cm][c]{0.8\textwidth}{\centering \textcolor{gray}{［ 此处粘贴实物照片，可用 \texttt{\textbackslash includegraphics} 替换本框 ］}}}
+    \caption{实物成果照片（占位）}
+\end{figure}
+
+% ============================================================
+\section{总结与心得}
+% ============================================================
+
+\subsection{工作总结}
+
+本报告以前期 Proteus 仿真原理图为蓝本，完整规划并记录了温度监控报警系统从仿真到 PCB 实物的全过程：明确了以插件封装为主的元器件选型与封装方案并形成完整 BOM；说明了原理图迁移、ERC 与网表生成；给出了双层板的板框、布局、布线（含分级线宽）、覆铜、丝印与 DRC 的方法与原则；重点剖析了仿真中“看不见”、实物中必须解决的电源与去耦、EA 接法、晶振统一、P0 上拉、续流二极管、电机隔离、下载接口与固件补全等关键工程问题；并给出了打样参数、焊接顺序、分模块调试流程与常见故障排查表。
+
+\subsection{仿真与实物差异的体会}
+
+最深的体会是：仿真验证的是“逻辑正确性”，实物考验的是“工程完备性”。同一份原理图，在仿真里可以省略电源、去耦、EA 与上拉而照常运行，搬到真实电路板上却会因为这些“看不见的细节”而无法工作。把理想模型补全为真实电路、把功能正确做成稳定可靠，正是从“会仿真”走向“能落地”的关键一步，也是本次实物制作最重要的收获。
+
+\subsection{可改进方向}
+
+\begin{itemize}[leftmargin=1.8em]
+    \item 引入 PID 等闭环控制，配合 PWM 调速实现精确恒温，而非简单的阈值开关。
+    \item 改用 OLED/TFT 显示温度曲线与阈值线；增加 AT24Cxx EEPROM 掉电保存阈值与历史数据。
+    \item 把点对点串口升级为 RS-485 多机总线，或加 ESP8266/ESP32 实现物联网远程监控与报警。
+    \item 利用 DS18B20 单总线多机特性挂接多只传感器，构建多点分布式测温，适配机房/温室/冷库等场景。
+\end{itemize}
+
+% ============================================================
+\appendix
+\renewcommand{\thesection}{附录\,\Alph{section}}
+\titleformat{\section}{\centering\Large\bfseries}{\thesection}{1em}{}
+\section{实物制作检查清单（Checklist）}
+% ============================================================
+
+\subsection*{A.1\quad PCB 出图前}
+\begin{itemize}[leftmargin=1.8em]
+    \item 板框闭合、四角安装孔到位；元件按功能分区、接口件沿板边。
+    \item 晶振+负载电容紧靠 XTAL、走线最短；每片 IC 有 0.1\uF 去耦。
+    \item EA$\to$+5\,V；P0 接 10\,k 排阻；串口 TXD/RXD 交叉且共地。
+    \item 继电器有续流二极管；电源有滤波/防反接/指示灯；保留下载排针。
+    \item 电源/地加粗或覆铜；DRC 无短路/开路/间距违规；已加泪滴。
+    \item 丝印含位号、极性、排阻第 1 脚、下载口脚位定义。
+\end{itemize}
+
+\subsection*{A.2\quad 焊接与上电前}
+\begin{itemize}[leftmargin=1.8em]
+    \item 极性器件（电解、二极管、LED、三极管、IC、排阻）方向全部正确。
+    \item 万用表测 +5\,V$\leftrightarrow$GND 不短路；相邻引脚无连锡。
+    \item 先单独验证 5\,V 电源，再插芯片；EA=5\,V 已确认。
+\end{itemize}
+
+\subsection*{A.3\quad 功能验证}
+\begin{itemize}[leftmargin=1.8em]
+    \item LCD 显示室温正常；DS18B20 读数随温度变化（非恒 85\degC）。
+    \item 按键切换/增减阈值正常，约束 $T_{max} > T_{min}+1$ 生效。
+    \item 高温$\to$D1 闪+电机正转；低温$\to$D2 闪+电机反转；正常$\to$双灯灭+电机停。
+    \item （可选）串口助手可见主控周期发送 'A'/'B'/'0'。
+\end{itemize}
+
+\vspace{1.5em}
+\begin{center}
+{\bfseries —— 报告完 ——}
+\end{center}
+
+\end{document}
