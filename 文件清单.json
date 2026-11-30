@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
-  "report_entries": 25,
-  "primary_pdfs": 16,
+  "report_entries": 28,
+  "primary_pdfs": 18,
   "overleaf_source_projects": 15,
   "reports": [
     {
@@ -294,6 +294,57 @@
         }
       ],
       "root_tex": "main.tex"
+    },
+    {
+      "course": "02-模拟电路专题综合实验",
+      "name": "方波发生器开放实验设计论文",
+      "docx": "02-模拟电路专题综合实验/开放实验/方波发生器开放实验设计论文.docx",
+      "pages": 13,
+      "format": "docx",
+      "items": [
+        {
+          "title": "开放实验-方波发生器设计",
+          "page": 1
+        }
+      ],
+      "anonymized": true,
+      "project": null,
+      "project_url": null,
+      "source": null
+    },
+    {
+      "course": "08-电子系统专题设计实验",
+      "name": "信号波形测量与音频信号处理系统实验报告",
+      "pdf": "08-电子系统专题设计实验/信号波形测量与音频信号处理系统实验报告.pdf",
+      "pages": 15,
+      "format": "pdf",
+      "items": [
+        {
+          "title": "信号波形测量与音频信号处理系统",
+          "page": 1
+        }
+      ],
+      "anonymized": true,
+      "project": null,
+      "project_url": null,
+      "source": null
+    },
+    {
+      "course": "09-计算机导论课程设计",
+      "name": "计算机导论课程设计报告",
+      "pdf": "09-计算机导论课程设计/计算机导论课程设计报告.pdf",
+      "pages": 22,
+      "format": "pdf",
+      "items": [
+        {
+          "title": "课程设计-数塔、项链与博弈算法",
+          "page": 1
+        }
+      ],
+      "anonymized": true,
+      "project": null,
+      "project_url": null,
+      "source": null
     }
   ],
   "files": [
@@ -825,8 +876,13 @@
     },
     {
       "path": "02-模拟电路专题综合实验/README.md",
-      "bytes": 1345,
-      "sha256": "fbdafbfc21b57a50f653fbe7d4618c3d8fc560d1085228c3450ef02d2a8d5798"
+      "bytes": 1607,
+      "sha256": "122a07fb862c7515518dec937c8673f0a98c10e9b678af770ff764f5398112ed"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/开放实验/方波发生器开放实验设计论文.docx",
+      "bytes": 2326802,
+      "sha256": "1069d6ec03247345c8b58afe6e734f8b631a5251804b8de71456c4290fb2bec6"
     },
     {
       "path": "02-模拟电路专题综合实验/模拟电路专题综合实验报告-汇总.pdf",
@@ -1867,19 +1923,43 @@
       "pages": 16
     },
     {
+      "path": "08-电子系统专题设计实验/README.md",
+      "bytes": 477,
+      "sha256": "0c24623cb5bc92456dd785d18dfb2b0b9fd79f289003ae5fb87e9467a6604a34"
+    },
+    {
+      "path": "08-电子系统专题设计实验/信号波形测量与音频信号处理系统实验报告.pdf",
+      "bytes": 5758871,
+      "sha256": "1f8c2dd29ce58090413dd1be65d973152431e8da648fbda29e00846be5ad065c",
+      "pages": 15
+    },
+    {
+      "path": "09-计算机导论课程设计/README.md",
+      "bytes": 378,
+      "sha256": "02629a080a8361f16eccc984df4435d69e5dcf29a88b82d2884bc1bb8d53b78d"
+    },
+    {
+      "path": "09-计算机导论课程设计/计算机导论课程设计报告.pdf",
+      "bytes": 455397,
+      "sha256": "50a301a9ba55e6feb2336ae15b01967bb6c2574654ea5be04cce745ae153c471",
+      "pages": 22
+    },
+    {
       "path": "README.md",
-      "bytes": 2803,
-      "sha256": "d80a2bfe913aefe648d316b4d3b338194433afc3de4c2cfdecae846740bcaf95"
+      "bytes": 3087,
+      "sha256": "7d5a205907e89efba2aa467b9d2a6abc0a8fbffe44d74c4a78264175494ca3df"
     },
     {
       "path": "报告目录.md",
-      "bytes": 7511,
-      "sha256": "032d2e52b4c5cdd91fc9650a171ec5ad1914b753243a80c47a5c895cd9db99fb"
+      "bytes": 8607,
+      "sha256": "59c81af0dfd7dde961b0f43f8135f9e7e87ee6d4ada2f1133aa0a50cede86d85"
     },
     {
       "path": "整理说明.md",
-      "bytes": 4231,
-      "sha256": "cacb6294821fbe7e6c60154870419236766a0ca2801650ceb6da8e9ba5faad5f"
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
     }
-  ]
+  ],
+  "primary_docx": 1,
+  "categories": 9
 }
