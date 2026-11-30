@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "report_entries": 28,
-  "primary_pdfs": 18,
+  "primary_pdfs": 19,
   "overleaf_source_projects": 15,
   "reports": [
     {
@@ -297,30 +297,31 @@
     },
     {
       "course": "02-模拟电路专题综合实验",
-      "name": "方波发生器开放实验设计论文",
-      "docx": "02-模拟电路专题综合实验/开放实验/方波发生器开放实验设计论文.docx",
+      "name": "模拟电路开放实验设计论文",
+      "docx": "02-模拟电路专题综合实验/开放实验/模拟电路开放实验设计论文.docx",
       "pages": 13,
-      "format": "docx",
+      "format": "pdf",
       "items": [
         {
-          "title": "开放实验-方波发生器设计",
+          "title": "模拟电路开放实验设计论文",
           "page": 1
         }
       ],
       "anonymized": true,
       "project": null,
       "project_url": null,
-      "source": null
+      "source": null,
+      "pdf": "02-模拟电路专题综合实验/开放实验/模拟电路开放实验设计论文.pdf"
     },
     {
       "course": "08-电子系统专题设计实验",
-      "name": "信号波形测量与音频信号处理系统实验报告",
-      "pdf": "08-电子系统专题设计实验/信号波形测量与音频信号处理系统实验报告.pdf",
+      "name": "电子设计专题实验报告",
+      "pdf": "08-电子系统专题设计实验/电子设计专题实验报告.pdf",
       "pages": 15,
       "format": "pdf",
       "items": [
         {
-          "title": "信号波形测量与音频信号处理系统",
+          "title": "电子设计专题实验报告",
           "page": 1
         }
       ],
@@ -331,13 +332,13 @@
     },
     {
       "course": "09-计算机导论课程设计",
-      "name": "计算机导论课程设计报告",
-      "pdf": "09-计算机导论课程设计/计算机导论课程设计报告.pdf",
+      "name": "计算机导论大作业",
+      "pdf": "09-计算机导论课程设计/计算机导论大作业.pdf",
       "pages": 22,
       "format": "pdf",
       "items": [
         {
-          "title": "课程设计-数塔、项链与博弈算法",
+          "title": "计算机导论大作业",
           "page": 1
         }
       ],
@@ -350,8 +351,8 @@
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 65,
-      "sha256": "8794918e59c24dda1868e02359e492fe1555e4e919f8d90386bc460cab18c9ba"
+      "bytes": 78,
+      "sha256": "01885827c12ceec9ce77414badf488c95ff0d255b7434d976b37a527c2780e5d"
     },
     {
       "path": ".gitignore",
@@ -876,13 +877,19 @@
     },
     {
       "path": "02-模拟电路专题综合实验/README.md",
-      "bytes": 1607,
-      "sha256": "122a07fb862c7515518dec937c8673f0a98c10e9b678af770ff764f5398112ed"
+      "bytes": 1661,
+      "sha256": "df6658c8f017d728ba69c0f682d6435602f2be042828f4b7d937ea560b078e16"
     },
     {
-      "path": "02-模拟电路专题综合实验/开放实验/方波发生器开放实验设计论文.docx",
+      "path": "02-模拟电路专题综合实验/开放实验/模拟电路开放实验设计论文.docx",
       "bytes": 2326802,
       "sha256": "1069d6ec03247345c8b58afe6e734f8b631a5251804b8de71456c4290fb2bec6"
+    },
+    {
+      "path": "02-模拟电路专题综合实验/开放实验/模拟电路开放实验设计论文.pdf",
+      "bytes": 1121579,
+      "sha256": "1e9e817e32947147f4f4ce4c06f75562f528a98446e861473f95d6d81bda5898",
+      "pages": 13
     },
     {
       "path": "02-模拟电路专题综合实验/模拟电路专题综合实验报告-汇总.pdf",
@@ -1924,35 +1931,35 @@
     },
     {
       "path": "08-电子系统专题设计实验/README.md",
-      "bytes": 477,
-      "sha256": "0c24623cb5bc92456dd785d18dfb2b0b9fd79f289003ae5fb87e9467a6604a34"
+      "bytes": 369,
+      "sha256": "cc497d80580c9d1bb8453a29cf659831f7d8bdf7b3a2742716fec9e2c306d3b0"
     },
     {
-      "path": "08-电子系统专题设计实验/信号波形测量与音频信号处理系统实验报告.pdf",
+      "path": "08-电子系统专题设计实验/电子设计专题实验报告.pdf",
       "bytes": 5758871,
       "sha256": "1f8c2dd29ce58090413dd1be65d973152431e8da648fbda29e00846be5ad065c",
       "pages": 15
     },
     {
       "path": "09-计算机导论课程设计/README.md",
-      "bytes": 378,
-      "sha256": "02629a080a8361f16eccc984df4435d69e5dcf29a88b82d2884bc1bb8d53b78d"
+      "bytes": 342,
+      "sha256": "98a37411e82c68b03bb0e6c62349075f1f840fe00f2b66d33f7e0555402cec1b"
     },
     {
-      "path": "09-计算机导论课程设计/计算机导论课程设计报告.pdf",
+      "path": "09-计算机导论课程设计/计算机导论大作业.pdf",
       "bytes": 455397,
       "sha256": "50a301a9ba55e6feb2336ae15b01967bb6c2574654ea5be04cce745ae153c471",
       "pages": 22
     },
     {
       "path": "README.md",
-      "bytes": 3087,
-      "sha256": "7d5a205907e89efba2aa467b9d2a6abc0a8fbffe44d74c4a78264175494ca3df"
+      "bytes": 3072,
+      "sha256": "577c60e74b0f1de39f2e1cea4d5b72376e6a4d4c978dc0c40f8358cdaf6cfb70"
     },
     {
       "path": "报告目录.md",
-      "bytes": 8607,
-      "sha256": "59c81af0dfd7dde961b0f43f8135f9e7e87ee6d4ada2f1133aa0a50cede86d85"
+      "bytes": 8488,
+      "sha256": "6c6f9aa1f17371921874163823f50e6bd9e90ac060174324a2dac335d488954f"
     },
     {
       "path": "整理说明.md",
@@ -1960,6 +1967,6 @@
       "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
     }
   ],
-  "primary_docx": 1,
+  "primary_docx": 0,
   "categories": 9
 }
